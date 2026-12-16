@@ -37,3 +37,23 @@ Report date: 2026-12-16. Scope: commit `3a17421`. Only tests that were actually 
 6. Add, chart and delete weight entries in both units.
 7. Export data and open the file; erase data; app returns to onboarding.
 8. Switch the simulator to Arabic; repeat steps 1, 2 and 5.
+
+## Update 2026-12-16 (after fixes)
+
+Run:
+
+| Test | Where | Result |
+| --- | --- | --- |
+| Core package unit tests, now including plans in a row, start rule, reminder days, entitlement rule and player save/restore | Linux container locally and CI job "Core tests (Linux)" | 81 tests in 12 suites passed |
+| String catalog regeneration and coverage | Local and CI job "String catalog is up to date" | Passed |
+| Swift syntax parse of every app, app-test and UI-test source file | Linux `swiftc -parse` | No syntax errors |
+| Project file structure (targets, packages, synchronized groups) | `xcodeproj` Ruby library | Three targets and both packages read correctly |
+
+Written but not yet run (need Xcode on the owner's Mac, Cmd+U):
+
+- App tests (`FitStartTests`): bundled catalogue and drawings, sounds, privacy manifest, Arabic bundle, plan cache,
+  helpers, workout resume store, stored-data history and migration container.
+- UI tests (`FitStartUITests`): onboarding to finished workout, erase back to onboarding, four-week plan list.
+
+Still not run: app compile after commit `db3051f`, StoreKit purchase/refund/expiry, release build, device checks,
+accessibility and Arabic passes, performance.

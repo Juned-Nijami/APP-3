@@ -93,14 +93,7 @@ Conventions, chosen so a Kotlin / Jetpack Compose app can reuse the same files a
       "defaultReps": null,
       "perSide": false,
       "roles": ["work"],
-      "animation": {
-        "view": "side",
-        "start": { "hip": [193, 178], "torso": 2, "upperArm": 6, "forearm": 18, "nearFoot": [190, 330], "farFoot": [175, 326] },
-        "end":   { "hip": [157, 246], "torso": 36, "upperArm": 78, "forearm": 92, "nearFoot": [190, 330], "farFoot": [175, 326] },
-        "timing": { "toEndSec": 1.3, "holdEndSec": 0.35, "toStartSec": 1.0, "holdStartSec": 0.55 }
-      },
-      "images": null,
-      "attribution": { "author": "Placeholder", "license": "Placeholder", "sourceUrl": null }
+      "illustration": { "asset": "bodyweight_squat", "frames": 3, "credit": "workout_guide" }
     }
   ]
 }
@@ -116,13 +109,12 @@ Conventions, chosen so a Kotlin / Jetpack Compose app can reuse the same files a
 | `mode` | enum | `timed` (uses `defaultDurationSec`), `reps` (uses `defaultReps`) |
 | `perSide` | bool | Repeat for left and right |
 | `roles` | enum[] | `warmup`, `work`, `cooldown` |
-| `animation` | object | Start and end pose of a 2D figure on a 400×400 grid (positions in grid units, angles in degrees) plus loop timing. The app draws the figure and moves it smoothly between the poses. Exact pose fields are fixed in task 3 |
-| `animation.view` | enum | `side`, `front` |
-| `images` | object or null | Optional `{ "start", "end" }` image names without extension. When present, the app shows a looping cross-fade of the two images instead of the figure |
-| `attribution` | object | Drives the Credits screen |
+| `illustration.asset` | string | Name of the drawing file in `Shared/content/art/` (`<asset>.txt`): one SVG path per line, one line per frame, on a 512×512 canvas, even-odd fill |
+| `illustration.frames` | int | Number of frames (2 or 3). The app loops start, middle, end, middle |
+| `illustration.credit` | string | Key into the top-level `credits` object, which drives the Credits screen |
 
 A JSON Schema file (`Shared/exercises.schema.json`) documents and validates this.
-Each exercise must have `animation`, `images`, or both. The 12 placeholders use the animated figure only: 2 warm-up, 2 lower, 2 upper, 2 core, 2 cardio (low impact), 2 mobility/cool-down.
+The 12 placeholder exercises use CC BY-SA 4.0 drawings (see `Shared/CREDITS.md`). This section was updated on 2026-12-16 to match the implemented schema; earlier drafts described a posed figure that was replaced by drawings.
 
 ### 2.2 User data (SwiftData on iOS, Room later on Android)
 

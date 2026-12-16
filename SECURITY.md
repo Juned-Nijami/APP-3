@@ -14,13 +14,15 @@ No app can be guaranteed impossible to attack; these notes record what is done a
   ignore any saved value for them.
 - **User control.** Settings → Your data exports everything as a JSON file and can erase everything.
 - **Notifications** carry fixed text only; no personal data.
+- **Privacy manifest** declares no tracking and no collected data; UserDefaults use is declared (CA92.1).
+- **Stored data is versioned**; a store that cannot be opened is reported, never deleted.
+- **CI** uses no third-party actions, a digest-pinned image and a read-only token.
 
 ## Open items
 
 | Severity | Item |
 | --- | --- |
 | Medium | No structured review against OWASP MASVS has been done yet. |
-| Medium | Privacy manifest (`PrivacyInfo.xcprivacy`), final privacy policy and terms are not written. |
-| Low | A workout interrupted by the app being closed is not resumed. |
-| Low | Subscription grace-period and refund paths have not been exercised with the StoreKit test file. |
+| Low | Subscription grace-period and refund paths are unit-tested as rules but not yet exercised with the StoreKit test file. |
+| Low | File protection on the database files is applied in code but not yet checked on a device. |
 | Info | Without a backend, entitlement checks run on the device. A jailbroken device could bypass them; this is accepted for an offline app. |

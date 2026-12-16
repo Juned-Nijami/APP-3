@@ -22,7 +22,18 @@ Assessment date: 2026-12-16. Scope: commit `3a17421`.
 | REL-03 | Branding | App icon set is empty | High | `Assets.xcassets/AppIcon.appiconset` | Cannot submit | Design and add the icon | Open |
 | REL-04 | Store | Subscriptions exist only in the local test file; nothing in App Store Connect | High | `Products.storekit` | No real purchases | Create the group and both products (SAR 14.99, SAR 99.99, 7-day trial) with IDs `pro.monthly`, `pro.yearly` | Open |
 | REL-05 | Store | No support contact, store description, keywords or screenshots | Medium | Not present | Cannot submit | Prepare listing in English and Arabic | Open |
-| REL-06 | Content | Placeholder legal text is visible in Settings | High | See PRV-02 | Unfinished content in production | Final texts | Open |
+| REL-06 | Content | Placeholder legal text is visible in Settings | High | See PRV-02 | Unfinished content in production | Final texts | Fixed (see PRV-02) |
 | REL-07 | Content | Catalogue holds 12 placeholder exercises; the licensed dataset has not been supplied | Medium | `Shared/content/exercises.json` | Thin, repetitive plans | Owner supplies dataset, or expand from the same licensed source | Open |
 | REL-08 | Diagnostics | No crash reporting beyond Apple's built-in reports | Informational | No SDKs | Slower diagnosis | Use Xcode Organizer reports; avoid third-party SDKs | Open (accepted) |
 | REL-09 | Version | Version is 0.1 (1) | Informational | `MARKETING_VERSION = 0.1` | None | Set 1.0 at release | Open |
+
+## Update 2026-12-16
+
+Code findings from the audit have been fixed or partly fixed (see each report's Status column).
+**Verdict is unchanged: not ready for release.** Still blocking:
+
+- Owner decisions and accounts: REL-01 name, REL-02 bundle id and team, REL-03 icon, REL-04 App Store Connect
+  products, REL-05 listing and support URL, DEP-01 share-alike acceptance.
+- Evidence: the app has not been compiled since `db3051f` by anyone; app tests, UI tests, a release build and
+  device checks have not run.
+- Widget (QLT-11) waits for REL-02.
