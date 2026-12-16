@@ -28,14 +28,14 @@ Core promise: a 10 to 20 minute no-equipment workout every day, with a clear pla
 |---|---|---|
 | T1 | **Today** tab | Today's workout card (title, minutes, exercise count), streak, Start button. States: workout due, done today, rest day, locked (paywall), plan finished |
 | P1 | **Plan** tab | List with one section per week; each row is a session with done / next / locked state |
-| P2 | Session detail | Exercise list with durations, Start button |
-| P3 | Exercise detail (sheet) | Looping animated figure (or image cross-fade when an exercise has images), instructions |
+| P2 | Session detail | Exercise list with durations, "Muscles worked" summary for the session, Start button |
+| P3 | Exercise detail (sheet) | Looping animated figure (or image cross-fade when an exercise has images), instructions, primary and secondary muscles shown as labelled chips and highlighted on a front/back body map |
 | W1 | Player: get ready | 5 second countdown (full-screen cover) |
 | W2 | Player: exercise | Cross-fade animation, timer or rep count, pause, skip, previous, progress bar |
 | W3 | Player: rest | Countdown, "next up" preview, +15 s, skip rest |
 | W4 | Player: pause / quit | Confirmation dialog before discarding a session |
-| W5 | Player: summary | Minutes, exercises done, new streak, Done |
-| G1 | **Progress** tab | Streak (current and best), month calendar, total minutes and workouts |
+| W5 | Player: summary | Minutes, exercises done, muscles worked, new streak, Done |
+| G1 | **Progress** tab | Streak (current and best), month calendar, total minutes and workouts, muscles trained this week |
 | G2 | Weight log | Optional. Chart (Swift Charts, first-party) + list, "Add entry" sheet |
 | S1 | **Settings** tab | Form: language, reminders, units, subscription, plan answers, legal, credits, version |
 | S2 | Reminders | Toggle + time; shows a "turn on in Settings" row if permission was denied |
@@ -76,6 +76,8 @@ Conventions, chosen so a Kotlin / Jetpack Compose app can reuse the same files a
         "ar": ["…", "…"]
       },
       "category": "lower",
+      "primaryMuscles": ["quadriceps", "glutes"],
+      "secondaryMuscles": ["hamstrings", "calves", "abs"],
       "level": 1,
       "impact": "low",
       "mode": "timed",
@@ -99,6 +101,8 @@ Conventions, chosen so a Kotlin / Jetpack Compose app can reuse the same files a
 | Field | Type | Values |
 |---|---|---|
 | `category` | enum | `lower`, `upper`, `core`, `cardio`, `mobility` |
+| `primaryMuscles` | enum[] | Main muscles worked, at least one. Values: `quadriceps`, `hamstrings`, `glutes`, `calves`, `hip_flexors`, `adductors`, `abductors`, `abs`, `obliques`, `lower_back`, `upper_back`, `chest`, `shoulders`, `biceps`, `triceps`, `forearms`, `neck` |
+| `secondaryMuscles` | enum[] | Supporting muscles, may be empty. Same values |
 | `level` | int | 1 (easiest) to 3; minimum level the exercise is suitable for |
 | `impact` | enum | `low`, `medium` |
 | `mode` | enum | `timed` (uses `defaultDurationSec`), `reps` (uses `defaultReps`) |
@@ -216,11 +220,13 @@ Each task is under 2 hours and ends with: build, run tests, commit, 3-line summa
 7. `PlanGenerator`: weekly progression, 10–20 minute bound, low-impact rule, golden fixtures.
 8. SwiftData models, container, mapping to Core types, in-memory store tests.
 9. `StreakCalculator`, schedule ("today's session") and progress stats, with tests.
+9a. Muscle summary in Core (per session and per week, primary weighted above secondary), with tests; muscle names in the String Catalog (en + ar).
 
 **Onboarding and browsing**
 10. Onboarding flow O1–O7 including disclaimer; saves profile and generates the plan.
 11. Today tab with all five states.
 12. Plan tab and session detail.
+13a. `BodyMapView`: simple front/back body outline drawn in code with highlightable muscle regions (primary strong, secondary light), with VoiceOver text equivalent.
 13. Exercise detail sheet using the figure, plus `CrossFadeImage` for exercises that have images (honours Reduce Motion).
 
 **Workout player**
@@ -288,4 +294,6 @@ Each has a recommended default. "Approve with defaults" accepts all of them.
 16. **Exercise visuals.** Decided: exercises are shown as an animated figure drawn in code; licensed images, if you supply them later, are an optional per-exercise alternative shown as a cross-fade. Tell me the image format and the attribution wording the licence requires at that point.
 17. **Colour.** Decided: professional blue. Figure and accent `#3D6BF2` → `#2447C9` in light mode, `#7D9BFF` → `#5676F2` in dark mode, on neutral system backgrounds. Defined once so it can be changed in one place.
 17a. **Launch intro.** Decided: the 3-second intro uses the same animated figure, so no licensed video is needed.
+17b. **Exercise drawings (proposed, awaiting your yes).** Use the CC BY-SA 4.0 line drawings bundled in InlitX/GymMane (originally Workout Guide by Bryl Lim and Everkinetic): 473 exercises, mostly three frames each, shown as a looping frame sequence tinted in the app colour, credited on the Credits screen. Nothing else is taken from GymMane (its code and text are GPLv3). This would replace the hand-made pose sets in tasks 3 to 3b; the drawn figure stays for the launch intro only.
+17c. **Muscle data.** Decided: every exercise lists primary and secondary muscles. I assign them per exercise and cross-check against the public-domain free-exercise-db and the MIT-licensed text of hasaneyldrm/exercises-dataset. Wording stays descriptive ("muscles worked"), with no health claims.
 18. **Apple Health.** Default: not in the MVP (keeps the app out of health-data review and matches "no medical claims").
