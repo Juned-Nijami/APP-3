@@ -72,10 +72,19 @@ p{line-height:1.45;margin:8px 0}
 .sheet{background:var(--bg);width:100%;max-height:92%;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
 .grab{width:38px;height:5px;border-radius:3px;background:var(--sep);margin:8px auto 0}
 .full{position:absolute;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column}
-.intro{position:absolute;inset:0;z-index:50;background:linear-gradient(160deg,#16255f,#2f5be8 60%,#5f86ff);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer}
-.intro svg{width:70%;max-width:280px}
-.intro h1{font-size:40px;margin:0;opacity:0;animation:fadeup .9s .9s forwards}
-.intro p{opacity:0;animation:fadeup .9s 1.4s forwards;margin:6px 0 0;font-weight:500;color:#dbe4ff}
+.intro{position:absolute;inset:0;z-index:50;background:radial-gradient(90% 60% at 50% 38%,#1b2f7a 0%,#0c1437 55%,#060a1f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer}
+.ringwrap{position:relative;width:min(68%,270px);aspect-ratio:1;margin-bottom:26px;animation:pop .8s cubic-bezier(.2,.9,.3,1.2) both}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3}.ring .trk{stroke:rgba(255,255,255,.12)}
+.ring .prg{stroke:#8fa8ff;stroke-linecap:round;stroke-dasharray:591;stroke-dashoffset:591;animation:sweep 3s .15s cubic-bezier(.5,0,.3,1) forwards}
+.glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(95,134,255,.35),transparent 70%)}
+.intro .fig{position:absolute;inset:3%}
+.intro .art path{fill:#fff}
+.intro h1{font-size:38px;letter-spacing:.5px;margin:0;opacity:0;animation:fadeup .8s .7s forwards}
+.intro p{opacity:0;animation:fadeup .8s 1.2s forwards;margin:8px 0 0;font-weight:500;color:#b9c7f5;font-size:15px}
+@keyframes sweep{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.ringwrap,.intro h1,.intro p{animation:none;opacity:1}.ring .prg{animation:none;stroke-dashoffset:0}}
 @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .plan{border:2px solid var(--sep);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;background:var(--card);cursor:pointer;width:100%;font:inherit;color:inherit;text-align:start}
 .plan.on{border-color:var(--accent);background:var(--soft)}
@@ -216,7 +225,7 @@ const icon={today:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-
 
 /* ---------- screens ---------- */
 function intro(){return `<div class="intro" data-a="skipIntro" role="button" aria-label="${t('app')}">
-<svg id="introFig" viewBox="30 18 340 340"><ellipse id="iSh" cx="190" cy="345" rx="70" ry="9" fill="rgba(0,0,0,.25)"/><g fill="#b9c9ff"><path id="ifAU"/><path id="ifAL"/><path id="ifT"/><path id="ifS"/><path id="ifF"/></g><g fill="#fff"><path id="iTo"/><path id="iNk"/><circle id="iHd" r="21"/><path id="inT"/><path id="inS"/><path id="inF"/><path id="inAU"/><path id="inAL"/></g></svg>
+<div class="ringwrap"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" class="trk"/><circle cx="100" cy="100" r="94" class="prg"/></svg><div class="glow"></div><div class="fig">${art('bodyweight_squat',true)}</div></div>
 <h1>${t('app')}</h1><p>${t('tag')}</p></div>`;}
 function onboarding(){
  const p=st.profile,i=st.step;let body='',can=true,cta=t('next');
@@ -311,24 +320,9 @@ function step(){const p=st.player;if(!p||p.paused||p.phase==='summary')return;co
  if(now!==before){if(now<=3)beep(880,60);const c=$('#clock');if(c)c.textContent=p.phase==='ready'?now:fmt(p.left);}
  const b=$('#pbar');if(b)b.style.width=(1-p.left/p.dur)*100+'%';}
 
-/* ---------- intro figure (the drawn squat) ---------- */
-let introRAF=null,introT=null;
-function startIntro(){cancelAnimationFrame(introRAF);clearTimeout(introT);
- const g=id=>document.getElementById(id),lerp=(a,b,x)=>a+(b-a)*x,rad=d=>d*Math.PI/180,ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
- const limb=(el,p1,r1,p2,r2)=>{const a=Math.atan2(p2.y-p1.y,p2.x-p1.x),nx=-Math.sin(a),ny=Math.cos(a),P=(p,r,s)=>`${(p.x+nx*r*s).toFixed(1)} ${(p.y+ny*r*s).toFixed(1)}`;el.setAttribute('d',`M${P(p1,r1,1)} L${P(p2,r2,1)} A${r2} ${r2} 0 0 0 ${P(p2,r2,-1)} L${P(p1,r1,-1)} A${r1} ${r1} 0 0 0 ${P(p1,r1,1)}Z`);};
- const ik=(h,a,l)=>{const dx=a.x-h.x,dy=a.y-h.y,d=Math.min(Math.hypot(dx,dy),2*l-.01),m=d/2,k=Math.sqrt(l*l-m*m),ux=dx/d,uy=dy/d;return{x:h.x+ux*m+uy*k,y:h.y+uy*m-ux*k};};
- const foot=(el,a)=>el.setAttribute('d',`M${a.x-13} ${a.y+13} L${a.x-13} ${a.y+2} Q${a.x-13} ${a.y-8} ${a.x-2} ${a.y-8} L${a.x+6} ${a.y-6} Q${a.x+22} ${a.y+1} ${a.x+34} ${a.y+5} Q${a.x+40} ${a.y+8} ${a.x+38} ${a.y+13}Z`);
- const draw=(p,q)=>{const hip={x:lerp(193,157,p),y:lerp(178,246,p)},ln=rad(lerp(2,36,q)),sh={x:hip.x+Math.sin(ln)*83,y:hip.y-Math.cos(ln)*83},nk={x:hip.x+Math.sin(ln)*96,y:hip.y-Math.cos(ln)*96},hd={x:nk.x+Math.sin(ln*.45)*27,y:nk.y-Math.cos(ln*.45)*27},ua=rad(lerp(6,78,q)),fa=rad(lerp(18,92,q));
-  const arm=o=>{const s={x:sh.x+o,y:sh.y},e={x:s.x+Math.sin(ua)*54,y:s.y+Math.cos(ua)*54};return{s,e,h:{x:e.x+Math.sin(fa)*52,y:e.y+Math.cos(fa)*52}};},leg=(ox,oy)=>{const hp={x:hip.x+ox,y:hip.y+oy},an={x:190+ox,y:330+oy};return{hp,kn:ik(hp,an,78),an};};
-  const nA=arm(0),fA=arm(-7),nL=leg(0,0),fL=leg(-15,-4);
-  limb(g('ifAU'),fA.s,10.5,fA.e,8.5);limb(g('ifAL'),fA.e,8.5,fA.h,7);limb(g('ifT'),fL.hp,17,fL.kn,12.5);limb(g('ifS'),fL.kn,12.5,fL.an,8.5);foot(g('ifF'),fL.an);
-  limb(g('iTo'),hip,19,sh,23);limb(g('iNk'),sh,10,hd,9);g('iHd').setAttribute('cx',hd.x);g('iHd').setAttribute('cy',hd.y);
-  limb(g('inT'),nL.hp,18.5,nL.kn,13.5);limb(g('inS'),nL.kn,13.5,nL.an,9);foot(g('inF'),nL.an);limb(g('inAU'),nA.s,11.5,nA.e,9);limb(g('inAL'),nA.e,9,nA.h,7.5);g('iSh').setAttribute('rx',lerp(62,92,p));};
- const ph=x=>{x=((x%2.6)+2.6)%2.6;return x<1.1?ease(x/1.1):x<1.35?1:x<2.25?1-ease((x-1.35)/.9):0;};
- let t0=null;const loop=ts=>{if(!g('introFig'))return;if(t0==null)t0=ts;const s=(ts-t0)/1000;draw(ph(s),ph(s-.09));introRAF=requestAnimationFrame(loop);};
- if(reduce)draw(1,1);else introRAF=requestAnimationFrame(loop);
- if(!window.__noAuto)introT=setTimeout(()=>{if(st.screen==='intro'){st.screen='onb';render();}},3200);
-}
+/* ---------- intro ---------- */
+let introT=null;
+function startIntro(){clearTimeout(introT);if(!window.__noAuto)introT=setTimeout(()=>{if(st.screen==='intro'){st.screen='onb';render();}},3200);}
 
 /* ---------- actions ---------- */
 const A={
