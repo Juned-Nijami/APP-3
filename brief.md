@@ -229,7 +229,7 @@ Each task is under 2 hours and ends with: build, run tests, commit, 3-line summa
 22. Legal screens (privacy, terms, disclaimer) and Credits screen.
 
 **Subscriptions**
-23. `.storekit` configuration (monthly $14.99, yearly $99.99, 7-day free trial) and `StoreService`: load products, purchase, transaction updates, restore.
+23. `.storekit` configuration (Saudi Arabia storefront, monthly SAR 14.99, yearly SAR 99.99, 7-day free trial) and `StoreService`: load products, purchase, transaction updates, restore.
 24. `EntitlementPolicy` (Core, tests) and lock states in Today and Plan.
 25. Paywall sheet: plan picker, trial terms, restore, legal links, manage subscription.
 
@@ -262,7 +262,7 @@ Each has a recommended default. "Approve with defaults" accepts all of them.
 
 4. **Audience and languages.** Default: as in the examples (beginners over 40; English + Arabic).
 5. **What "week 1 free" means.** Default: the *content* of plan week 1 is free forever, weeks 2+ need a subscription. Alternative: 7 calendar days of full access from install (can be bypassed by changing the device clock in an offline app).
-6. **Subscription details.** Prices decided: **$14.99 monthly, $99.99 yearly** (US). Still default: product ids `fitstart.pro.monthly` and `fitstart.pro.yearly`, 7-day free trial on both plans.
+6. **Subscription details.** Prices decided: **SAR 14.99 monthly, SAR 99.99 yearly**, with Saudi Arabia as the base storefront; Apple converts to other countries' currencies unless you set them by hand. Still default: product ids `fitstart.pro.monthly` and `fitstart.pro.yearly`, 7-day free trial on both plans.
 7. **Goal options.** Default: build strength / move more / mobility and balance / general fitness. I left out "lose weight" to stay clear of health claims; say so if you want it with neutral wording.
 8. **Days per week.** Default: user picks a number (3–7) and the app spreads training days evenly. Alternative: user picks exact weekdays.
 9. **Streak rule.** Default: counts consecutive *scheduled* training days; rest days do not break it.
