@@ -19,7 +19,7 @@ public enum Coach {
     public static let milestones = [5, 10, 25, 50, 100]
 
     /// At most two tips, most notable first. Deterministic: the same inputs always give the same tips.
-    public static func tips(plan: Plan, planStart: LocalDay, completed: [CompletedWorkout], today: LocalDay) -> [CoachTip] {
+    public static func tips(plan: Plan, planStart: LocalDay, completed: [CompletedWorkout], today: LocalDay, history: [ScheduleSegment] = []) -> [CoachTip] {
         guard !completed.isEmpty else { return [.firstWorkout] }
         var tips: [CoachTip] = []
         let doneToday = completed.contains { $0.day == today }
@@ -36,7 +36,7 @@ public enum Coach {
         } else if doneToday {
             tips.append(.onTrack(done: doneThisWeek, planned: plan.daysPerWeek))
         } else if Schedule.isTrainingDay(today, planStart: planStart, daysPerWeek: plan.daysPerWeek) {
-            let streak = ProgressCalculator.snapshot(planStart: planStart, daysPerWeek: plan.daysPerWeek, completed: completed, today: today).currentStreak
+            let streak = ProgressCalculator.snapshot(planStart: planStart, daysPerWeek: plan.daysPerWeek, completed: completed, today: today, history: history).currentStreak
             tips.append(streak > 0 ? .keepStreak(days: streak) : .backOnTrack)
         } else {
             tips.append(.restDay)

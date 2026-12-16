@@ -16,6 +16,31 @@ public enum Schedule {
         guard index >= 0 else { return false }
         return trainingOffsets(daysPerWeek: daysPerWeek).contains(index % 7)
     }
+
+    /// Across several plans: each day follows the latest plan that had started by then.
+    public static func isTrainingDay(_ day: LocalDay, segments: [ScheduleSegment]) -> Bool {
+        guard let segment = segments.last(where: { $0.start <= day }) else { return false }
+        return isTrainingDay(day, planStart: segment.start, daysPerWeek: segment.daysPerWeek)
+    }
+}
+
+/// When a 4-week plan started and how many days a week it trained. Kept for finished plans so
+/// streaks carry on from one plan to the next.
+public struct ScheduleSegment: Codable, Sendable, Equatable {
+    public let start: LocalDay
+    public let daysPerWeek: Int
+
+    public init(start: LocalDay, daysPerWeek: Int) {
+        self.start = start
+        self.daysPerWeek = daysPerWeek
+    }
+
+    /// Segments sorted by start day, keeping only the last one for any day.
+    public static func normalized(_ segments: [ScheduleSegment]) -> [ScheduleSegment] {
+        var byStart: [LocalDay: ScheduleSegment] = [:]
+        for segment in segments { byStart[segment.start] = segment }
+        return byStart.values.sorted { $0.start < $1.start }
+    }
 }
 
 /// A finished workout, reduced to what the rules need.
@@ -64,6 +89,13 @@ public enum ProgressCalculator {
         return plan.sessions.first { !done.contains($0.id) }
     }
 
+    /// Only the next unfinished, unlocked session can be started, and at most one plan workout a day.
+    public static func canStart(_ session: PlanSession, plan: Plan, completed: [CompletedWorkout], today: LocalDay, isSubscribed: Bool) -> Bool {
+        nextSession(in: plan, completed: completed)?.id == session.id
+            && Entitlement.isUnlocked(session, blockIndex: plan.blockIndex, isSubscribed: isSubscribed)
+            && !completed.contains { $0.day == today }
+    }
+
     public static func todayState(plan: Plan, planStart: LocalDay, completed: [CompletedWorkout], today: LocalDay, isSubscribed: Bool) -> TodayState {
         let next = nextSession(in: plan, completed: completed)
         if completed.contains(where: { $0.day == today }) { return .done(next: next) }
@@ -75,13 +107,16 @@ public enum ProgressCalculator {
 
     /// Streaks count consecutive scheduled training days with a workout. Rest days never break a streak,
     /// and today does not break it while the day is still in progress.
-    public static func snapshot(planStart: LocalDay, daysPerWeek: Int, completed: [CompletedWorkout], today: LocalDay) -> ProgressSnapshot {
+    /// `history` holds the schedules of earlier plans, so a streak can continue into a new plan.
+    public static func snapshot(planStart: LocalDay, daysPerWeek: Int, completed: [CompletedWorkout], today: LocalDay, history: [ScheduleSegment] = []) -> ProgressSnapshot {
+        let segments = ScheduleSegment.normalized(history + [ScheduleSegment(start: planStart, daysPerWeek: daysPerWeek)])
+        let first = segments.first?.start ?? planStart
         let doneDays = Set(completed.map(\.day))
         var best = 0, run = 0
-        let span = max(0, today.days(since: planStart))
+        let span = max(0, today.days(since: first))
         for index in 0...span {
-            let day = planStart.adding(days: index)
-            guard Schedule.isTrainingDay(day, planStart: planStart, daysPerWeek: daysPerWeek) else {
+            let day = first.adding(days: index)
+            guard Schedule.isTrainingDay(day, segments: segments) else {
                 // A bonus workout on a rest day counts towards the streak.
                 if doneDays.contains(day) { run += 1; best = max(best, run) }
                 continue
@@ -93,6 +128,7 @@ public enum ProgressCalculator {
                 run = 0
             }
         }
+        // The loop starts at the first plan; a workout logged before it still counts in the totals.
         let seconds = completed.reduce(0) { $0 + $1.activeSec }
         return ProgressSnapshot(currentStreak: run, bestStreak: best, totalMinutes: Int((Double(seconds) / 60).rounded()), totalWorkouts: completed.count)
     }

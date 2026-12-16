@@ -1,6 +1,7 @@
 /// The workout timer as a pure state machine. The app feeds it elapsed time; it reports what happened.
-public struct WorkoutPlayer: Sendable, Equatable {
-    public enum Phase: Sendable, Equatable { case ready, work, rest, finished }
+/// Codable so a workout in progress can be saved when the app leaves the screen and resumed later.
+public struct WorkoutPlayer: Codable, Sendable, Equatable {
+    public enum Phase: String, Codable, Sendable, Equatable { case ready, work, rest, finished }
 
     public enum Event: Sendable, Equatable {
         /// A whole second boundary was crossed inside the last three seconds of a phase.
@@ -38,6 +39,12 @@ public struct WorkoutPlayer: Sendable, Equatable {
     }
     /// 0…1 inside the current phase.
     public var phaseProgress: Double { phaseDuration > 0 ? min(1, max(0, 1 - remaining / phaseDuration)) : 1 }
+
+    /// Pauses without toggling, for when the app leaves the screen.
+    public mutating func pause() {
+        guard !isFinished else { return }
+        isPaused = true
+    }
 
     public mutating func togglePause() {
         guard !isFinished else { return }
