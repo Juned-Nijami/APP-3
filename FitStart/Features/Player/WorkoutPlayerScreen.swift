@@ -198,7 +198,15 @@ struct WorkoutPlayerScreen: View {
         guard let previous = lastTick, !player.isPaused, !player.isFinished else { return }
         // Long gaps mean the app was not on screen; do not jump ahead.
         let delta = min(now.timeIntervalSince(previous), 0.5)
-        handle(player.tick(delta * (fastTimers ? 10 : 1)))
+        handle(player.tick(delta * speed))
+    }
+
+    private var speed: Double {
+        #if DEBUG
+        fastTimers ? 10 : 1
+        #else
+        1
+        #endif
     }
 
     private func handle(_ events: [WorkoutPlayer.Event]) {

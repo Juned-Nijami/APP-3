@@ -49,6 +49,8 @@ enum SettingsKeys {
     static let soundCues = "settings.soundCues"
 }
 
+/// Switches for testing in the simulator. They are honoured only in debug builds, so a saved value
+/// can never unlock paid content or change dates in a release build.
 enum DebugKeys {
     static let dayOffset = "debug.dayOffset"
     static let unlockAll = "debug.unlockAll"

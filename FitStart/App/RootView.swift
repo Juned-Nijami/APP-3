@@ -62,9 +62,28 @@ struct RootView: View {
             plan: plan,
             planStart: start,
             completed: logs.compactMap(\.completed),
-            today: LocalDay.from(now).adding(days: dayOffset),
-            isSubscribed: store.isSubscribed || unlockAll
+            today: LocalDay.from(now).adding(days: debugDayOffset),
+            isSubscribed: store.isSubscribed || debugUnlock
         )
+    }
+}
+
+extension RootView {
+    // The @AppStorage values keep the screen in step with the debug switches; release builds ignore them.
+    private var debugUnlock: Bool {
+        #if DEBUG
+        unlockAll
+        #else
+        false
+        #endif
+    }
+
+    private var debugDayOffset: Int {
+        #if DEBUG
+        dayOffset
+        #else
+        0
+        #endif
     }
 }
 

@@ -6,7 +6,6 @@ import SwiftUI
 struct SettingsScreen: View {
     let context: PlanContext
 
-    @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
     @Environment(AppRouter.self) private var router
     @State private var managingSubscription = false
@@ -62,6 +61,9 @@ struct SettingsScreen: View {
                 NavigationLink("settings.terms") {
                     TextScreen(title: "settings.terms", text: "legal.terms.body")
                 }
+                NavigationLink("settings.data") {
+                    YourDataScreen(context: context)
+                }
                 NavigationLink("settings.credits") {
                     CreditsScreen()
                 }
@@ -72,7 +74,6 @@ struct SettingsScreen: View {
                 Toggle(isOn: $unlockAll) { Text(verbatim: "Unlock all weeks") }
                 Toggle(isOn: $fastTimers) { Text(verbatim: "Timers 10x faster") }
                 Stepper(value: $dayOffset, in: 0...60) { Text(verbatim: "Pretend it is \(dayOffset) days later") }
-                Button(role: .destructive, action: eraseEverything) { Text(verbatim: "Erase everything and restart") }
             } header: {
                 Text(verbatim: "Debug")
             }
@@ -127,19 +128,6 @@ struct SettingsScreen: View {
         }
     }
 
-    #if DEBUG
-    private func eraseEverything() {
-        for item in (try? modelContext.fetch(FetchDescriptor<WorkoutLog>())) ?? [] { modelContext.delete(item) }
-        for item in (try? modelContext.fetch(FetchDescriptor<WeightEntry>())) ?? [] { modelContext.delete(item) }
-        for item in (try? modelContext.fetch(FetchDescriptor<UserProfile>())) ?? [] { modelContext.delete(item) }
-        dayOffset = 0
-        unlockAll = false
-        fastTimers = false
-        Task {
-            await ReminderScheduler.reschedule(enabled: false, hour: 0, minute: 0, planStart: LocalDay(ordinal: 0), daysPerWeek: 3)
-        }
-    }
-    #endif
 }
 
 private struct TextScreen: View {
