@@ -1,0 +1,283 @@
+import FitStartCore
+import SwiftData
+import SwiftUI
+
+/// First launch: goals, level, days per week, reminder, disclaimer, then the generated plan.
+struct OnboardingFlow: View {
+    enum Step: Hashable {
+        case goals, level, days, reminder, disclaimer, ready
+    }
+
+    @Environment(\.modelContext) private var modelContext
+    @Environment(AppContent.self) private var content
+
+    @State private var path: [Step] = []
+    @State private var goals: [Goal] = []
+    @State private var level = 1
+    @State private var days = 4
+    @State private var reminderOn = true
+    @State private var reminderTime = OnboardingFlow.defaultReminderTime
+    @State private var showError = false
+
+    private static var defaultReminderTime: Date {
+        Calendar.current.date(bySettingHour: 18, minute: 0, second: 0, of: Date()) ?? Date()
+    }
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            welcome
+                .navigationDestination(for: Step.self) { step in
+                    switch step {
+                    case .goals: goalsStep
+                    case .level: levelStep
+                    case .days: daysStep
+                    case .reminder: reminderStep
+                    case .disclaimer: disclaimerStep
+                    case .ready: readyStep
+                    }
+                }
+        }
+        .alert("onboarding.error.title", isPresented: $showError) {
+            Button("common.ok", role: .cancel) {}
+        } message: {
+            Text("onboarding.error.message")
+        }
+    }
+
+    // MARK: Steps
+
+    private var welcome: some View {
+        VStack(spacing: 16) {
+            Spacer()
+            Image(systemName: "figure.mixed.cardio")
+                .font(.system(size: 72))
+                .foregroundStyle(.tint)
+                .accessibilityHidden(true)
+            Text("onboarding.welcome.title")
+                .font(.largeTitle.bold())
+                .multilineTextAlignment(.center)
+            Text("onboarding.welcome.message")
+                .font(.title3)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Spacer()
+            Button {
+                path.append(.goals)
+            } label: {
+                Text("onboarding.welcome.start")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+        }
+        .padding(24)
+        .frame(maxWidth: 560)
+    }
+
+    private var goalsStep: some View {
+        StepScaffold(title: "onboarding.goals.title", subtitle: "onboarding.goals.subtitle", buttonTitle: "common.continue", canContinue: !goals.isEmpty, action: { path.append(.level) }) {
+            Section {
+                ForEach(Goal.allCases, id: \.self) { goal in
+                    ChoiceRow(title: goal.titleKey, detail: goal.detailKey, symbol: goal.symbol, isSelected: goals.contains(goal)) {
+                        toggle(goal)
+                    }
+                }
+            } footer: {
+                if goals.count == 2 {
+                    Text("onboarding.goals.combined")
+                }
+            }
+        }
+    }
+
+    private var levelStep: some View {
+        StepScaffold(title: "onboarding.level.title", subtitle: nil, buttonTitle: "common.continue", canContinue: true, action: { path.append(.days) }) {
+            Section {
+                ChoiceRow(title: "onboarding.level.1.title", detail: "onboarding.level.1.detail", symbol: "1.circle", isSelected: level == 1) { level = 1 }
+                ChoiceRow(title: "onboarding.level.2.title", detail: "onboarding.level.2.detail", symbol: "2.circle", isSelected: level == 2) { level = 2 }
+                ChoiceRow(title: "onboarding.level.3.title", detail: "onboarding.level.3.detail", symbol: "3.circle", isSelected: level == 3) { level = 3 }
+            }
+        }
+    }
+
+    private var daysStep: some View {
+        StepScaffold(title: "onboarding.days.title", subtitle: "onboarding.days.subtitle", buttonTitle: "common.continue", canContinue: true, action: { path.append(.reminder) }) {
+            Section {
+                Picker("onboarding.days.title", selection: $days) {
+                    ForEach(3...7, id: \.self) { count in
+                        Text("\(count)").tag(count)
+                    }
+                }
+                .pickerStyle(.segmented)
+            }
+        }
+    }
+
+    private var reminderStep: some View {
+        StepScaffold(title: "onboarding.reminder.title", subtitle: "onboarding.reminder.subtitle", buttonTitle: "common.continue", canContinue: true, action: continueFromReminder) {
+            Section {
+                Toggle("settings.reminder", isOn: $reminderOn)
+                if reminderOn {
+                    DatePicker("settings.reminder.time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                }
+            }
+        }
+    }
+
+    private var disclaimerStep: some View {
+        StepScaffold(title: "disclaimer.title", subtitle: nil, buttonTitle: "disclaimer.accept", canContinue: true, action: { path.append(.ready) }) {
+            Section {
+                Label {
+                    Text("disclaimer.body")
+                } icon: {
+                    Image(systemName: "stethoscope")
+                }
+            }
+        }
+    }
+
+    private var readyStep: some View {
+        let plan = draftPlan
+        let minutes = plan?.sessions.first?.estimatedMinutes ?? 0
+        return StepScaffold(title: "onboarding.ready.title", subtitle: nil, buttonTitle: "onboarding.ready.start", canContinue: plan != nil, action: finish) {
+            Section {
+                Text("onboarding.ready.summary \(days) \(minutes)")
+            }
+            if let plan {
+                Section("onboarding.ready.week1") {
+                    ForEach(plan.sessions(inWeek: 1)) { session in
+                        SessionRow(session: session, status: .upcoming)
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: Actions
+
+    private var draftPlan: Plan? {
+        guard let catalog = content.catalog else { return nil }
+        return try? PlanGenerator.generate(goals: goals, level: level, daysPerWeek: days, catalog: catalog)
+    }
+
+    /// One goal, or two combined. Picking a third replaces the oldest choice.
+    private func toggle(_ goal: Goal) {
+        if let index = goals.firstIndex(of: goal) {
+            goals.remove(at: index)
+        } else {
+            if goals.count == PlanGenerator.maxGoals { goals.removeFirst() }
+            goals.append(goal)
+        }
+    }
+
+    private func continueFromReminder() {
+        guard reminderOn else {
+            path.append(.disclaimer)
+            return
+        }
+        Task {
+            reminderOn = await ReminderScheduler.requestAuthorization()
+            path.append(.disclaimer)
+        }
+    }
+
+    private func finish() {
+        guard let plan = draftPlan, let data = try? JSONEncoder().encode(plan) else {
+            showError = true
+            return
+        }
+        let time = Calendar.current.dateComponents([.hour, .minute], from: reminderTime)
+        let start = LocalDay.from(Date())
+        let existing = (try? modelContext.fetch(FetchDescriptor<UserProfile>())) ?? []
+        for item in existing { modelContext.delete(item) }
+        let profile = UserProfile(
+            goals: goals,
+            level: level,
+            daysPerWeek: days,
+            remindersEnabled: reminderOn,
+            reminderHour: time.hour ?? 18,
+            reminderMinute: time.minute ?? 0,
+            units: Locale.current.measurementSystem == .metric ? .metric : .imperial,
+            planStart: start,
+            planJSON: data
+        )
+        modelContext.insert(profile)
+        let enabled = reminderOn, hour = profile.reminderHour, minute = profile.reminderMinute, perWeek = days
+        Task {
+            await ReminderScheduler.reschedule(enabled: enabled, hour: hour, minute: minute, planStart: start, daysPerWeek: perWeek)
+        }
+    }
+}
+
+/// A question, its choices, and one button pinned to the bottom.
+private struct StepScaffold<Content: View>: View {
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey?
+    let buttonTitle: LocalizedStringKey
+    let canContinue: Bool
+    let action: () -> Void
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        List {
+            Section {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(title)
+                        .font(.title.bold())
+                    if let subtitle {
+                        Text(subtitle)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 4))
+            }
+            content()
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .safeAreaInset(edge: .bottom) {
+            Button(action: action) {
+                Text(buttonTitle)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .disabled(!canContinue)
+            .padding()
+            .background(.bar)
+        }
+    }
+}
+
+private struct ChoiceRow: View {
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
+    let symbol: String
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: symbol)
+                    .font(.title2)
+                    .foregroundStyle(.tint)
+                    .frame(width: 36)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .foregroundStyle(.primary)
+                    Text(detail)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                    .accessibilityHidden(true)
+            }
+        }
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}

@@ -1,5 +1,6 @@
-import SwiftUI
 import FitStartCore
+import SwiftData
+import SwiftUI
 
 /// The four top-level destinations of the app.
 enum AppTab: Hashable, CaseIterable {
@@ -25,41 +26,66 @@ enum AppTab: Hashable, CaseIterable {
 }
 
 struct RootView: View {
-    @State private var selection: AppTab = .today
+    @Environment(AppContent.self) private var content
+    @Environment(\.scenePhase) private var scenePhase
+    @Query private var profiles: [UserProfile]
+    @Query(sort: \WorkoutLog.finishedAt) private var logs: [WorkoutLog]
+    @AppStorage(DebugKeys.dayOffset) private var dayOffset = 0
+    @AppStorage(DebugKeys.unlockAll) private var unlockAll = false
+    @State private var router = AppRouter()
+    @State private var now = Date()
 
     var body: some View {
-        TabView(selection: $selection) {
-            ForEach(AppTab.allCases, id: \.self) { tab in
-                NavigationStack {
-                    PlaceholderScreen(tab: tab)
-                        .navigationTitle(tab.title)
-                }
-                .tabItem { Label(tab.title, systemImage: tab.symbol) }
-                .tag(tab)
+        Group {
+            if content.catalog == nil {
+                ContentUnavailableView("error.content.title", systemImage: "exclamationmark.triangle", description: Text(content.loadError ?? ""))
+            } else if let context {
+                MainTabs(context: context)
+                    .environment(router)
+            } else {
+                OnboardingFlow()
             }
         }
-    }
-}
-
-/// Temporary content until each feature task replaces it.
-private struct PlaceholderScreen: View {
-    let tab: AppTab
-
-    var body: some View {
-        ContentUnavailableView {
-            Label(tab.title, systemImage: tab.symbol)
-        } description: {
-            Text("placeholder.comingSoon")
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { now = Date() }
         }
     }
+
+    private var context: PlanContext? {
+        guard let profile = profiles.first, let plan = profile.plan, let start = LocalDay(profile.planStart) else { return nil }
+        return PlanContext(
+            profile: profile,
+            plan: plan,
+            planStart: start,
+            completed: logs.compactMap(\.completed),
+            today: LocalDay.from(now).adding(days: dayOffset),
+            isSubscribed: unlockAll
+        )
+    }
 }
 
-#Preview {
-    RootView()
-}
+struct MainTabs: View {
+    let context: PlanContext
+    @Environment(AppRouter.self) private var router
 
-#Preview("Arabic") {
-    RootView()
-        .environment(\.locale, Locale(identifier: "ar"))
-        .environment(\.layoutDirection, .rightToLeft)
+    var body: some View {
+        @Bindable var router = router
+        TabView(selection: $router.tab) {
+            NavigationStack { TodayScreen(context: context) }
+                .tabItem { Label(AppTab.today.title, systemImage: AppTab.today.symbol) }
+                .tag(AppTab.today)
+            NavigationStack { PlanScreen(context: context) }
+                .tabItem { Label(AppTab.plan.title, systemImage: AppTab.plan.symbol) }
+                .tag(AppTab.plan)
+            NavigationStack { ProgressScreen(context: context) }
+                .tabItem { Label(AppTab.progress.title, systemImage: AppTab.progress.symbol) }
+                .tag(AppTab.progress)
+            NavigationStack { SettingsScreen(context: context) }
+                .tabItem { Label(AppTab.settings.title, systemImage: AppTab.settings.symbol) }
+                .tag(AppTab.settings)
+        }
+        .fullScreenCover(item: $router.playing) { session in
+            WorkoutPlayerScreen(session: session, context: context)
+        }
+    }
 }

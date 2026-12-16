@@ -1,0 +1,301 @@
+import AudioToolbox
+import Combine
+import FitStartCore
+import SwiftData
+import SwiftUI
+
+/// Runs one session: get ready, work, rest, and a summary at the end.
+struct WorkoutPlayerScreen: View {
+    let session: PlanSession
+    let context: PlanContext
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.locale) private var locale
+    @Environment(AppContent.self) private var content
+    @AppStorage(SettingsKeys.soundCues) private var soundCues = true
+    @AppStorage(DebugKeys.fastTimers) private var fastTimers = false
+
+    @State private var player: WorkoutPlayer
+    @State private var lastTick: Date?
+    @State private var showQuit = false
+    @State private var saved = false
+    @State private var countdownBeats = 0
+    @State private var phaseBeats = 0
+    @ScaledMetric(relativeTo: .largeTitle) private var timerSize: CGFloat = 68
+
+    private let clock = Timer.publish(every: 0.1, on: .main, in: .common).autoconnect()
+
+    init(session: PlanSession, context: PlanContext) {
+        self.session = session
+        self.context = context
+        _player = State(initialValue: WorkoutPlayer(session: session))
+    }
+
+    var body: some View {
+        Group {
+            if player.isFinished {
+                WorkoutSummaryView(player: player, saved: saved, streak: context.snapshot.currentStreak) {
+                    dismiss()
+                }
+            } else {
+                playing
+            }
+        }
+        .onReceive(clock) { now in
+            advance(to: now)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active && !player.isPaused && !player.isFinished {
+                player.togglePause()
+            }
+            lastTick = nil
+        }
+        .onChange(of: player.isFinished) { _, finished in
+            if finished { save() }
+        }
+        .sensoryFeedback(.impact(weight: .light), trigger: countdownBeats)
+        .sensoryFeedback(.success, trigger: phaseBeats)
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        .interactiveDismissDisabled()
+        .confirmationDialog("player.quit.title", isPresented: $showQuit, titleVisibility: .visible) {
+            Button("player.quit.confirm", role: .destructive) { dismiss() }
+            Button("player.quit.resume", role: .cancel) {}
+        } message: {
+            Text("player.quit.message")
+        }
+    }
+
+    // MARK: Layout
+
+    private var playing: some View {
+        VStack(spacing: 16) {
+            HStack(spacing: 12) {
+                Button {
+                    if !player.isPaused { player.togglePause() }
+                    showQuit = true
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.headline)
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(Text("player.close"))
+                ProgressView(value: player.progress)
+                    .accessibilityLabel(Text("player.progress"))
+                Text("player.position \(player.index + 1) \(session.items.count)")
+                    .font(.subheadline)
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+            }
+
+            VStack(spacing: 4) {
+                Text(phaseTitle)
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
+                Text(shownName)
+                    .font(.title.bold())
+                    .multilineTextAlignment(.center)
+            }
+
+            if let exercise = shownExercise {
+                ExerciseAnimationView(exercise: exercise, isPlaying: !player.isPaused)
+                    .id(exercise.id)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                Spacer()
+            }
+
+            Text(ClockFormat.string(Int(player.remaining.rounded(.up))))
+                .font(.system(size: timerSize, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .accessibilityLabel(Text("player.timeLeft"))
+                .accessibilityValue(Text(ClockFormat.string(Int(player.remaining.rounded(.up)))))
+
+            Button("player.plus15") {
+                player.extendRest()
+            }
+            .buttonStyle(.bordered)
+            .opacity(player.phase == .rest ? 1 : 0)
+            .disabled(player.phase != .rest)
+            .accessibilityHidden(player.phase != .rest)
+
+            controls
+        }
+        .padding()
+        .frame(maxWidth: 640)
+    }
+
+    private var controls: some View {
+        HStack(spacing: 28) {
+            Button {
+                handle(player.previous())
+            } label: {
+                Image(systemName: "backward.end.fill")
+                    .font(.title2)
+                    .frame(width: 56, height: 56)
+            }
+            .accessibilityLabel(Text("player.previous"))
+
+            Button {
+                player.togglePause()
+                lastTick = nil
+            } label: {
+                Image(systemName: player.isPaused ? "play.fill" : "pause.fill")
+                    .font(.largeTitle)
+                    .frame(width: 72, height: 72)
+            }
+            .accessibilityLabel(Text(pauseLabel))
+
+            Button {
+                handle(player.skip())
+            } label: {
+                Image(systemName: "forward.end.fill")
+                    .font(.title2)
+                    .frame(width: 56, height: 56)
+            }
+            .accessibilityLabel(Text("player.skip"))
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 6)
+        .glassPanel(cornerRadius: 44)
+    }
+
+    // MARK: What is on screen
+
+    private var pauseLabel: LocalizedStringKey {
+        player.isPaused ? "player.resume" : "player.pause"
+    }
+
+    /// During rest the upcoming exercise is shown, so the user can get into position.
+    private var shownItem: SessionItem? {
+        player.phase == .rest ? player.nextItem : player.currentItem
+    }
+
+    private var shownExercise: Exercise? {
+        shownItem.flatMap { content.exercise(id: $0.exerciseID) }
+    }
+
+    private var shownName: String {
+        shownExercise?.displayName(locale) ?? ""
+    }
+
+    private var phaseTitle: LocalizedStringKey {
+        switch player.phase {
+        case .ready: "player.getReady"
+        case .rest: "player.restNext"
+        case .work, .finished: player.currentItem?.role.titleKey ?? "role.work"
+        }
+    }
+
+    // MARK: Clock and cues
+
+    private func advance(to now: Date) {
+        defer { lastTick = now }
+        guard let previous = lastTick, !player.isPaused, !player.isFinished else { return }
+        // Long gaps mean the app was not on screen; do not jump ahead.
+        let delta = min(now.timeIntervalSince(previous), 0.5)
+        handle(player.tick(delta * (fastTimers ? 10 : 1)))
+    }
+
+    private func handle(_ events: [WorkoutPlayer.Event]) {
+        for event in events {
+            switch event {
+            case .countdown:
+                countdownBeats += 1
+                play(1103)
+            case .started(let phase):
+                if phase == .work {
+                    phaseBeats += 1
+                    play(1113)
+                } else if phase == .rest {
+                    phaseBeats += 1
+                    play(1114)
+                }
+            case .finished:
+                phaseBeats += 1
+                play(1114)
+            }
+        }
+    }
+
+    private func play(_ soundID: SystemSoundID) {
+        if soundCues { AudioServicesPlaySystemSound(soundID) }
+    }
+
+    /// A workout counts once at least one exercise was done rather than skipped.
+    private func save() {
+        guard !saved, player.completedItems > 0 else { return }
+        saved = true
+        modelContext.insert(WorkoutLog(
+            sessionID: session.id,
+            day: context.today,
+            activeSec: Int(player.activeSeconds.rounded()),
+            completedItems: player.completedItems,
+            skippedItems: player.skippedItems
+        ))
+    }
+}
+
+struct WorkoutSummaryView: View {
+    let player: WorkoutPlayer
+    let saved: Bool
+    let streak: Int
+    let onDone: () -> Void
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Spacer()
+            Image(systemName: saved ? "checkmark.seal.fill" : "forward.end.circle")
+                .font(.system(size: 72))
+                .foregroundStyle(.tint)
+                .accessibilityHidden(true)
+            Text(title)
+                .font(.largeTitle.bold())
+                .multilineTextAlignment(.center)
+            if saved {
+                HStack(spacing: 12) {
+                    stat("summary.minutes", value: max(1, Int((player.activeSeconds / 60).rounded())))
+                    stat("summary.exercises", value: player.completedItems)
+                    stat("progress.currentStreak", value: streak)
+                }
+            } else {
+                Text("summary.skipped.message")
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            Spacer()
+            Button(action: onDone) {
+                Text("common.done")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+        }
+        .padding(24)
+        .frame(maxWidth: 560)
+    }
+
+    private var title: LocalizedStringKey {
+        saved ? "summary.title" : "summary.skipped.title"
+    }
+
+    private func stat(_ title: LocalizedStringKey, value: Int) -> some View {
+        VStack(spacing: 4) {
+            Text("\(value)")
+                .font(.title.bold())
+                .monospacedDigit()
+            Text(title)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 16)
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
