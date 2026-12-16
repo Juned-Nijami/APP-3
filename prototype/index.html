@@ -120,7 +120,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .full{background:radial-gradient(130% 46% at 50% 0%,var(--wash),transparent 62%),var(--bg)}
 @media (prefers-reduced-transparency: reduce){.glass,.tabbar,.nav button,.ctl button:not(.main),.pill,.seg,.sheet{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
 /* ---------- iPad ---------- */
-.phone.ipad{width:min(100vw,880px)}
+.phone.ipad{width:min(100vw,880px)}.phone.ipad.duo{width:min(100vw,620px)}.tools .seg{padding:2px;border-radius:999px}.tools .seg button{border:0;background:none;padding:4px 9px}.tools .seg button.on{background:var(--accent);color:#fff}
 .ipad .tabbar{position:static;order:-1;flex:none;width:min(92%,460px);margin:14px auto 0;inset:auto}
 .ipad .tabbar button{flex-direction:row;justify-content:center;gap:7px;font-size:13px}
 .ipad .tabbar svg{width:18px;height:18px}
@@ -312,10 +312,10 @@ function player(){const p=st.player,s=st.plan.sessions[p.order],it=s.items[p.i],
 const fmt=s=>Math.floor(s/60)+':'+String(Math.ceil(s)%60).padStart(2,'0');
 
 /* ---------- render ---------- */
-function tools(){$('#tools').innerHTML=`<button data-a="lang">${t('tLang')}</button><button data-a="theme">${st.theme==='dark'?t('tLight'):t('tDark')}</button><button data-a="device">${st.device==='ipad'?'iPhone':'iPad'}</button><button data-a="fast" class="${st.fast?'on':''}">${t('tFast')}</button>${st.screen==='main'?`<button data-a="nextDay">${t('tDay')} →</button><span>${t('day',{n:st.day+1})}</span>`:''}<button data-a="restart">${t('tRestart')}</button>`;}
+function tools(){$('#tools').innerHTML=`<button data-a="lang">${t('tLang')}</button><button data-a="theme">${st.theme==='dark'?t('tLight'):t('tDark')}</button><span class="seg">${[['iphone','iPhone'],['duo','Duo open'],['ipad','iPad']].map(([v,l])=>`<button class="${st.device===v?'on':''}" data-a="device" data-v="${v}">${l}</button>`).join('')}</span><button data-a="fast" class="${st.fast?'on':''}">${t('tFast')}</button>${st.screen==='main'?`<button data-a="nextDay">${t('tDay')} →</button><span>${t('day',{n:st.day+1})}</span>`:''}<button data-a="restart">${t('tRestart')}</button>`;}
 function render(){
  document.documentElement.dataset.theme=st.theme;document.documentElement.lang=st.lang;
- const ph=$('#phone');ph.classList.toggle('ipad',st.device==='ipad');ph.dir=st.lang==='ar'?'rtl':'ltr';$('#tools').dir=ph.dir;tools();
+ const ph=$('#phone');ph.classList.toggle('ipad',st.device!=='iphone');ph.classList.toggle('duo',st.device==='duo');ph.dir=st.lang==='ar'?'rtl':'ltr';$('#tools').dir=ph.dir;tools();
  let h='';
  if(st.screen==='intro')h=intro();
  else if(st.screen==='onb')h=onboarding();
@@ -389,7 +389,7 @@ const A={
  lang(){st.lang=st.lang==='en'?'ar':'en';render.keep=true;render();},
  theme(){st.theme=st.theme==='dark'?'light':'dark';render.keep=true;render();},
  fast(){st.fast=!st.fast;tools();},
- device(){st.device=st.device==='ipad'?'iphone':'ipad';render.keep=true;render();},
+ device(d){st.device=d.v;render.keep=true;render();},
  nextDay(){st.day=Math.min(27,st.day+1);render();},
  reminder(){st.reminder=!st.reminder;render.keep=true;render();},
  units(d){st.units=d.v;render.keep=true;render();},

@@ -13,6 +13,7 @@ Core promise: a 10 to 20 minute no-equipment workout every day, with a clear pla
 
 - **Liquid Glass.** The app follows Apple's Liquid Glass design (iOS 26 and later): navigation and controls float as glass above the content (tab bar, toolbars, sheets, player controls, primary buttons), while content cards stay solid for legibility. Standard SwiftUI components pick this up automatically when built with the iOS 26 SDK; custom controls use the system glass effect APIs, not hand-made blur.
 - **Older systems.** On iOS 17 and 18 the same screens fall back to standard materials. Reduce Transparency and Increase Contrast are respected.
+- **iPhone Duo (Apple's foldable).** Folded, the outer display behaves like a small iPhone and uses the iPhone layout. Unfolded, the inner display is reported to use regular size classes like an iPad, so it gets the iPad layout. Layouts are driven by size classes and available width, never by device model or fixed dimensions, and a fold or unfold mid-workout keeps the timer and position. Device figures (5.4-inch outer, 7.6-inch inner) come from third-party developer write-ups, not Apple's own pages, and need checking against Apple's documentation and the Duo simulator.
 - **Universal app.** One app for iPhone and iPad. On iPad the tab bar moves to the top, content sits in a readable centred column, detail screens use two columns where it helps (figure beside muscles), sheets are centred, both orientations and Split View are supported.
 - **Widgets** are offered on iPhone and iPad.
 
@@ -265,6 +266,7 @@ Each task is under 2 hours and ends with: build, run tests, commit, 3-line summa
 **Polish**
 27a. Liquid Glass pass: glass effect on custom controls (player controls, floating action buttons, pills) with material fallback below iOS 26, Reduce Transparency check.
 27b. iPad layouts: top tab bar, centred column, two-column detail and player, centred sheets, both orientations, Split View.
+27c. iPhone Duo: verify both displays in the simulator, fold and unfold during a workout without losing state, widget sizes on both displays.
 28. Arabic translation pass and RTL audit of every screen.
 29. Accessibility pass: Dynamic Type up to accessibility sizes, VoiceOver labels and order, contrast in dark mode.
 30. Plan completion → next 4-week block; edge cases (midnight rollover, time-zone change, clock set back).
@@ -288,7 +290,7 @@ Each has a recommended default. "Approve with defaults" accepts all of them.
 **Product**
 
 3a. **Minimum iOS.** Default: keep iOS 17 as the minimum, with Liquid Glass on iOS 26+ and standard materials below. Alternative: raise the minimum to iOS 26 (simpler code, one look everywhere, but excludes older iPhones and iPads).
-3b. **Other devices.** iPhone and iPad are in scope. Tell me what "duo" refers to (Apple Watch, Mac, a foldable, or something else) so I can scope it.
+3b. **Devices.** Decided: iPhone, iPhone Duo (folded and unfolded) and iPad.
 
 4. **Audience and languages.** Default: as in the examples (beginners over 40; English + Arabic).
 5. **What "week 1 free" means.** Default: the *content* of plan week 1 is free forever, weeks 2+ need a subscription. Alternative: 7 calendar days of full access from install (can be bypassed by changing the device clock in an offline app).
