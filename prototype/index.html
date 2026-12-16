@@ -138,7 +138,7 @@ const SLUG={quadriceps:['quadriceps'],hamstrings:['hamstring'],glutes:['gluteal'
 const SKIP=new Set(['upperChest','lowerChest','innerQuad','outerQuad','upperAbs','lowerAbs','frontDeltoid','rearDeltoid','upperTrapezius','lowerTrapezius','rhomboids','rotatorCuff']);
 const S={
 en:{app:'FitStart',tag:'10 to 20 minutes a day. No equipment.',welcome:'Welcome to FitStart',welcomeP:'A short home workout every day, with a clear 4-week plan built for you.',start:'Get started',next:'Continue',back:'Back',
- goalQ:'What is your main goal?',g_strength:'Build strength',g_strength_d:'Firmer legs, arms and core',g_move:'Move more',g_move_d:'A daily habit that sticks',g_mob:'Mobility and balance',g_mob_d:'Move more freely',g_gen:'General fitness',g_gen_d:'A bit of everything',
+ goalQ:'What are your goals?',goalP:'Pick one, or combine two in a single plan.',combined:'Combined plan: {a} + {b}',g_strength:'Build strength',g_strength_d:'Firmer legs, arms and core',g_move:'Move more',g_move_d:'A daily habit that sticks',g_mob:'Mobility and balance',g_mob_d:'Move more freely',g_gen:'General fitness',g_gen_d:'A bit of everything',
  levelQ:'How active are you now?',l1:'New to exercise',l1d:'About 10 minutes, gentle pace',l2:'Getting back into it',l2d:'About 15 minutes',l3:'Already active',l3d:'About 20 minutes',
  daysQ:'How many days per week?',daysP:'Rest days never break your streak.',days:'days',
  remQ:'When should we remind you?',remP:'One reminder on training days. You can change it later.',
@@ -155,7 +155,7 @@ en:{app:'FitStart',tag:'10 to 20 minutes a day. No equipment.',welcome:'Welcome 
  cr1:'Exercise illustrations',cr1d:'Workout Guide by Bryl Lim, based on Everkinetic, via GymMane. CC BY-SA 4.0.',cr2:'Body map',cr2d:'MuscleMap by Melih Colpan. MIT License.',
  tLang:'العربية',tDark:'Dark',tLight:'Light',tDay:'Next day',tFast:'Fast timers',tRestart:'Restart',day:'Day {n}'},
 ar:{app:'فِت ستارت',tag:'من 10 إلى 20 دقيقة يوميًا. بدون أدوات.',welcome:'مرحبًا بك في فِت ستارت',welcomeP:'تمرين منزلي قصير كل يوم، مع خطة واضحة لأربعة أسابيع مصممة لك.',start:'ابدأ الآن',next:'متابعة',back:'رجوع',
- goalQ:'ما هدفك الرئيسي؟',g_strength:'بناء القوة',g_strength_d:'ساقان وذراعان وجذع أقوى',g_move:'حركة أكثر',g_move_d:'عادة يومية تستمر',g_mob:'المرونة والتوازن',g_mob_d:'تحرّك بحرية أكبر',g_gen:'لياقة عامة',g_gen_d:'قليل من كل شيء',
+ goalQ:'ما أهدافك؟',goalP:'اختر هدفًا واحدًا، أو اجمع هدفين في خطة واحدة.',combined:'خطة مدمجة: {a} + {b}',g_strength:'بناء القوة',g_strength_d:'ساقان وذراعان وجذع أقوى',g_move:'حركة أكثر',g_move_d:'عادة يومية تستمر',g_mob:'المرونة والتوازن',g_mob_d:'تحرّك بحرية أكبر',g_gen:'لياقة عامة',g_gen_d:'قليل من كل شيء',
  levelQ:'ما مستوى نشاطك حاليًا؟',l1:'جديد على التمارين',l1d:'نحو 10 دقائق بإيقاع هادئ',l2:'أعود إلى التمارين',l2d:'نحو 15 دقيقة',l3:'نشيط بالفعل',l3d:'نحو 20 دقيقة',
  daysQ:'كم يومًا في الأسبوع؟',daysP:'أيام الراحة لا تقطع سلسلتك.',days:'أيام',
  remQ:'متى نذكّرك؟',remP:'تذكير واحد في أيام التمرين. يمكنك تغييره لاحقًا.',
@@ -178,7 +178,7 @@ const mName=m=>MUSCLE[m][st.lang==='ar'?1:0];
 
 /* ---------- state ---------- */
 const fresh=()=>({lang:'en',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',fast:true,screen:'intro',step:0,
- profile:{goal:null,level:null,days:4,time:'07:30',accepted:false},plan:null,day:0,logs:[],sub:false,tab:'today',push:null,sheet:null,player:null,
+ profile:{goals:[],level:null,days:4,time:'07:30',accepted:false},plan:null,day:0,logs:[],sub:false,tab:'today',push:null,sheet:null,player:null,
  units:'kg',gender:'male',reminder:true,weights:[],payPlan:'yearly'});
 let st=fresh();
 
@@ -187,10 +187,10 @@ const PATTERN={3:[0,2,4],4:[0,1,3,5],5:[0,1,2,4,5],6:[0,1,2,3,4,5],7:[0,1,2,3,4,
 const POOL={full:['bodyweight_squat','PUSH','glute_bridge','bird_dog','dead_bug'],lower:['bodyweight_squat','glute_bridge','calf_raise','dead_bug','bird_dog'],upper:['PUSH','dead_bug','bird_dog','CORE','glute_bridge']};
 function generatePlan(p){
  const cfg={1:{work:30,rest:30,rounds:2,n:4},2:{work:35,rest:25,rounds:3,n:4},3:{work:40,rest:20,rounds:3,n:5}}[p.level];
- const order=p.goal==='strength'?['lower','upper','full']:p.goal==='mob'?['full','upper','lower']:['full','lower','upper'];
+ const ORD={strength:['lower','upper','full'],move:['full','lower','upper'],mob:['full','upper','lower'],gen:['upper','full','lower']},G=p.goals.length?p.goals:['gen'];
  const sessions=[];let o=0;
  for(let w=1;w<=4;w++)for(let d=0;d<p.days;d++){
-  const focus=order[o%3],work=cfg.work+(w-1)*(p.level===3?0:5),rest=cfg.rest;
+  const goal=G[o%G.length],focus=ORD[goal][Math.floor(o/G.length)%3],work=cfg.work+(w-1)*(p.level===3?0:5),rest=cfg.rest;
   const ids=POOL[focus].slice(0,cfg.n).map(x=>x==='PUSH'?(p.level>=2?'knee_push_up':'wall_push_up'):x==='CORE'?(p.level>=2?'plank':'calf_raise'):x);
   const items=[];
   [['arm_circles',30],['squat_reach',30]].forEach(([id,s])=>items.push({id,role:'warmup',work:s,rest:10}));
@@ -198,7 +198,7 @@ function generatePlan(p){
   [['cat_cow',40],['hamstring_stretch',40]].forEach(([id,s])=>items.push({id,role:'cooldown',work:s,rest:5}));
   items[items.length-1].rest=0;
   const secs=items.reduce((a,i)=>a+i.work+i.rest,0);
-  sessions.push({order:o,week:w,index:d,focus,items,ids:[...new Set(items.map(i=>i.id))],min:Math.min(20,Math.max(10,Math.round(secs/60)))});o++;
+  sessions.push({order:o,week:w,index:d,focus,goal:G.length>1?goal:null,items,ids:[...new Set(items.map(i=>i.id))],min:Math.min(20,Math.max(10,Math.round(secs/60)))});o++;
  }
  return {sessions};
 }
@@ -220,7 +220,7 @@ function bodyMap(p,s){
  return `<div class="bm" role="img" aria-label="${t('musclesWorked')}: ${label}">${one('Front')}${one('Back')}</div><div class="legend"><span><i style="background:var(--pri)"></i>${t('primary')}</span><span><i style="background:var(--sec)"></i>${t('secondary')}</span></div>`;
 }
 const chips=(p,s)=>p.map(m=>`<span class="chip p">${mName(m)}</span>`).join('')+s.map(m=>`<span class="chip s">${mName(m)}</span>`).join('');
-const focusName=f=>t('f_'+f);
+const focusName=f=>t('f_'+f);const gk=g=>({strength:'strength',move:'move',mob:'mob',gen:'gen'})[g];const combo=()=>st.profile.goals.length>1?`<p class="pill" style="margin:0 0 10px">${t('combined',{a:t('g_'+st.profile.goals[0]),b:t('g_'+st.profile.goals[1])})}</p>`:'';
 const icon={today:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',plan:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
 
 /* ---------- screens ---------- */
@@ -231,12 +231,12 @@ function onboarding(){
  const p=st.profile,i=st.step;let body='',can=true,cta=t('next');
  const opt=(key,val,title,desc)=>`<button class="opt ${p[key]===val?'on':''}" data-a="pick" data-k="${key}" data-v="${val}" aria-pressed="${p[key]===val}"><div><b>${title}</b><span>${desc}</span></div></button>`;
  if(i===0){body=`<div style="padding-top:30px" class="center"><div style="max-width:230px;margin:0 auto">${art('bodyweight_squat',true)}</div><h1>${t('welcome')}</h1><p class="sub">${t('welcomeP')}</p></div>`;cta=t('start');}
- if(i===1){body=`<h1>${t('goalQ')}</h1>`+opt('goal','strength',t('g_strength'),t('g_strength_d'))+opt('goal','move',t('g_move'),t('g_move_d'))+opt('goal','mob',t('g_mob'),t('g_mob_d'))+opt('goal','gen',t('g_gen'),t('g_gen_d'));can=!!p.goal;}
+ if(i===1){const g=(v,a,b)=>`<button class="opt ${p.goals.includes(v)?'on':''}" data-a="goal" data-v="${v}" aria-pressed="${p.goals.includes(v)}"><div class="grow"><b>${a}</b><span>${b}</span></div><div style="font-size:20px;color:var(--accent)">${p.goals.includes(v)?(p.goals.length>1?p.goals.indexOf(v)+1:'✓'):''}</div></button>`;body=`<h1>${t('goalQ')}</h1><p class="sub" style="margin-top:-6px">${t('goalP')}</p>`+g('strength',t('g_strength'),t('g_strength_d'))+g('move',t('g_move'),t('g_move_d'))+g('mob',t('g_mob'),t('g_mob_d'))+g('gen',t('g_gen'),t('g_gen_d'));can=p.goals.length>0;}
  if(i===2){body=`<h1>${t('levelQ')}</h1>`+opt('level',1,t('l1'),t('l1d'))+opt('level',2,t('l2'),t('l2d'))+opt('level',3,t('l3'),t('l3d'));can=!!p.level;}
  if(i===3){body=`<h1>${t('daysQ')}</h1><div class="card center"><div class="row" style="justify-content:center;gap:26px"><button class="btn soft" style="width:56px" data-a="days" data-v="-1" aria-label="-">−</button><div><div class="big">${p.days}</div><div class="sub">${t('days')}</div></div><button class="btn soft" style="width:56px" data-a="days" data-v="1" aria-label="+">+</button></div></div><p class="sub center">${t('daysP')}</p>`;}
  if(i===4){body=`<h1>${t('remQ')}</h1><div class="card center"><input type="time" id="time" value="${p.time}" aria-label="${t('remTime')}"></div><p class="sub center">${t('remP')}</p>`;}
  if(i===5){body=`<h1>${t('discT')}</h1><div class="card"><p>${t('discP')}</p></div><button class="opt ${p.accepted?'on':''}" data-a="accept" aria-pressed="${p.accepted}"><b>${p.accepted?'✓ ':''}${t('discOk')}</b></button>`;can=p.accepted;}
- if(i===6){const pl=generatePlan(p);body=`<div class="center" style="padding-top:20px"><div style="max-width:200px;margin:0 auto">${art('glute_bridge',true)}</div><h1>${t('readyT')}</h1><p class="sub">${t('readyP',{d:p.days,m:pl.sessions[0].min})}</p></div>${[1,2,3,4].map(w=>`<div class="list"><div class="item" style="cursor:default"><div class="grow"><div class="t">${t('week',{n:w})}${w===1?`<span class="badge">${t('free')}</span>`:''}</div><div class="d">${pl.sessions.filter(s=>s.week===w).map(s=>focusName(s.focus)).join(' · ')}</div></div></div></div>`).join('')}`;cta=t('startW1');}
+ if(i===6){const pl=generatePlan(p);body=`<div class="center" style="padding-top:20px"><div style="max-width:200px;margin:0 auto">${art('glute_bridge',true)}</div><h1>${t('readyT')}</h1><p class="sub">${t('readyP',{d:p.days,m:pl.sessions[0].min})}</p>${combo()}</div>${[1,2,3,4].map(w=>`<div class="list"><div class="item" style="cursor:default"><div class="grow"><div class="t">${t('week',{n:w})}${w===1?`<span class="badge">${t('free')}</span>`:''}</div><div class="d">${pl.sessions.filter(s=>s.week===w).map(s=>focusName(s.focus)).join(' · ')}</div></div></div></div>`).join('')}`;cta=t('startW1');}
  return `<div class="nav">${i>0?`<button data-a="obBack">‹ ${t('back')}</button>`:''}</div><div class="dots">${[0,1,2,3,4,5,6].map(n=>`<i class="${n<=i?'on':''}"></i>`).join('')}</div><div class="view">${body}</div><div class="foot"><button class="btn" data-a="obNext" ${can?'':'disabled'}>${cta}</button></div>`;
 }
 function sessionCard(s){return `<div class="row"><div class="thumb" style="width:84px;height:84px">${art(s.ids[2],false)}</div><div class="grow"><div class="sub small">${t('week',{n:s.week})} · ${t('day',{n:s.index+1})}</div><div style="font-size:22px;font-weight:800">${focusName(s.focus)}</div><div class="sub">${s.min} ${t('min')} · ${s.ids.length} ${t('exercises')}</div></div></div>`;}
@@ -247,7 +247,7 @@ function vToday(){const a=todayState(),n=streak();let c='';
  if(a.k==='locked')c=`<div class="card center"><div style="font-size:40px">🔒</div><h2 style="margin-top:4px">${t('locked')}</h2><p class="sub">${t('lockedP')}</p><button class="btn" data-a="paywall">${t('unlock')}</button></div>`;
  if(a.k==='finished')c=`<div class="card center"><h2>${t('finished')}</h2></div>`;
  return `<div class="view"><div class="row" style="justify-content:space-between"><h1 style="margin-bottom:6px">${t('hello')}</h1><span class="pill" aria-label="${t('streak',{n})}">🔥 ${n}</span></div><p class="sub" style="margin-top:0">${t('streak',{n})}</p>${c}</div>`;}
-function vPlan(){return `<div class="view"><h1>${t('plan')}</h1>${[1,2,3,4].map(w=>`<h3>${t('week',{n:w})}${w===1?` · ${t('free')}`:''}</h3><div class="list">${st.plan.sessions.filter(s=>s.week===w).map(s=>{const done=st.logs.some(l=>l.order===s.order),lock=s.week>1&&!st.sub,nx=nextSession()?.order===s.order;return `<button class="item" data-a="${lock?'paywall':'open'}" data-o="${s.order}"><div class="thumb">${art(s.ids[2],false)}</div><div class="grow"><div class="t">${focusName(s.focus)}</div><div class="d">${s.min} ${t('min')} · ${s.ids.length} ${t('exercises')}</div></div><span class="${lock?'lock':''}" style="color:${done?'var(--ok)':nx&&!lock?'var(--accent)':''};font-weight:700">${done?'✓':lock?'🔒':nx?'●':''}</span><span class="chev">›</span></button>`;}).join('')}</div>`).join('')}</div>`;}
+function vPlan(){return `<div class="view"><h1>${t('plan')}</h1>${combo()}${[1,2,3,4].map(w=>`<h3>${t('week',{n:w})}${w===1?` · ${t('free')}`:''}</h3><div class="list">${st.plan.sessions.filter(s=>s.week===w).map(s=>{const done=st.logs.some(l=>l.order===s.order),lock=s.week>1&&!st.sub,nx=nextSession()?.order===s.order;return `<button class="item" data-a="${lock?'paywall':'open'}" data-o="${s.order}"><div class="thumb">${art(s.ids[2],false)}</div><div class="grow"><div class="t">${focusName(s.focus)}</div><div class="d">${s.goal?t('g_'+gk(s.goal))+' · ':''}${s.min} ${t('min')} · ${s.ids.length} ${t('exercises')}</div></div><span class="${lock?'lock':''}" style="color:${done?'var(--ok)':nx&&!lock?'var(--accent)':''};font-weight:700">${done?'✓':lock?'🔒':nx?'●':''}</span><span class="chev">›</span></button>`;}).join('')}</div>`).join('')}</div>`;}
 function vSession(s){const m=musclesOf(s.ids),grp=r=>s.items.filter((x,i,a)=>x.role===r&&a.findIndex(y=>y.id===x.id)===i);
  const rounds=Math.max(...s.items.map(i=>i.round||1));
  const sec=(r,label)=>`<h3>${label}</h3><div class="list">${grp(r).map(i=>`<button class="item" data-a="exercise" data-id="${i.id}"><div class="thumb">${art(i.id,false)}</div><div class="grow"><div class="t">${exName(i.id)}</div><div class="d">${i.work} ${t('sec')}${r==='work'&&rounds>1?' × '+rounds:''}</div></div><span class="chev">›</span></button>`).join('')}</div>`;
@@ -329,6 +329,7 @@ const A={
  skipIntro(){st.screen='onb';render();},
  pick(d){st.profile[d.k]=isNaN(d.v)?d.v:+d.v;render();},
  days(d){st.profile.days=Math.min(7,Math.max(3,st.profile.days+ +d.v));render();},
+ goal(d){const g=st.profile.goals,i=g.indexOf(d.v);if(i>=0)g.splice(i,1);else{if(g.length>=2)g.shift();g.push(d.v);}render.keep=true;render();},
  accept(){st.profile.accepted=!st.profile.accepted;render();},
  obBack(){st.step--;render();},
  obNext(){const ti=$('#time');if(ti)st.profile.time=ti.value;if(st.step<6){st.step++;}else{st.plan=generatePlan(st.profile);st.screen='main';}render();},

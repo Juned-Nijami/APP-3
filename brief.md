@@ -16,7 +16,7 @@ Core promise: a 10 to 20 minute no-equipment workout every day, with a clear pla
 |---|---|---|
 | L1 | Launch intro | About 3 seconds: a man or woman exercising (looping clip or image sequence), app name fades in. Shown on every cold start, tap to skip, replaced by a still image when Reduce Motion is on |
 | O1 | Welcome | Promise, "Get started" |
-| O2 | Goal | Single choice: build strength / move more / mobility and balance / general fitness |
+| O2 | Goals | Pick one, or combine two into a single plan: build strength / move more / mobility and balance / general fitness |
 | O3 | Fitness level | New to exercise / getting back into it / already active |
 | O4 | Days per week | 3 to 7 |
 | O5 | Reminder time | Time picker; the system notification prompt appears only after the user taps "Remind me" |
@@ -119,7 +119,7 @@ Each exercise must have `animation`, `images`, or both. The 12 placeholders use 
 ### 2.2 User data (SwiftData on iOS, Room later on Android)
 
 **UserProfile** (one row)
-`goal` (`strength` | `move_more` | `mobility` | `general`), `level` (1–3), `daysPerWeek` (3–7), `reminderEnabled`, `reminderTime` (`HH:mm`), `units` (`metric` | `imperial`), `disclaimerAcceptedAt`, `onboardingCompletedAt`
+`goals` (one or two of `strength` | `move_more` | `mobility` | `general`, in priority order), `level` (1–3), `daysPerWeek` (3–7), `reminderEnabled`, `reminderTime` (`HH:mm`), `units` (`metric` | `imperial`), `disclaimerAcceptedAt`, `onboardingCompletedAt`
 
 **Plan**
 `id`, `createdAt`, `generatorVersion`, `blockIndex` (1 for the first 4 weeks, 2 for the next…), inputs snapshot (`goal`, `level`, `daysPerWeek`), `sessions[]`
@@ -144,6 +144,7 @@ Subscription state is never stored: StoreKit 2 `Transaction.currentEntitlements`
 ### 2.3 Rules (all unit tested)
 
 - **Plan generator**: deterministic, no randomness. Inputs: goal, level, days per week, exercise catalog. Output: 4 weeks × `daysPerWeek` sessions. Level sets session length (about 10, 15, 20 minutes) and work/rest ratio; goal weights the category mix; each week progresses slightly (more work time or one extra round); every session is warm-up → work rounds → cool-down; total always within 10–20 minutes; level-1 plans use only `impact: low`.
+- **Combined plans**: with two goals, sessions alternate between them in one calendar (goal A, goal B, goal A…), each following its own focus rotation and progression. One streak, one calendar, one set of reminders. Each session records which goal it serves.
 - **Schedule**: the plan is an ordered list. "Today's workout" is the next incomplete session; training days are spread evenly over the week. A missed day does not skip content.
 - **Streak**: consecutive scheduled training days completed. Rest days do not break the streak; a missed training day does.
 - **Entitlement**: week 1 sessions are always free. Weeks 2–4 and later blocks need an active subscription or trial.
@@ -217,6 +218,7 @@ Each task is under 2 hours and ends with: build, run tests, commit, 3-line summa
 
 **Plan**
 6. `PlanGenerator`: session structure and category mix per goal and level, with tests.
+6a. `PlanGenerator`: combined two-goal plans (alternation, per-goal rotation), with tests and a golden fixture.
 7. `PlanGenerator`: weekly progression, 10–20 minute bound, low-impact rule, golden fixtures.
 8. SwiftData models, container, mapping to Core types, in-memory store tests.
 9. `StreakCalculator`, schedule ("today's session") and progress stats, with tests.
