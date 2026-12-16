@@ -10,6 +10,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  core-linux:
+    name: Core tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        working-directory: Packages/FitStartCore
+        run: swift test
+
   core:
     name: Core tests (Swift package)
     runs-on: macos-latest
