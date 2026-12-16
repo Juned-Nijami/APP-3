@@ -8,6 +8,7 @@ struct ProgressScreen: View {
     @Environment(AppContent.self) private var content
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \WeightEntry.date, order: .reverse) private var weights: [WeightEntry]
+    @Query(sort: \WorkoutLog.finishedAt) private var logs: [WorkoutLog]
     @State private var addingWeight = false
 
     var body: some View {
@@ -18,6 +19,13 @@ struct ProgressScreen: View {
                 LabeledContent("progress.bestStreak") { Text("\(snapshot.bestStreak)") }
                 LabeledContent("progress.totalMinutes") { Text("\(snapshot.totalMinutes)") }
                 LabeledContent("progress.workouts") { Text("\(snapshot.totalWorkouts)") }
+                NavigationLink("history.title") {
+                    HistoryScreen(context: context, logs: logs)
+                }
+            }
+
+            Section("progress.minutesByWeek") {
+                WeeklyMinutesChart(minutes: context.minutesByWeek)
             }
 
             Section {
@@ -45,6 +53,9 @@ struct ProgressScreen: View {
             }
 
             Section {
+                if weights.count >= 2 {
+                    WeightChart(entries: weights, units: context.profile.units)
+                }
                 if weights.isEmpty {
                     Text("progress.weight.empty")
                         .foregroundStyle(.secondary)

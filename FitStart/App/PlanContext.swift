@@ -23,6 +23,14 @@ struct PlanContext {
         ProgressCalculator.nextSession(in: plan, completed: completed)
     }
 
+    var coachTips: [CoachTip] {
+        Coach.tips(plan: plan, planStart: planStart, completed: completed, today: today)
+    }
+
+    var minutesByWeek: [Int] {
+        ProgressCalculator.minutesByWeek(planStart: planStart, completed: completed)
+    }
+
     var doneSessionIDs: Set<String> {
         Set(completed.map(\.sessionID))
     }

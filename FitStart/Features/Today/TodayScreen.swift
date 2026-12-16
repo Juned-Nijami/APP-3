@@ -45,6 +45,8 @@ struct TodayScreen: View {
             case .finished:
                 status(symbol: "trophy.fill", title: "today.finished.title", message: "today.finished.message")
             }
+
+            CoachSection(tips: context.coachTips)
         }
         .navigationTitle("tab.today")
     }
