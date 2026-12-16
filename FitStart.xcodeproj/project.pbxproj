@@ -36,6 +36,12 @@
 			path = FitStartTests;
 			sourceTree = "<group>";
 		};
+		F1A500000000000000000020 /* Content */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = Content;
+			path = Shared/content;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -61,6 +67,7 @@
 			isa = PBXGroup;
 			children = (
 				F1A50000000000000000001E /* FitStart */,
+				F1A500000000000000000020 /* Content */,
 				F1A50000000000000000001F /* FitStartTests */,
 				F1A500000000000000000003 /* Products */,
 			);
@@ -92,6 +99,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				F1A50000000000000000001E /* FitStart */,
+				F1A500000000000000000020 /* Content */,
 			);
 			name = FitStart;
 			packageProductDependencies = (

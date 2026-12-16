@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "credits": {
+    "workout_guide": {
+      "title": "Workout Guide",
+      "author": "Bryl Lim, based on Everkinetic, prepared by InlitX (GymMane)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://github.com/bryllim/workout-guide",
+      "changes": "Coordinates rounded to one decimal place; tinted with the app colour."
+    }
+  },
+  "exercises": [
+    {
+      "id": "arm_circles",
+      "name": {
+        "en": "Arm Circles",
+        "ar": "دوائر الذراعين"
+      },
+      "instructions": {
+        "en": [
+          "Stand tall with your arms out to the sides.",
+          "Draw small circles forward, slowly making them bigger.",
+          "Halfway through, reverse the direction."
+        ],
+        "ar": [
+          "قف منتصبًا ومدّ ذراعيك إلى الجانبين.",
+          "ارسم دوائر صغيرة إلى الأمام ثم كبّرها تدريجيًا.",
+          "في منتصف الوقت اعكس الاتجاه."
+        ]
+      },
+      "category": "mobility",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "upper_back"
+      ],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": false,
+      "roles": [
+        "warmup"
+      ],
+      "illustration": {
+        "asset": "arm_circles",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "squat_reach",
+      "name": {
+        "en": "Squat to Overhead Reach",
+        "ar": "قرفصاء مع رفع الذراعين"
+      },
+      "instructions": {
+        "en": [
+          "Stand with feet shoulder-width apart.",
+          "Lower into a comfortable squat.",
+          "Stand up and reach both arms overhead."
+        ],
+        "ar": [
+          "قف والقدمان بعرض الكتفين.",
+          "انزل إلى وضع القرفصاء بقدر مريح.",
+          "انهض وارفع ذراعيك فوق رأسك."
+        ]
+      },
+      "category": "mobility",
+      "primaryMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": false,
+      "roles": [
+        "warmup"
+      ],
+      "illustration": {
+        "asset": "squat_reach",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "bodyweight_squat",
+      "name": {
+        "en": "Bodyweight Squat",
+        "ar": "القرفصاء بوزن الجسم"
+      },
+      "instructions": {
+        "en": [
+          "Stand with feet shoulder-width apart, arms forward.",
+          "Push your hips back and bend your knees.",
+          "Go as low as is comfortable, then stand up."
+        ],
+        "ar": [
+          "قف والقدمان بعرض الكتفين والذراعان إلى الأمام.",
+          "ادفع الوركين إلى الخلف واثنِ الركبتين.",
+          "انزل بقدر ما يريحك ثم انهض."
+        ]
+      },
+      "category": "lower",
+      "primaryMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings",
+        "calves",
+        "abs"
+      ],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": false,
+      "roles": [
+        "work"
+      ],
+      "illustration": {
+        "asset": "bodyweight_squat",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "glute_bridge",
+      "name": {
+        "en": "Glute Bridge",
+        "ar": "جسر الأرداف"
+      },
+      "instructions": {
+        "en": [
+          "Lie on your back, knees bent, feet flat.",
+          "Press through your heels and lift your hips.",
+          "Pause at the top, then lower slowly."
+        ],
+        "ar": [
+          "استلقِ على ظهرك مع ثني الركبتين والقدمان على الأرض.",
+          "اضغط بكعبيك وارفع الوركين.",
+          "توقف لحظة في الأعلى ثم انزل ببطء."
+        ]
+      },
+      "category": "lower",
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "abs"
+      ],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": false,
+      "roles": [
+        "work"
+      ],
+      "illustration": {
+        "asset": "glute_bridge",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "calf_raise",
+      "name": {
+        "en": "Standing Calf Raise",
+        "ar": "رفع الكعبين وقوفًا"
+      },
+      "instructions": {
+        "en": [
+          "Stand tall, holding a wall or chair for balance.",
+          "Rise onto the balls of your feet.",
+          "Lower your heels slowly."
+        ],
+        "ar": [
+          "قف منتصبًا واستند إلى جدار أو كرسي للتوازن.",
+          "ارتفع على مشطي القدمين.",
+          "أنزل الكعبين ببطء."
+        ]
+      },
+      "category": "lower",
+      "primaryMuscles": [
+        "calves"
+      ],
+      "secondaryMuscles": [],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": false,
+      "roles": [
+        "work"
+      ],
+      "illustration": {
+        "asset": "calf_raise",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "wall_push_up",
+      "name": {
+        "en": "Wall Push-Up",
+        "ar": "ضغط على الجدار"
+      },
+      "instructions": {
+        "en": [
+          "Stand an arm’s length from a wall, hands on it at chest height.",
+          "Bend your elbows and bring your chest toward the wall.",
+          "Push back to the start."
+        ],
+        "ar": [
+          "قف على بُعد ذراع من الجدار وضع يديك عليه بمستوى الصدر.",
+          "اثنِ المرفقين وقرّب صدرك من الجدار.",
+          "ادفع عائدًا إلى وضع البداية."
+        ]
+      },
+      "category": "upper",
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": false,
+      "roles": [
+        "work"
+      ],
+      "illustration": {
+        "asset": "wall_push_up",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "knee_push_up",
+      "name": {
+        "en": "Knee Push-Up",
+        "ar": "ضغط على الركبتين"
+      },
+      "instructions": {
+        "en": [
+          "Start on hands and knees, body straight from head to knees.",
+          "Lower your chest toward the floor.",
+          "Push back up."
+        ],
+        "ar": [
+          "ابدأ على اليدين والركبتين والجسم مستقيم من الرأس إلى الركبتين.",
+          "أنزل صدرك نحو الأرض.",
+          "ادفع صاعدًا."
+        ]
+      },
+      "category": "upper",
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "abs"
+      ],
+      "level": 2,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": false,
+      "roles": [
+        "work"
+      ],
+      "illustration": {
+        "asset": "knee_push_up",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "bird_dog",
+      "name": {
+        "en": "Bird Dog",
+        "ar": "تمرين الطائر والكلب"
+      },
+      "instructions": {
+        "en": [
+          "Start on hands and knees.",
+          "Extend one arm forward and the opposite leg back.",
+          "Hold briefly, return, and switch sides."
+        ],
+        "ar": [
+          "ابدأ على اليدين والركبتين.",
+          "مدّ ذراعًا إلى الأمام والساق المعاكسة إلى الخلف.",
+          "اثبت قليلًا ثم عُد وبدّل الجهة."
+        ]
+      },
+      "category": "core",
+      "primaryMuscles": [
+        "lower_back",
+        "abs"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "shoulders"
+      ],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": true,
+      "roles": [
+        "work"
+      ],
+      "illustration": {
+        "asset": "bird_dog",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "dead_bug",
+      "name": {
+        "en": "Dead Bug",
+        "ar": "تمرين الحشرة المقلوبة"
+      },
+      "instructions": {
+        "en": [
+          "Lie on your back, arms up, knees bent at 90 degrees.",
+          "Lower one arm and the opposite leg toward the floor.",
+          "Return and switch sides, keeping your back flat."
+        ],
+        "ar": [
+          "استلقِ على ظهرك وارفع ذراعيك واثنِ ركبتيك بزاوية 90 درجة.",
+          "أنزل ذراعًا والساق المعاكسة نحو الأرض.",
+          "عُد وبدّل الجهة مع إبقاء ظهرك ملامسًا للأرض."
+        ]
+      },
+      "category": "core",
+      "primaryMuscles": [
+        "abs"
+      ],
+      "secondaryMuscles": [
+        "obliques",
+        "hip_flexors"
+      ],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": true,
+      "roles": [
+        "work"
+      ],
+      "illustration": {
+        "asset": "dead_bug",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "plank",
+      "name": {
+        "en": "Plank",
+        "ar": "البلانك"
+      },
+      "instructions": {
+        "en": [
+          "Rest on your forearms and toes.",
+          "Keep your body in a straight line.",
+          "Breathe steadily and hold."
+        ],
+        "ar": [
+          "استند على الساعدين وأصابع القدمين.",
+          "حافظ على استقامة جسمك.",
+          "تنفّس بانتظام واثبت."
+        ]
+      },
+      "category": "core",
+      "primaryMuscles": [
+        "abs"
+      ],
+      "secondaryMuscles": [
+        "obliques",
+        "shoulders"
+      ],
+      "level": 2,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 30,
+      "defaultReps": null,
+      "perSide": false,
+      "roles": [
+        "work"
+      ],
+      "illustration": {
+        "asset": "plank",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "cat_cow",
+      "name": {
+        "en": "Cat-Cow Stretch",
+        "ar": "تمدد القطة والبقرة"
+      },
+      "instructions": {
+        "en": [
+          "Start on hands and knees.",
+          "Round your back up toward the ceiling.",
+          "Then gently arch it and lift your chest."
+        ],
+        "ar": [
+          "ابدأ على اليدين والركبتين.",
+          "قوّس ظهرك إلى الأعلى.",
+          "ثم اخفضه برفق وارفع صدرك."
+        ]
+      },
+      "category": "mobility",
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "abs",
+        "upper_back"
+      ],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 40,
+      "defaultReps": null,
+      "perSide": false,
+      "roles": [
+        "cooldown"
+      ],
+      "illustration": {
+        "asset": "cat_cow",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    },
+    {
+      "id": "hamstring_stretch",
+      "name": {
+        "en": "Hamstring Stretch",
+        "ar": "تمدد عضلات الفخذ الخلفية"
+      },
+      "instructions": {
+        "en": [
+          "Extend one leg in front of you.",
+          "Hinge forward from the hips with a straight back.",
+          "Hold, then switch legs."
+        ],
+        "ar": [
+          "مدّ ساقًا واحدة أمامك.",
+          "مِل إلى الأمام من الوركين مع استقامة الظهر.",
+          "اثبت ثم بدّل الساق."
+        ]
+      },
+      "category": "mobility",
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "calves"
+      ],
+      "level": 1,
+      "impact": "low",
+      "mode": "timed",
+      "defaultDurationSec": 40,
+      "defaultReps": null,
+      "perSide": true,
+      "roles": [
+        "cooldown"
+      ],
+      "illustration": {
+        "asset": "hamstring_stretch",
+        "frames": 3,
+        "credit": "workout_guide"
+      }
+    }
+  ]
+}

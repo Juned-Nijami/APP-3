@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FitStart exercise catalogue",
+  "description": "Platform-neutral exercise content shared by the iOS app and a future Android app.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "credits",
+    "exercises"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "credits": {
+      "type": "object",
+      "description": "Attribution records, keyed by the id that illustrations refer to. Drives the Credits screen.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "title",
+          "author",
+          "license"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "licenseUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "changes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "instructions",
+          "category",
+          "primaryMuscles",
+          "secondaryMuscles",
+          "level",
+          "impact",
+          "mode",
+          "perSide",
+          "roles",
+          "illustration"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "name": {
+            "type": "object",
+            "required": [
+              "en"
+            ],
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ar": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "instructions": {
+            "type": "object",
+            "required": [
+              "en"
+            ],
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "category": {
+            "enum": [
+              "lower",
+              "upper",
+              "core",
+              "cardio",
+              "mobility"
+            ]
+          },
+          "primaryMuscles": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "quadriceps",
+                "hamstrings",
+                "glutes",
+                "calves",
+                "hip_flexors",
+                "adductors",
+                "abductors",
+                "abs",
+                "obliques",
+                "lower_back",
+                "upper_back",
+                "chest",
+                "shoulders",
+                "biceps",
+                "triceps",
+                "forearms",
+                "neck"
+              ]
+            },
+            "minItems": 1
+          },
+          "secondaryMuscles": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "quadriceps",
+                "hamstrings",
+                "glutes",
+                "calves",
+                "hip_flexors",
+                "adductors",
+                "abductors",
+                "abs",
+                "obliques",
+                "lower_back",
+                "upper_back",
+                "chest",
+                "shoulders",
+                "biceps",
+                "triceps",
+                "forearms",
+                "neck"
+              ]
+            }
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "Lowest fitness level the exercise suits."
+          },
+          "impact": {
+            "enum": [
+              "low",
+              "medium"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "timed",
+              "reps"
+            ]
+          },
+          "defaultDurationSec": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 5
+          },
+          "defaultReps": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "perSide": {
+            "type": "boolean"
+          },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "warmup",
+                "work",
+                "cooldown"
+              ]
+            }
+          },
+          "illustration": {
+            "type": "object",
+            "required": [
+              "asset",
+              "frames",
+              "credit"
+            ],
+            "additionalProperties": false,
+            "description": "Line drawing stored as art/<asset>.txt: one SVG path (512x512 grid, even-odd fill) per line, one line per frame from start to end position.",
+            "properties": {
+              "asset": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "credit": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
