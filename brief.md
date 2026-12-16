@@ -14,6 +14,7 @@ Core promise: a 10 to 20 minute no-equipment workout every day, with a clear pla
 ### Onboarding (shown once, NavigationStack)
 | # | Screen | Notes |
 |---|---|---|
+| L1 | Launch intro | About 3 seconds: a man or woman exercising (looping clip or image sequence), app name fades in. Shown on every cold start, tap to skip, replaced by a still image when Reduce Motion is on |
 | O1 | Welcome | Promise, "Get started" |
 | O2 | Goal | Single choice: build strength / move more / mobility and balance / general fitness |
 | O3 | Fitness level | New to exercise / getting back into it / already active |
@@ -194,6 +195,7 @@ Each task is under 2 hours and ends with: build, run tests, commit, 3-line summa
 
 **Foundation**
 1. Project skeleton: Xcode project (iOS 17), app target with an empty 4-tab `TabView`, `FitStartCore` package, test targets, `.gitignore`.
+1a. Launch intro (L1): 3-second animated intro with placeholder media, tap to skip, Reduce Motion fallback.
 2. `exercises.schema.json`, `exercises.json` with 12 placeholders, Core models + catalog loader, validation tests.
 3. 24 placeholder images (start/end per exercise) in the asset catalog; test that every image name in the JSON exists.
 4. String Catalog with English + Arabic, helper for the JSON `{en, ar}` text maps, RTL preview setup.
@@ -227,7 +229,7 @@ Each task is under 2 hours and ends with: build, run tests, commit, 3-line summa
 22. Legal screens (privacy, terms, disclaimer) and Credits screen.
 
 **Subscriptions**
-23. `.storekit` configuration (monthly, yearly, free trial) and `StoreService`: load products, purchase, transaction updates, restore.
+23. `.storekit` configuration (monthly $14.99, yearly $99.99, 7-day free trial) and `StoreService`: load products, purchase, transaction updates, restore.
 24. `EntitlementPolicy` (Core, tests) and lock states in Today and Plan.
 25. Paywall sheet: plan picker, trial terms, restore, legal links, manage subscription.
 
@@ -260,7 +262,7 @@ Each has a recommended default. "Approve with defaults" accepts all of them.
 
 4. **Audience and languages.** Default: as in the examples (beginners over 40; English + Arabic).
 5. **What "week 1 free" means.** Default: the *content* of plan week 1 is free forever, weeks 2+ need a subscription. Alternative: 7 calendar days of full access from install (can be bypassed by changing the device clock in an offline app).
-6. **Subscription details.** Default: product ids `fitstart.pro.monthly` and `fitstart.pro.yearly`, placeholder prices $4.99 / $29.99, 7-day free trial on both. Give me real ids, prices and trial length when you have them.
+6. **Subscription details.** Prices decided: **$14.99 monthly, $99.99 yearly** (US). Still default: product ids `fitstart.pro.monthly` and `fitstart.pro.yearly`, 7-day free trial on both plans.
 7. **Goal options.** Default: build strength / move more / mobility and balance / general fitness. I left out "lose weight" to stay clear of health claims; say so if you want it with neutral wording.
 8. **Days per week.** Default: user picks a number (3–7) and the app spreads training days evenly. Alternative: user picks exact weekdays.
 9. **Streak rule.** Default: counts consecutive *scheduled* training days; rest days do not break it.
@@ -274,4 +276,5 @@ Each has a recommended default. "Approve with defaults" accepts all of them.
 14. **Privacy policy and terms.** Default: placeholder text bundled in the app so it reads offline. App Store Connect also needs a public privacy policy URL from you before submission.
 15. **Sounds.** Default: short generated tones I create (no licensing), bundled in the app.
 16. **Dataset format.** When you supply the licensed dataset, tell me the image format and size and the attribution wording the licence requires. Default until then: PNG placeholders, 1024×1024.
-17. **Apple Health.** Default: not in the MVP (keeps the app out of health-data review and matches "no medical claims").
+17. **Launch intro media.** The 3-second intro needs a licensed video clip or image sequence of a person exercising. Default: a placeholder animation until you supply it.
+18. **Apple Health.** Default: not in the MVP (keeps the app out of health-data review and matches "no medical claims").
