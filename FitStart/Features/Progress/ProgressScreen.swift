@@ -43,6 +43,7 @@ struct ProgressScreen: View {
                     Text("progress.muscles.empty")
                         .foregroundStyle(.secondary)
                 } else {
+                    BodyMapView(primary: summary.primary, secondary: summary.secondary)
                     if !summary.primary.isEmpty {
                         LabeledContent("exercise.muscles.primary", value: summary.primary.localizedList)
                     }

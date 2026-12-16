@@ -69,6 +69,7 @@ final class AppRouter {
 enum SettingsKeys {
     static let soundCues = "settings.soundCues"
     static let appearance = "settings.appearance"
+    static let bodyFigure = "settings.bodyFigure"
 }
 
 enum Appearance: String {

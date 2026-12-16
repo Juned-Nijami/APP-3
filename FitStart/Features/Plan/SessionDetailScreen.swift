@@ -28,6 +28,7 @@ struct SessionDetailScreen: View {
             let summary = MuscleSummary(exercises: session.exerciseIDs.compactMap(content.exercise(id:)))
             if !summary.isEmpty {
                 Section("exercise.muscles") {
+                    BodyMapView(primary: summary.primary, secondary: summary.secondary)
                     if !summary.primary.isEmpty {
                         LabeledContent("exercise.muscles.primary", value: summary.primary.localizedList)
                     }

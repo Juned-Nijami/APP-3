@@ -117,6 +117,8 @@ S.update({
     plural_ar("سلسلتك الآن %lld يوم. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن يوم واحد. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن يومان. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن %lld أيام. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن %lld يومًا. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن %lld يوم. تمرين اليوم يبقيها مستمرة.")),
 "coach.milestone %lld":({"one":"%lld workout completed in total.","other":"%lld workouts completed in total."},
     plural_ar("أكملت %lld تمرين في المجموع.","أكملت تمرينًا واحدًا في المجموع.","أكملت تمرينين في المجموع.","أكملت %lld تمارين في المجموع.","أكملت %lld تمرينًا في المجموع.","أكملت %lld تمرين في المجموع.")),
+"credits.bodyMap":("Body map","خريطة الجسم"),
+"settings.figure":("Body map figure","شكل خريطة الجسم"),"settings.figure.male":("Male","ذكر"),"settings.figure.female":("Female","أنثى"),
 "error.store.title":("Your data could not be opened","تعذّر فتح بياناتك"),
 "error.store.message":("Nothing has been deleted. Please update the app, or contact support through the App Store page.","لم يُحذف أي شيء. يُرجى تحديث التطبيق أو التواصل مع الدعم عبر صفحة التطبيق على App Store."),
 "recovery.title":("Your plan could not be loaded","تعذّر تحميل خطتك"),
@@ -146,10 +148,10 @@ for k in sorted(S):
     en,ar=S[k]
     out["strings"][k]={"extractionState":"manual","localizations":{"ar":unit(ar),"en":unit(en)}}
 json.dump(out,open("FitStart/Resources/Localizable.xcstrings","w"),ensure_ascii=False,indent=2,sort_keys=True)
-used=subprocess.run(r'''grep -rhoE '"[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+( \\\([^"]*\))?"' FitStart --include=*.swift | sort -u''',shell=True,capture_output=True,text=True).stdout.split("\n")
+used=subprocess.run(r'''grep -rhE '"[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+' FitStart --include=*.swift | grep -vE 'accessibilityIdentifier|verbatim:' | grep -oE '"[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+( \\\([^"]*\))?"' | sort -u''',shell=True,capture_output=True,text=True).stdout.split("\n")
 norm=lambda k: re.sub(r'%(lld|@)','%',k)
 have={norm(k) for k in S}
-skip=re.compile(r'^(debug|settings\.(soundCues|appearance)$)|fill|^figure|^chart|^list\.|^exclam|^square|circle|^moon|^arrow|^bed\.|^calendar\.badge|^checkmark|^externaldrive|^pro\.(monthly|yearly)$|^workout-in-progress|^cue-|^b\d')
+skip=re.compile(r'^(debug|settings\.(soundCues|appearance|bodyFigure)$)|fill|^figure|^chart|^list\.|^exclam|^square|circle|^moon|^arrow|^bed\.|^calendar\.badge|^checkmark|^externaldrive|^pro\.(monthly|yearly)$|^workout-in-progress|^cue-|^b\d')
 missing=[]
 for u in used:
     u=u.strip('"')

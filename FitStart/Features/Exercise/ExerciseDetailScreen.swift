@@ -15,6 +15,7 @@ struct ExerciseDetailScreen: View {
             }
 
             Section("exercise.muscles") {
+                BodyMapView(primary: exercise.primaryMuscles, secondary: exercise.secondaryMuscles)
                 LabeledContent("exercise.muscles.primary", value: exercise.primaryMuscles.localizedList)
                 if !exercise.secondaryMuscles.isEmpty {
                     LabeledContent("exercise.muscles.secondary", value: exercise.secondaryMuscles.localizedList)

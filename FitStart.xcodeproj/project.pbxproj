@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		F1A500000000000000000032 /* FitStartCore in Frameworks */ = {isa = PBXBuildFile; productRef = F1A500000000000000000034 /* FitStartCore */; };
+		F1A500000000000000000072 /* MuscleMap in Frameworks */ = {isa = PBXBuildFile; productRef = F1A500000000000000000071 /* MuscleMap */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +70,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F1A500000000000000000032 /* FitStartCore in Frameworks */,
+				F1A500000000000000000072 /* MuscleMap in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -148,6 +150,7 @@
 			name = FitStart;
 			packageProductDependencies = (
 				F1A500000000000000000034 /* FitStartCore */,
+				F1A500000000000000000071 /* MuscleMap */,
 			);
 			productName = FitStart;
 			productReference = F1A500000000000000000014 /* FitStart.app */;
@@ -211,6 +214,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				F1A500000000000000000033 /* XCLocalSwiftPackageReference "Packages/FitStartCore" */,
+				F1A500000000000000000070 /* XCRemoteSwiftPackageReference "MuscleMap" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F1A500000000000000000003 /* Products */;
@@ -507,10 +511,26 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		F1A500000000000000000070 /* XCRemoteSwiftPackageReference "MuscleMap" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/melihcolpan/MuscleMap";
+			requirement = {
+				kind = revision;
+				revision = d53ddf4d480b65979f1008b203e6b6eda0e67e54;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		F1A500000000000000000034 /* FitStartCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FitStartCore;
+		};
+		F1A500000000000000000071 /* MuscleMap */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1A500000000000000000070 /* XCRemoteSwiftPackageReference "MuscleMap" */;
+			productName = MuscleMap;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

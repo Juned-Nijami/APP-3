@@ -5,6 +5,7 @@ import SwiftUI
 struct FitStartApp: App {
     @State private var content = AppContent()
     @State private var store = SubscriptionStore()
+    @State private var showIntro = !LaunchOptions.isUITesting
     private let container: ModelContainer?
     private let storeError: String?
 
@@ -26,10 +27,15 @@ struct FitStartApp: App {
     var body: some Scene {
         WindowGroup {
             if let container {
-                RootView()
-                    .environment(content)
-                    .environment(store)
-                    .modelContainer(container)
+                ZStack {
+                    RootView()
+                    if showIntro {
+                        LaunchIntroView { showIntro = false }
+                    }
+                }
+                .environment(content)
+                .environment(store)
+                .modelContainer(container)
             } else {
                 ContentUnavailableView {
                     Label("error.store.title", systemImage: "externaldrive.badge.exclamationmark")

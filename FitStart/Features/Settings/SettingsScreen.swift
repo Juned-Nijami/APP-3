@@ -14,6 +14,7 @@ struct SettingsScreen: View {
     @AppStorage(DebugKeys.unlockAll) private var unlockAll = false
     @AppStorage(DebugKeys.fastTimers) private var fastTimers = false
     @AppStorage(SettingsKeys.appearance) private var appearance = Appearance.system.rawValue
+    @AppStorage(SettingsKeys.bodyFigure) private var bodyFigure = BodyFigure.male.rawValue
     @State private var reminderDenied = false
     @State private var buildingNewPlan = false
 
@@ -45,6 +46,10 @@ struct SettingsScreen: View {
                     Text("settings.appearance.system").tag(Appearance.system.rawValue)
                     Text("settings.appearance.light").tag(Appearance.light.rawValue)
                     Text("settings.appearance.dark").tag(Appearance.dark.rawValue)
+                }
+                Picker("settings.figure", selection: $bodyFigure) {
+                    Text("settings.figure.male").tag(BodyFigure.male.rawValue)
+                    Text("settings.figure.female").tag(BodyFigure.female.rawValue)
                 }
                 Picker("settings.units", selection: $profile.unitsRaw) {
                     Text("settings.units.metric").tag(Units.metric.rawValue)
@@ -148,6 +153,13 @@ struct SettingsScreen: View {
 private struct CreditsScreen: View {
     @Environment(AppContent.self) private var content
 
+    /// Licence texts bundled with the app, as their licences require.
+    static func license(_ name: String) -> String? {
+        let url = Bundle.main.url(forResource: name, withExtension: "txt")
+            ?? Bundle.main.url(forResource: name, withExtension: "txt", subdirectory: "Licenses")
+        return url.flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+    }
+
     var body: some View {
         List {
             Section("credits.illustrations") {
@@ -179,7 +191,28 @@ private struct CreditsScreen: View {
                     .padding(.vertical, 2)
                 }
             }
+            Section("credits.bodyMap") {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: "MuscleMap")
+                        .font(.headline)
+                    Text(verbatim: "Melih Colpan")
+                    Text(verbatim: "MIT License")
+                        .foregroundStyle(.secondary)
+                    if let link = URL(string: "https://github.com/melihcolpan/MuscleMap") {
+                        Link(destination: link) {
+                            Text(verbatim: "github.com")
+                        }
+                        .font(.footnote)
+                    }
+                }
+                if let license = Self.license("MuscleMap-LICENSE") {
+                    Text(verbatim: license)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
         }
+        .readableWidth()
         .navigationTitle("settings.credits")
         .navigationBarTitleDisplayMode(.inline)
     }

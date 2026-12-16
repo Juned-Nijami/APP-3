@@ -54,7 +54,9 @@ struct SessionMetaText: View {
     let session: PlanSession
 
     var body: some View {
-        Text("unit.minutes \(session.estimatedMinutes)") + Text(verbatim: " · ") + Text("count.exercises \(session.exerciseIDs.count)")
+        Text("unit.minutes \(session.estimatedMinutes)")
+            + Text(verbatim: " · ")
+            + Text("count.exercises \(session.exerciseIDs.count)")
     }
 }
 
