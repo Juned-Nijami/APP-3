@@ -27,6 +27,7 @@ enum AppTab: Hashable, CaseIterable {
 
 struct RootView: View {
     @Environment(AppContent.self) private var content
+    @Environment(SubscriptionStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
     @Query private var profiles: [UserProfile]
     @Query(sort: \WorkoutLog.finishedAt) private var logs: [WorkoutLog]
@@ -47,7 +48,10 @@ struct RootView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { now = Date() }
+            if phase == .active {
+                now = Date()
+                Task { await store.refresh() }
+            }
         }
     }
 
@@ -59,7 +63,7 @@ struct RootView: View {
             planStart: start,
             completed: logs.compactMap(\.completed),
             today: LocalDay.from(now).adding(days: dayOffset),
-            isSubscribed: unlockAll
+            isSubscribed: store.isSubscribed || unlockAll
         )
     }
 }
@@ -86,6 +90,9 @@ struct MainTabs: View {
         }
         .fullScreenCover(item: $router.playing) { session in
             WorkoutPlayerScreen(session: session, context: context)
+        }
+        .sheet(isPresented: $router.showPaywall) {
+            PaywallScreen()
         }
     }
 }

@@ -103,6 +103,23 @@
         }
       }
     },
+    "common.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
     "common.continue": {
       "extractionState": "manual",
       "localizations": {
@@ -1259,6 +1276,108 @@
         }
       }
     },
+    "paywall.benefit.offline": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعمل بالكامل بدون اتصال"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Works fully offline"
+          }
+        }
+      }
+    },
+    "paywall.benefit.plans": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطة جديدة لأربعة أسابيع كلما أنهيت واحدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new 4-week plan whenever you finish one"
+          }
+        }
+      }
+    },
+    "paywall.benefit.weeks": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأسابيع الأربعة كاملة من خطتك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All four weeks of your plan"
+          }
+        }
+      }
+    },
+    "paywall.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأسبوع الأول مجاني. افتح الأسابيع من 2 إلى 4 وكل الخطط التالية."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week 1 is free. Unlock weeks 2 to 4 and every plan after that."
+          }
+        }
+      }
+    },
+    "paywall.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض الباقات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See plans"
+          }
+        }
+      }
+    },
+    "paywall.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "واصل خطتك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your plan going"
+          }
+        }
+      }
+    },
     "plan.combined": {
       "extractionState": "manual",
       "localizations": {
@@ -2160,6 +2279,23 @@
         }
       }
     },
+    "settings.subscription.manage": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إدارة الاشتراك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage subscription"
+          }
+        }
+      }
+    },
     "settings.subscription.plan": {
       "extractionState": "manual",
       "localizations": {
@@ -2581,23 +2717,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today’s workout"
-          }
-        }
-      }
-    },
-    "today.locked.footer": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ستُضاف الاشتراكات في إصدار قادم."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Subscriptions are added in an upcoming build."
           }
         }
       }

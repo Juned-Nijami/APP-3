@@ -64,6 +64,17 @@ struct SessionDetailScreen: View {
                 .controlSize(.large)
                 .padding()
                 .background(.bar)
+            } else if !context.isUnlocked(session) {
+                Button {
+                    router.showPaywall = true
+                } label: {
+                    Label("paywall.open", systemImage: "lock.open.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .padding()
+                .background(.bar)
             }
         }
     }

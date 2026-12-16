@@ -42,6 +42,7 @@ struct PlanContext {
 final class AppRouter {
     var tab: AppTab = .today
     var playing: PlanSession?
+    var showPaywall = false
 }
 
 enum SettingsKeys {

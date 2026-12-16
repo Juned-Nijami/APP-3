@@ -1,4 +1,5 @@
 import FitStartCore
+import StoreKit
 import SwiftData
 import SwiftUI
 
@@ -7,6 +8,8 @@ struct SettingsScreen: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
+    @Environment(AppRouter.self) private var router
+    @State private var managingSubscription = false
     @AppStorage(SettingsKeys.soundCues) private var soundCues = true
     @AppStorage(DebugKeys.dayOffset) private var dayOffset = 0
     @AppStorage(DebugKeys.unlockAll) private var unlockAll = false
@@ -42,6 +45,11 @@ struct SettingsScreen: View {
                 LabeledContent("settings.subscription.plan") {
                     Text(subscriptionStatus)
                 }
+                if context.isSubscribed {
+                    Button("settings.subscription.manage") { managingSubscription = true }
+                } else {
+                    Button("paywall.open") { router.showPaywall = true }
+                }
             }
 
             Section("settings.about") {
@@ -71,6 +79,7 @@ struct SettingsScreen: View {
             #endif
         }
         .navigationTitle("tab.settings")
+        .manageSubscriptionsSheet(isPresented: $managingSubscription)
         .onChange(of: profile.remindersEnabled) { _, enabled in
             Task { await remindersToggled(enabled) }
         }

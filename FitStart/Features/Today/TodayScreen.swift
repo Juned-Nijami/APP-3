@@ -129,11 +129,18 @@ struct TodayScreen: View {
                 Text("today.locked.message")
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                Button {
+                    router.showPaywall = true
+                } label: {
+                    Text("paywall.open")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .padding(.top, 4)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
-        } footer: {
-            Text("today.locked.footer")
         }
     }
 
