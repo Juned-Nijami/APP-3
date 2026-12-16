@@ -24,6 +24,7 @@ jobs:
     steps:
       - name: Check out
         run: |
+          git config --global --add safe.directory "$PWD"
           git init -q .
           git fetch -q --depth 1 "https://github.com/${{ github.repository }}" "${{ github.sha }}"
           git checkout -q FETCH_HEAD
@@ -37,6 +38,7 @@ jobs:
     steps:
       - name: Check out
         run: |
+          git config --global --add safe.directory "$PWD"
           git init -q .
           git fetch -q --depth 1 "https://github.com/${{ github.repository }}" "${{ github.sha }}"
           git checkout -q FETCH_HEAD
@@ -51,6 +53,7 @@ jobs:
     steps:
       - name: Check out
         run: |
+          git config --global --add safe.directory "$PWD"
           git init -q .
           git fetch -q --depth 1 "https://github.com/${{ github.repository }}" "${{ github.sha }}"
           git checkout -q FETCH_HEAD
@@ -73,6 +76,7 @@ jobs:
     steps:
       - name: Check out
         run: |
+          git config --global --add safe.directory "$PWD"
           git init -q .
           git fetch -q --depth 1 "https://github.com/${{ github.repository }}" "${{ github.sha }}"
           git checkout -q FETCH_HEAD
