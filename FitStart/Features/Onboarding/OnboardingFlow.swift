@@ -78,6 +78,7 @@ struct OnboardingFlow: View {
                 Text("onboarding.welcome.start")
                     .frame(maxWidth: .infinity)
             }
+            .accessibilityIdentifier("onboarding.start")
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
         }
@@ -92,6 +93,7 @@ struct OnboardingFlow: View {
                     ChoiceRow(title: goal.titleKey, detail: goal.detailKey, symbol: goal.symbol, isSelected: goals.contains(goal)) {
                         toggle(goal)
                     }
+                    .accessibilityIdentifier("goal.\(goal.rawValue)")
                 }
             } footer: {
                 if goals.count == 2 {
@@ -128,6 +130,7 @@ struct OnboardingFlow: View {
         StepScaffold(title: "onboarding.reminder.title", subtitle: "onboarding.reminder.subtitle", buttonTitle: "common.continue", canContinue: true, action: continueFromReminder) {
             Section {
                 Toggle("settings.reminder", isOn: $reminderOn)
+                    .accessibilityIdentifier("onboarding.reminder")
                 if reminderOn {
                     DatePicker("settings.reminder.time", selection: $reminderTime, displayedComponents: .hourAndMinute)
                 }
@@ -262,6 +265,7 @@ private struct StepScaffold<Content: View>: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .disabled(!canContinue)
+            .accessibilityIdentifier("onboarding.continue")
             .padding()
             .background(.bar)
         }

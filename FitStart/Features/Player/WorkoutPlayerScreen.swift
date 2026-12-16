@@ -167,6 +167,7 @@ struct WorkoutPlayerScreen: View {
                     .frame(width: 56, height: 56)
             }
             .accessibilityLabel(Text("player.skip"))
+            .accessibilityIdentifier("player.skip")
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 6)
@@ -298,6 +299,7 @@ struct WorkoutSummaryView: View {
                 Text("common.done")
                     .frame(maxWidth: .infinity)
             }
+            .accessibilityIdentifier("summary.done")
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
         }

@@ -82,6 +82,7 @@ struct SettingsScreen: View {
                 NavigationLink("settings.data") {
                     YourDataScreen(context: context)
                 }
+                .accessibilityIdentifier("settings.data")
                 NavigationLink("settings.credits") {
                     CreditsScreen()
                 }

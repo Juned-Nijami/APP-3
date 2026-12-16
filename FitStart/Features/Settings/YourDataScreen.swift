@@ -43,6 +43,7 @@ struct YourDataScreen: View {
                 } label: {
                     Label("data.erase", systemImage: "trash")
                 }
+                .accessibilityIdentifier("data.erase")
             } footer: {
                 Text("data.erase.footer")
             }
