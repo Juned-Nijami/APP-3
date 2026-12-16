@@ -12,9 +12,13 @@ concurrency:
 jobs:
   core:
     name: Core tests (Swift package)
-    runs-on: macos-26
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
       - name: swift test
         working-directory: Packages/FitStartCore
         run: |
@@ -26,11 +30,13 @@ jobs:
 
   app:
     name: App build and tests (iOS Simulator)
-    runs-on: macos-26
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Xcode version
-        run: xcodebuild -version
+      - name: Select newest Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
       - name: Pick a simulator
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; c.sort(key=lambda t: [int(p) for p in t[0].split('iOS-')[1].split('-')]); print(c[-1][1]['udid'])")
