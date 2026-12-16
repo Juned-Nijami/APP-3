@@ -29,7 +29,7 @@ Core promise: a 10 to 20 minute no-equipment workout every day, with a clear pla
 | T1 | **Today** tab | Today's workout card (title, minutes, exercise count), streak, Start button. States: workout due, done today, rest day, locked (paywall), plan finished |
 | P1 | **Plan** tab | List with one section per week; each row is a session with done / next / locked state |
 | P2 | Session detail | Exercise list with durations, Start button |
-| P3 | Exercise detail (sheet) | Looping cross-fade of start/end images, instructions |
+| P3 | Exercise detail (sheet) | Looping animated figure (or image cross-fade when an exercise has images), instructions |
 | W1 | Player: get ready | 5 second countdown (full-screen cover) |
 | W2 | Player: exercise | Cross-fade animation, timer or rep count, pause, skip, previous, progress bar |
 | W3 | Player: rest | Countdown, "next up" preview, +15 s, skip rest |
@@ -83,7 +83,13 @@ Conventions, chosen so a Kotlin / Jetpack Compose app can reuse the same files a
       "defaultReps": null,
       "perSide": false,
       "roles": ["work"],
-      "images": { "start": "chair_squat_start", "end": "chair_squat_end" },
+      "animation": {
+        "view": "side",
+        "start": { "hip": [193, 178], "torso": 2, "upperArm": 6, "forearm": 18, "nearFoot": [190, 330], "farFoot": [175, 326] },
+        "end":   { "hip": [157, 246], "torso": 36, "upperArm": 78, "forearm": 92, "nearFoot": [190, 330], "farFoot": [175, 326] },
+        "timing": { "toEndSec": 1.3, "holdEndSec": 0.35, "toStartSec": 1.0, "holdStartSec": 0.55 }
+      },
+      "images": null,
       "attribution": { "author": "Placeholder", "license": "Placeholder", "sourceUrl": null }
     }
   ]
@@ -98,11 +104,13 @@ Conventions, chosen so a Kotlin / Jetpack Compose app can reuse the same files a
 | `mode` | enum | `timed` (uses `defaultDurationSec`), `reps` (uses `defaultReps`) |
 | `perSide` | bool | Repeat for left and right |
 | `roles` | enum[] | `warmup`, `work`, `cooldown` |
-| `images.start` / `images.end` | string | Image names without extension; same names on both platforms |
+| `animation` | object | Start and end pose of a 2D figure on a 400×400 grid (positions in grid units, angles in degrees) plus loop timing. The app draws the figure and moves it smoothly between the poses. Exact pose fields are fixed in task 3 |
+| `animation.view` | enum | `side`, `front` |
+| `images` | object or null | Optional `{ "start", "end" }` image names without extension. When present, the app shows a looping cross-fade of the two images instead of the figure |
 | `attribution` | object | Drives the Credits screen |
 
 A JSON Schema file (`Shared/exercises.schema.json`) documents and validates this.
-The 12 placeholders: 2 warm-up, 2 lower, 2 upper, 2 core, 2 cardio (low impact), 2 mobility/cool-down.
+Each exercise must have `animation`, `images`, or both. The 12 placeholders use the animated figure only: 2 warm-up, 2 lower, 2 upper, 2 core, 2 cardio (low impact), 2 mobility/cool-down.
 
 ### 2.2 User data (SwiftData on iOS, Room later on Android)
 
@@ -171,11 +179,11 @@ APP-3/
 │   │   ├── Paywall/
 │   │   ├── Settings/
 │   │   └── Credits/
-│   ├── Components/                  # CrossFadeImage, shared rows and cards
+│   ├── Components/                  # ExerciseFigureView, CrossFadeImage, shared rows and cards
 │   ├── Persistence/                 # SwiftData @Model types, container, mapping to Core structs
 │   ├── Services/                    # StoreService, NotificationScheduler, Haptics, SoundCues, WidgetSnapshotWriter
 │   └── Resources/
-│       ├── Assets.xcassets          # exercise images, app icon, colors
+│       ├── Assets.xcassets          # accent and figure colours, app icon, exercise images when supplied
 │       ├── Localizable.xcstrings    # en + ar
 │       ├── Sounds/
 │       ├── Legal/                   # privacy, terms, disclaimer text
@@ -195,9 +203,11 @@ Each task is under 2 hours and ends with: build, run tests, commit, 3-line summa
 
 **Foundation**
 1. Project skeleton: Xcode project (iOS 17), app target with an empty 4-tab `TabView`, `FitStartCore` package, test targets, `.gitignore`.
-1a. Launch intro (L1): 3-second animated intro with placeholder media, tap to skip, Reduce Motion fallback.
+1a. Launch intro (L1): 3-second intro using the animated figure, app name fades in, tap to skip, Reduce Motion fallback. (Built after task 3b.)
 2. `exercises.schema.json`, `exercises.json` with 12 placeholders, Core models + catalog loader, validation tests.
-3. 24 placeholder images (start/end per exercise) in the asset catalog; test that every image name in the JSON exists.
+3. Figure rig in Core: pose model, interpolation, leg IK and loop timing, with tests (pure maths, no UI).
+3a. `ExerciseFigureView`: SwiftUI renderer for the rig (tapered limbs, depth shading, ground shadow, dark mode, Reduce Motion still pose).
+3b. Pose sets for the 12 placeholder exercises; test that every exercise has a valid animation or existing images.
 4. String Catalog with English + Arabic, helper for the JSON `{en, ar}` text maps, RTL preview setup.
 5. Core domain types (profile, plan, session, item, logs) with JSON round-trip tests.
 
@@ -211,7 +221,7 @@ Each task is under 2 hours and ends with: build, run tests, commit, 3-line summa
 10. Onboarding flow O1–O7 including disclaimer; saves profile and generates the plan.
 11. Today tab with all five states.
 12. Plan tab and session detail.
-13. `CrossFadeImage` component and exercise detail sheet (honours Reduce Motion).
+13. Exercise detail sheet using the figure, plus `CrossFadeImage` for exercises that have images (honours Reduce Motion).
 
 **Workout player**
 14. Player state machine in Core (get ready, work, rest, pause, skip, previous, finish), with tests.
@@ -275,6 +285,7 @@ Each has a recommended default. "Approve with defaults" accepts all of them.
 13. **Language setting.** Default: the Settings row opens the app's page in iOS Settings (Apple's per-app language switch). No custom in-app language switcher.
 14. **Privacy policy and terms.** Default: placeholder text bundled in the app so it reads offline. App Store Connect also needs a public privacy policy URL from you before submission.
 15. **Sounds.** Default: short generated tones I create (no licensing), bundled in the app.
-16. **Dataset format.** When you supply the licensed dataset, tell me the image format and size and the attribution wording the licence requires. Default until then: PNG placeholders, 1024×1024.
-17. **Launch intro media.** The 3-second intro needs a licensed video clip or image sequence of a person exercising. Default: a placeholder animation until you supply it.
+16. **Exercise visuals.** Decided: exercises are shown as an animated figure drawn in code; licensed images, if you supply them later, are an optional per-exercise alternative shown as a cross-fade. Tell me the image format and the attribution wording the licence requires at that point.
+17. **Colour.** Decided: professional blue. Figure and accent `#3D6BF2` → `#2447C9` in light mode, `#7D9BFF` → `#5676F2` in dark mode, on neutral system backgrounds. Defined once so it can be changed in one place.
+17a. **Launch intro.** Decided: the 3-second intro uses the same animated figure, so no licensed video is needed.
 18. **Apple Health.** Default: not in the MVP (keeps the app out of health-data review and matches "no medical claims").
