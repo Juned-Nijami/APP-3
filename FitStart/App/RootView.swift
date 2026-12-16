@@ -33,6 +33,7 @@ struct RootView: View {
     @Query(sort: \WorkoutLog.finishedAt) private var logs: [WorkoutLog]
     @AppStorage(DebugKeys.dayOffset) private var dayOffset = 0
     @AppStorage(DebugKeys.unlockAll) private var unlockAll = false
+    @AppStorage(SettingsKeys.appearance) private var appearance = Appearance.system.rawValue
     @State private var router = AppRouter()
     @State private var now = Date()
 
@@ -43,10 +44,13 @@ struct RootView: View {
             } else if let context {
                 MainTabs(context: context)
                     .environment(router)
+            } else if let profile = profiles.first {
+                PlanRecoveryView(profile: profile)
             } else {
                 OnboardingFlow()
             }
         }
+        .preferredColorScheme(Appearance(rawValue: appearance)?.colorScheme)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 now = Date()
@@ -56,14 +60,15 @@ struct RootView: View {
     }
 
     private var context: PlanContext? {
-        guard let profile = profiles.first, let plan = profile.plan, let start = LocalDay(profile.planStart) else { return nil }
+        guard let profile = profiles.first, let plan = content.plan(from: profile.planJSON), let start = LocalDay(profile.planStart) else { return nil }
         return PlanContext(
             profile: profile,
             plan: plan,
             planStart: start,
             completed: logs.compactMap(\.completed),
             today: LocalDay.from(now).adding(days: debugDayOffset),
-            isSubscribed: store.isSubscribed || debugUnlock
+            isSubscribed: store.isSubscribed || debugUnlock,
+            history: profile.history
         )
     }
 }
@@ -90,6 +95,7 @@ extension RootView {
 struct MainTabs: View {
     let context: PlanContext
     @Environment(AppRouter.self) private var router
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         @Bindable var router = router
@@ -113,5 +119,22 @@ struct MainTabs: View {
         .sheet(isPresented: $router.showPaywall) {
             PaywallScreen()
         }
+        .task(id: context.reminderKey) {
+            await syncReminders()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Permission may have changed in iOS Settings.
+            if phase == .active { Task { await syncReminders() } }
+        }
+    }
+
+    private func syncReminders() async {
+        let profile = context.profile
+        await ReminderScheduler.reschedule(
+            enabled: profile.remindersEnabled,
+            hour: profile.reminderHour,
+            minute: profile.reminderMinute,
+            days: context.reminderDays
+        )
     }
 }

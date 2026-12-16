@@ -44,10 +44,12 @@ struct TodayScreen: View {
                 locked
             case .finished:
                 status(symbol: "trophy.fill", title: "today.finished.title", message: "today.finished.message")
+                NextPlanSection(context: context)
             }
 
             CoachSection(tips: context.coachTips)
         }
+        .readableWidth()
         .navigationTitle("tab.today")
     }
 
@@ -61,7 +63,7 @@ struct TodayScreen: View {
                 }
                 Text(session.focus.titleKey)
                     .font(.title2.bold())
-                Text("session.meta \(session.estimatedMinutes) \(session.exerciseIDs.count)")
+                SessionMetaText(session: session)
                     .foregroundStyle(.secondary)
                 if let goal = session.goal {
                     Label(goal.titleKey, systemImage: goal.symbol)
@@ -71,9 +73,10 @@ struct TodayScreen: View {
                 Button {
                     router.playing = session
                 } label: {
-                    Label("today.start", systemImage: "play.fill")
+                    Label(startTitle(for: session), systemImage: "play.fill")
                         .frame(maxWidth: .infinity)
                 }
+                .accessibilityIdentifier("today.start")
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
             }
@@ -144,6 +147,10 @@ struct TodayScreen: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
         }
+    }
+
+    private func startTitle(for session: PlanSession) -> LocalizedStringKey {
+        ResumeStore.hasSaved(sessionID: session.id, day: context.today) ? "today.resume" : "today.start"
     }
 
     /// The first main exercise is the face of the session.

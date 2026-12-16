@@ -79,6 +79,7 @@ struct ProgressScreen: View {
                 Text("progress.weight")
             }
         }
+        .readableWidth()
         .navigationTitle("tab.progress")
         .sheet(isPresented: $addingWeight) {
             AddWeightSheet(units: context.profile.units)

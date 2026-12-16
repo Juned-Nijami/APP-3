@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Source of truth for the app's English and Arabic text.
+
+Run from the repository root:  python3 tools/strings.py
+It rewrites FitStart/Resources/Localizable.xcstrings and reports keys used in Swift code that have
+no text here, and keys here that no code uses. Edit this file, not the catalog, so the two never drift.
+
+A value is (english, arabic). Either side may be a dict of plural forms
+(zero, one, two, few, many, other) for keys with one number.
+"""
+import json, re, subprocess, sys
+S = {
+"tab.today":("Today","اليوم"),"tab.plan":("Plan","الخطة"),"tab.progress":("Progress","التقدم"),"tab.settings":("Settings","الإعدادات"),
+"common.continue":("Continue","متابعة"),"common.done":("Done","تم"),"common.ok":("OK","حسنًا"),"common.cancel":("Cancel","إلغاء"),"common.save":("Save","حفظ"),
+"error.content.title":("The workout content could not be loaded","تعذّر تحميل محتوى التمارين"),
+"onboarding.welcome.title":("A short home workout, every day","تمرين منزلي قصير كل يوم"),
+"onboarding.welcome.message":("10 to 20 minutes, no equipment, and a clear 4-week plan built for you.","من 10 إلى 20 دقيقة، بدون أدوات، مع خطة واضحة لأربعة أسابيع مصممة لك."),
+"onboarding.welcome.start":("Get started","ابدأ الآن"),
+"onboarding.goals.title":("What are your goals?","ما أهدافك؟"),
+"onboarding.goals.subtitle":("Pick one, or combine two in a single plan.","اختر هدفًا واحدًا، أو اجمع هدفين في خطة واحدة."),
+"onboarding.goals.combined":("Combined plan: your workouts will alternate between both goals in one calendar.","خطة مدمجة: ستتناوب تمارينك بين الهدفين في تقويم واحد."),
+"goal.strength.title":("Build strength","بناء القوة"),"goal.strength.detail":("Firmer legs, arms and core","ساقان وذراعان وجذع أقوى"),
+"goal.moveMore.title":("Move more","حركة أكثر"),"goal.moveMore.detail":("A daily habit that sticks","عادة يومية تستمر"),
+"goal.mobility.title":("Mobility and balance","المرونة والتوازن"),"goal.mobility.detail":("Move more freely","تحرّك بحرية أكبر"),
+"goal.general.title":("General fitness","لياقة عامة"),"goal.general.detail":("A bit of everything","قليل من كل شيء"),
+"onboarding.level.title":("How active are you now?","ما مستوى نشاطك حاليًا؟"),
+"onboarding.level.1.title":("New to exercise","جديد على التمارين"),"onboarding.level.1.detail":("About 10 minutes, gentle pace","نحو 10 دقائق بإيقاع هادئ"),
+"onboarding.level.2.title":("Getting back into it","أعود إلى التمارين"),"onboarding.level.2.detail":("About 15 minutes","نحو 15 دقيقة"),
+"onboarding.level.3.title":("Already active","نشيط بالفعل"),"onboarding.level.3.detail":("About 20 minutes","نحو 20 دقيقة"),
+"onboarding.days.title":("How many days per week?","كم يومًا في الأسبوع؟"),
+"onboarding.days.subtitle":("Rest days never break your streak.","أيام الراحة لا تقطع سلسلتك."),
+"onboarding.reminder.title":("When should we remind you?","متى نذكّرك؟"),
+"onboarding.reminder.subtitle":("One reminder on training days. You can change it later.","تذكير واحد في أيام التمرين. يمكنك تغييره لاحقًا."),
+"disclaimer.title":("Before you start","قبل أن تبدأ"),
+"disclaimer.body":("This app provides general fitness guidance and is not medical advice. Consult your doctor before starting any exercise programme, especially if you have a health condition, an injury, or have been inactive. Stop if you feel pain or dizziness.","يقدّم هذا التطبيق إرشادات لياقة عامة وليس نصيحة طبية. استشر طبيبك قبل بدء أي برنامج تمارين، خاصة إذا كانت لديك حالة صحية أو إصابة أو كنت غير نشيط لفترة. توقف إذا شعرت بألم أو دوار."),
+"disclaimer.accept":("I understand","فهمت"),
+"onboarding.ready.title":("Your plan is ready","خطتك جاهزة"),
+"onboarding.ready.week1":("Your first week","أسبوعك الأول"),
+"onboarding.ready.start":("Start week 1","ابدأ الأسبوع الأول"),
+"onboarding.error.title":("The plan could not be created","تعذّر إنشاء الخطة"),
+"onboarding.error.message":("Please go back and check your answers.","يُرجى الرجوع والتحقق من إجاباتك."),
+"today.header.due":("Today’s workout","تمرين اليوم"),"today.header.bonus":("Optional: train anyway","اختياري: تمرّن على أي حال"),
+"today.start":("Start workout","ابدأ التمرين"),"today.seeExercises":("See the exercises","عرض التمارين"),"today.nextUp":("Next up","التالي"),
+"today.done.title":("Done for today","أنجزت تمرين اليوم"),"today.done.message":("Nice work. Your next workout is ready on your next training day.","عمل رائع. تمرينك التالي جاهز في يوم التمرين القادم."),
+"today.rest.title":("Rest day","يوم راحة"),"today.rest.message":("Recovery is part of the plan. Your streak is safe.","الراحة جزء من الخطة. سلسلتك بأمان."),
+"today.locked.title":("Week 1 complete","اكتمل الأسبوع الأول"),"today.locked.message":("Unlock weeks 2 to 4 to keep your plan going.","افتح الأسابيع من 2 إلى 4 لتواصل خطتك."),
+"paywall.open":("See plans","عرض الباقات"),"paywall.title":("Keep your plan going","واصل خطتك"),
+"paywall.message":("Week 1 is free. Unlock weeks 2 to 4 and every plan after that.","الأسبوع الأول مجاني. افتح الأسابيع من 2 إلى 4 وكل الخطط التالية."),
+"paywall.benefit.weeks":("All four weeks of your plan","الأسابيع الأربعة كاملة من خطتك"),"paywall.benefit.plans":("A new 4-week plan whenever you finish one","خطة جديدة لأربعة أسابيع كلما أنهيت واحدة"),
+"paywall.benefit.offline":("Works fully offline","يعمل بالكامل بدون اتصال"),"settings.data":("Your data","بياناتك"),"data.export":("Export my data","تصدير بياناتي"),"data.export.preview":("Workout data","بيانات التمارين"),
+"data.export.footer":("Creates a file with your plan, workouts and weight entries. Nothing leaves this device unless you share the file.","ينشئ ملفًا يحتوي على خطتك وتمارينك وقراءات وزنك. لا شيء يغادر هذا الجهاز إلا إذا شاركت الملف."),
+"data.erase":("Erase all data","مسح كل البيانات"),"data.erase.footer":("Removes your plan, history, weight log and reminders from this device. Subscriptions are not affected.","يزيل خطتك وسجلك وسجل الوزن والتذكيرات من هذا الجهاز. الاشتراكات لا تتأثر."),
+"data.erase.confirm.title":("Erase all data?","مسح كل البيانات؟"),"data.erase.confirm.message":("This cannot be undone.","لا يمكن التراجع عن هذا الإجراء."),"data.erase.confirm.action":("Erase everything","مسح كل شيء"),
+"coach.title":("Coach","المدرب"),
+"coach.firstWorkout":("Your first workout is ready. Start at a pace that feels comfortable.","تمرينك الأول جاهز. ابدأ بإيقاع مريح لك."),
+"coach.backOnTrack":("Your plan waited for you. Today’s workout picks up where you left off.","خطتك بانتظارك. تمرين اليوم يكمل من حيث توقفت."),
+"coach.restDay":("Today is a rest day in your plan. A short walk is always welcome.","اليوم يوم راحة في خطتك. نزهة قصيرة مرحّب بها دائمًا."),
+"coach.onTrack %lld %lld":("%1$lld of %2$lld workouts done this week.","أنجزت %1$lld من %2$lld تمارين هذا الأسبوع."),
+"coach.weekDone":("Every planned workout this week is done.","أنجزت كل تمارين هذا الأسبوع المخططة."),
+"progress.minutesByWeek":("Active minutes by week","الدقائق النشطة لكل أسبوع"),"chart.week":("Week","الأسبوع"),
+"history.title":("Workout history","سجل التمارين"),"history.empty.title":("No workouts yet","لا توجد تمارين بعد"),"history.empty.message":("Finished workouts appear here.","تظهر هنا التمارين المكتملة."),
+"common.close":("Close","إغلاق"),"settings.subscription.manage":("Manage subscription","إدارة الاشتراك"),
+"today.finished.title":("Plan complete","اكتملت الخطة"),"today.finished.message":("You finished all four weeks.","أنهيت الأسابيع الأربعة كلها."),
+"session.duration":("Duration","المدة"),"session.rounds":("Rounds","الجولات"),"session.goal":("Goal","الهدف"),
+"unit.seconds %lld":("%lld s","%lld ث"),"unit.kg %@":("%@ kg","%@ كغ"),"unit.lb %@":("%@ lb","%@ رطل"),
+"plan.week %lld":("Week %lld","الأسبوع %lld"),"plan.free":("Free","مجاني"),
+"plan.combined":("Combined plan: workouts alternate between your two goals.","خطة مدمجة: تتناوب التمارين بين هدفيك."),
+"status.done":("Completed","مكتمل"),"status.next":("Next workout","التمرين التالي"),"status.upcoming":("Upcoming","قادم"),"status.locked":("Locked","مقفل"),
+"focus.fullBody":("Full Body","الجسم كاملًا"),"focus.lower":("Legs & Glutes","الساقان والأرداف"),"focus.upperCore":("Upper Body & Core","الجزء العلوي والجذع"),
+"role.warmup":("Warm-up","الإحماء"),"role.work":("Workout","التمرين"),"role.cooldown":("Cool-down","التهدئة"),
+"exercise.muscles":("Muscles worked","العضلات المستهدفة"),"exercise.muscles.primary":("Primary","أساسية"),"exercise.muscles.secondary":("Secondary","مساعدة"),
+"exercise.howTo":("How to do it","طريقة الأداء"),
+"exercise.note":("Move within a range that feels comfortable, and stop if you feel pain.","تحرّك ضمن مدى مريح لك، وتوقف إذا شعرت بألم."),
+"player.getReady":("Get ready","استعد"),"player.restNext":("Rest · up next","راحة · التالي"),
+"player.position %lld %lld":("%1$lld of %2$lld","%1$lld من %2$lld"),
+"player.plus15":("+15 s","+15 ث"),"player.close":("End workout","إنهاء التمرين"),"player.progress":("Workout progress","تقدم التمرين"),"player.timeLeft":("Time left","الوقت المتبقي"),
+"player.previous":("Previous exercise","التمرين السابق"),"player.skip":("Skip","تخطي"),"player.pause":("Pause","إيقاف مؤقت"),"player.resume":("Resume","متابعة"),
+"player.quit.title":("End this workout?","هل تريد إنهاء هذا التمرين؟"),"player.quit.message":("Progress in this session will be lost.","سيُفقد تقدم هذه الجلسة."),
+"player.quit.confirm":("End workout","إنهاء التمرين"),"player.quit.resume":("Keep going","متابعة التمرين"),
+"summary.title":("Workout complete","اكتمل التمرين"),"summary.minutes":("Minutes","الدقائق"),"summary.exercises":("Exercises","التمارين"),
+"summary.skipped.title":("Workout skipped","تم تخطي التمرين"),"summary.skipped.message":("Every exercise was skipped, so this one was not counted. It will be waiting for you.","تم تخطي كل التمارين، لذلك لم يُحتسب هذا التمرين. سيبقى بانتظارك."),
+"progress.currentStreak":("Current streak","السلسلة الحالية"),"progress.bestStreak":("Best streak","أفضل سلسلة"),"progress.totalMinutes":("Total minutes","إجمالي الدقائق"),"progress.workouts":("Workouts","التمارين"),
+"progress.calendar":("Your 4 weeks","أسابيعك الأربعة"),"progress.calendar.footer":("Circled days are training days. Rest days never break your streak.","الأيام المحاطة بدائرة هي أيام التمرين. أيام الراحة لا تقطع سلسلتك."),
+"calendar.done":("Workout completed","اكتمل التمرين"),"calendar.rest":("Rest day","يوم راحة"),"calendar.today":("Today, training day","اليوم، يوم تمرين"),"calendar.missed":("Missed","فائت"),"calendar.planned":("Training day","يوم تمرين"),
+"progress.muscles":("Muscles trained this week","العضلات التي درّبتها هذا الأسبوع"),"progress.muscles.empty":("Complete a workout to see your muscles here.","أكمل تمرينًا لترى عضلاتك هنا."),
+"progress.weight":("Weight log","سجل الوزن"),"progress.weight.add":("Add weight","إضافة وزن"),"progress.weight.empty":("Optional. Add an entry to track changes over time.","اختياري. أضف قراءة لمتابعة التغيّر مع الوقت."),
+"progress.weight.field.kg":("Weight in kg","الوزن بالكيلوغرام"),"progress.weight.field.lb":("Weight in lb","الوزن بالرطل"),"progress.weight.date":("Date","التاريخ"),
+"settings.reminder":("Daily reminder","التذكير اليومي"),"settings.reminder.time":("Reminder time","وقت التذكير"),
+"settings.reminder.footer":("One reminder on each training day.","تذكير واحد في كل يوم تمرين."),
+"settings.reminder.denied":("Notifications are turned off for this app. Allow them in iOS Settings to get reminders.","الإشعارات متوقفة لهذا التطبيق. اسمح بها من إعدادات iOS لتصلك التذكيرات."),
+"settings.units":("Units","الوحدات"),"settings.units.metric":("Metric (kg)","متري (كغ)"),"settings.units.imperial":("Imperial (lb)","إمبراطوري (رطل)"),
+"settings.sound":("Sound cues","التنبيهات الصوتية"),"settings.language":("Language","اللغة"),"settings.language.footer":("The language is changed in iOS Settings.","تُغيَّر اللغة من إعدادات iOS."),
+"settings.subscription":("Subscription","الاشتراك"),"settings.subscription.plan":("Current plan","الباقة الحالية"),"settings.subscription.free":("Free (week 1)","مجاني (الأسبوع الأول)"),"settings.subscription.pro":("Pro active","برو مفعّل"),
+"settings.about":("About","حول"),"settings.privacy":("Privacy policy","سياسة الخصوصية"),"settings.terms":("Terms of use","شروط الاستخدام"),"settings.credits":("Credits","حقوق الصور"),
+"credits.illustrations":("Exercise illustrations","رسومات التمارين"),"credits.licence":("Licence","الرخصة"),
+"reminder.title":("Time for today’s workout","حان وقت تمرين اليوم"),"reminder.body":("10 to 20 minutes, no equipment. Your plan is ready.","من 10 إلى 20 دقيقة، بدون أدوات. خطتك جاهزة."),
+}
+M = {"quadriceps":("Quadriceps","عضلات الفخذ الأمامية"),"hamstrings":("Hamstrings","عضلات الفخذ الخلفية"),"glutes":("Glutes","الأرداف"),"calves":("Calves","السمانة"),
+"hip_flexors":("Hip flexors","عضلات ثني الورك"),"adductors":("Inner thighs","الفخذ الداخلي"),"abductors":("Outer hips","الورك الخارجي"),"abs":("Abs","عضلات البطن"),"obliques":("Obliques","عضلات البطن الجانبية"),
+"lower_back":("Lower back","أسفل الظهر"),"upper_back":("Upper back","أعلى الظهر"),"chest":("Chest","الصدر"),"shoulders":("Shoulders","الكتفان"),"biceps":("Biceps","العضلة ذات الرأسين"),
+"triceps":("Triceps","العضلة ثلاثية الرؤوس"),"forearms":("Forearms","الساعدان"),"neck":("Neck","الرقبة")}
+for k,v in M.items(): S["muscle."+k]=v
+def plural_ar(zero, one, two, few, many, other):
+    return {"zero":zero,"one":one,"two":two,"few":few,"many":many,"other":other}
+S.update({
+"legal.privacy.body":('Last updated: 16 December 2026\n\nThis app is designed to work without collecting your personal data.\n\n**What the app stores**\n• Your answers from setup: goals, activity level, days per week, reminder time and units.\n• Your plan, the workouts you finish (date, duration, number of exercises) and, if you choose to add them, your weight entries.\nAll of this is stored only on your device, in the app’s own storage, which iOS encrypts while your device is locked.\n\n**What leaves your device**\n• Nothing is sent to us or to anyone else. The app has no account, no server, no analytics, no advertising and no tracking.\n• Your device backup (iCloud or computer) includes the app’s data, so you can restore it on a new device. These backups are managed by Apple and by you.\n• If you export your data, the file goes only where you choose to share it.\n• Purchases are handled by Apple. We never receive your payment details.\n\n**Notifications**\nIf you allow them, the app schedules workout reminders on your device. They contain no personal data.\n\n**Your choices**\n• Settings → Your data → Export my data creates a copy of everything the app stores.\n• Settings → Your data → Erase all data deletes it from this device. Deleting the app also deletes it.\n\n**Health information**\nThe app is not a medical device and does not collect health records. Weight entries are optional.\n\n**Children**\nThe app is not directed at children under 13.\n\n**Changes**\nIf this policy changes, the new version comes with an app update and a new date.\n\n**Contact**\nUse the support link on the app’s App Store page.','آخر تحديث: 16 ديسمبر 2026\n\nصُمّم هذا التطبيق ليعمل دون جمع بياناتك الشخصية.\n\n**ما الذي يحفظه التطبيق**\n• إجاباتك عند الإعداد: الأهداف ومستوى النشاط وعدد الأيام في الأسبوع ووقت التذكير والوحدات.\n• خطتك والتمارين التي تُنهيها (التاريخ والمدة وعدد التمارين)، وقراءات وزنك إن اخترت إضافتها.\nكل ذلك محفوظ على جهازك فقط، في مساحة التخزين الخاصة بالتطبيق، ويشفّرها نظام iOS عندما يكون جهازك مقفلًا.\n\n**ما الذي يغادر جهازك**\n• لا يُرسَل أي شيء إلينا أو إلى أي جهة أخرى. لا يوجد في التطبيق حساب أو خادم أو تحليلات أو إعلانات أو تتبّع.\n• تتضمن النسخة الاحتياطية لجهازك (على iCloud أو على الكمبيوتر) بيانات التطبيق، لتتمكن من استعادتها على جهاز جديد. تديرها Apple وتديرها أنت.\n• إذا صدّرت بياناتك، فلا يذهب الملف إلا إلى حيث تختار مشاركته.\n• تتولى Apple عمليات الشراء، ولا نتلقى بيانات الدفع الخاصة بك.\n\n**الإشعارات**\nإذا سمحت بها، يجدول التطبيق تذكيرات التمارين على جهازك. لا تحتوي هذه التذكيرات على أي بيانات شخصية.\n\n**خياراتك**\n• الإعدادات ← بياناتك ← تصدير بياناتي: ينشئ نسخة من كل ما يحفظه التطبيق.\n• الإعدادات ← بياناتك ← مسح كل البيانات: يحذفها من هذا الجهاز. ويؤدي حذف التطبيق أيضًا إلى حذفها.\n\n**المعلومات الصحية**\nالتطبيق ليس جهازًا طبيًا ولا يجمع سجلات صحية. إضافة قراءات الوزن اختيارية.\n\n**الأطفال**\nالتطبيق غير موجّه للأطفال دون سن 13 عامًا.\n\n**التغييرات**\nإذا تغيّرت هذه السياسة، تأتي النسخة الجديدة مع تحديث للتطبيق وتاريخ جديد.\n\n**التواصل**\nاستخدم رابط الدعم في صفحة التطبيق على App Store.'),
+"legal.terms.body":('Last updated: 16 December 2026\n\n**1. Not medical advice.** The app provides general fitness guidance for healthy adults. It does not diagnose, treat or prevent any condition. Consult your doctor before starting any exercise programme. Stop if you feel pain, dizziness or shortness of breath. You exercise at your own risk.\n\n**2. Subscriptions.** Week 1 of your first plan is free. Continuing needs a monthly or yearly subscription, each with a 7-day free trial for new subscribers. Payment is charged to your Apple ID when the trial ends. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period. You can manage or cancel it in your Apple ID settings or in Settings → Subscription. Refunds are handled by Apple.\n\n**3. Licence.** Your use of the app is also governed by Apple’s Standard Licensed Application End User License Agreement (EULA).\n\n**4. Content.** Exercise illustrations belong to their authors and are used under the CC BY-SA 4.0 licence; see Credits.\n\n**5. No warranty.** The app is provided as is. To the extent permitted by law, we are not liable for injury or loss arising from use of the app.\n\n**6. Changes.** These terms may change with an app update; the date above shows the latest version.\n\n**Contact:** use the support link on the app’s App Store page.','آخر تحديث: 16 ديسمبر 2026\n\n**1. ليست نصيحة طبية.** يقدّم التطبيق إرشادات لياقة عامة للبالغين الأصحاء، ولا يشخّص أي حالة أو يعالجها أو يقي منها. استشر طبيبك قبل بدء أي برنامج تمارين، وتوقف إذا شعرت بألم أو دوار أو ضيق في التنفس. تمارس التمارين على مسؤوليتك.\n\n**2. الاشتراكات.** الأسبوع الأول من خطتك الأولى مجاني. تتطلب المتابعة اشتراكًا شهريًا أو سنويًا، ولكلٍّ منهما تجربة مجانية لمدة 7 أيام للمشتركين الجدد. يُخصم المبلغ من حساب Apple عند انتهاء التجربة. يتجدد الاشتراك تلقائيًا ما لم تُلغِه قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكنك إدارته أو إلغاؤه من إعدادات حساب Apple أو من الإعدادات ← الاشتراك. تتولى Apple طلبات الاسترداد.\n\n**3. الترخيص.** يخضع استخدامك للتطبيق أيضًا لاتفاقية ترخيص المستخدم النهائي القياسية من Apple \u200f(EULA).\n\n**4. المحتوى.** رسومات التمارين ملك لأصحابها وتُستخدم بموجب رخصة CC BY-SA 4.0، راجع صفحة حقوق الصور.\n\n**5. دون ضمان.** يُقدَّم التطبيق «كما هو». وبالقدر الذي يسمح به القانون، لا نتحمل المسؤولية عن أي إصابة أو خسارة ناتجة عن استخدام التطبيق.\n\n**6. التغييرات.** قد تتغير هذه الشروط مع تحديث للتطبيق، ويوضح التاريخ أعلاه أحدث نسخة.\n\n**التواصل:** استخدم رابط الدعم في صفحة التطبيق على App Store.'),
+"unit.minutes %lld":({"one":"%lld min","other":"%lld min"},
+    plural_ar("%lld دقيقة","دقيقة واحدة","دقيقتان","%lld دقائق","%lld دقيقة","%lld دقيقة")),
+"count.exercises %lld":({"one":"%lld exercise","other":"%lld exercises"},
+    plural_ar("لا تمارين","تمرين واحد","تمرينان","%lld تمارين","%lld تمرينًا","%lld تمرين")),
+"onboarding.ready.perWeek %lld":({"one":"%lld workout a week for 4 weeks.","other":"%lld workouts a week for 4 weeks."},
+    plural_ar("%lld تمرين في الأسبوع لمدة 4 أسابيع.","تمرين واحد في الأسبوع لمدة 4 أسابيع.","تمرينان في الأسبوع لمدة 4 أسابيع.","%lld تمارين في الأسبوع لمدة 4 أسابيع.","%lld تمرينًا في الأسبوع لمدة 4 أسابيع.","%lld تمرين في الأسبوع لمدة 4 أسابيع.")),
+"onboarding.ready.length %lld":({"one":"About %lld minute each.","other":"About %lld minutes each."},
+    plural_ar("نحو %lld دقيقة لكل تمرين.","نحو دقيقة واحدة لكل تمرين.","نحو دقيقتين لكل تمرين.","نحو %lld دقائق لكل تمرين.","نحو %lld دقيقة لكل تمرين.","نحو %lld دقيقة لكل تمرين.")),
+"coach.keepStreak %lld":({"one":"You are on a %lld-day streak. Today’s workout keeps it going.","other":"You are on a %lld-day streak. Today’s workout keeps it going."},
+    plural_ar("سلسلتك الآن %lld يوم. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن يوم واحد. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن يومان. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن %lld أيام. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن %lld يومًا. تمرين اليوم يبقيها مستمرة.","سلسلتك الآن %lld يوم. تمرين اليوم يبقيها مستمرة.")),
+"coach.milestone %lld":({"one":"%lld workout completed in total.","other":"%lld workouts completed in total."},
+    plural_ar("أكملت %lld تمرين في المجموع.","أكملت تمرينًا واحدًا في المجموع.","أكملت تمرينين في المجموع.","أكملت %lld تمارين في المجموع.","أكملت %lld تمرينًا في المجموع.","أكملت %lld تمرين في المجموع.")),
+"error.store.title":("Your data could not be opened","تعذّر فتح بياناتك"),
+"error.store.message":("Nothing has been deleted. Please update the app, or contact support through the App Store page.","لم يُحذف أي شيء. يُرجى تحديث التطبيق أو التواصل مع الدعم عبر صفحة التطبيق على App Store."),
+"recovery.title":("Your plan could not be loaded","تعذّر تحميل خطتك"),
+"recovery.message":("Your history and weight log are safe. Build a new plan to carry on.","سجلك وسجل الوزن بأمان. أنشئ خطة جديدة لتواصل."),
+"recovery.startOver":("Build a new plan","إنشاء خطة جديدة"),
+"today.resume":("Resume workout","متابعة التمرين"),
+"nextPlan.title":("Your next 4 weeks","أسابيعك الأربعة القادمة"),
+"nextPlan.stepUp":("Step up a level","الانتقال إلى مستوى أعلى"),
+"nextPlan.repeat":("Repeat this level","تكرار هذا المستوى"),
+"nextPlan.footer":("Same goals and days per week. To change them, use Settings → New plan.","الأهداف وعدد الأيام نفسها. لتغييرها استخدم الإعدادات ← خطة جديدة."),
+"nextPlan.footer.pro":("New plans are part of Pro.","الخطط الجديدة جزء من الاشتراك برو."),
+"settings.plan":("Plan","الخطة"),"settings.plan.current":("Current level","المستوى الحالي"),
+"settings.plan.level %lld":("Level %lld","المستوى %lld"),
+"settings.plan.new":("New plan","خطة جديدة"),
+"settings.plan.footer":("Choose new goals, level or days. Your streak, history and weight log are kept.","اختر أهدافًا أو مستوى أو أيامًا جديدة. تبقى سلسلتك وسجلك وسجل الوزن كما هي."),
+"settings.appearance":("Appearance","المظهر"),"settings.appearance.system":("System","حسب النظام"),"settings.appearance.light":("Light","فاتح"),"settings.appearance.dark":("Dark","داكن"),
+"player.announce.work %@":("Start: %@","ابدأ: %@"),
+"player.announce.rest %@":("Rest. Next: %@","راحة. التالي: %@"),
+})
+
+out={"sourceLanguage":"en","strings":{},"version":"1.0"}
+def unit(value):
+    if isinstance(value, dict):
+        return {"variations":{"plural":{form:{"stringUnit":{"state":"translated","value":text}} for form,text in value.items()}}}
+    return {"stringUnit":{"state":"translated","value":value}}
+for k in sorted(S):
+    en,ar=S[k]
+    out["strings"][k]={"extractionState":"manual","localizations":{"ar":unit(ar),"en":unit(en)}}
+json.dump(out,open("FitStart/Resources/Localizable.xcstrings","w"),ensure_ascii=False,indent=2,sort_keys=True)
+used=subprocess.run(r'''grep -rhoE '"[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+( \\\([^"]*\))?"' FitStart --include=*.swift | sort -u''',shell=True,capture_output=True,text=True).stdout.split("\n")
+norm=lambda k: re.sub(r'%(lld|@)','%',k)
+have={norm(k) for k in S}
+skip=re.compile(r'^(debug|settings\.(soundCues|appearance)$)|fill|^figure|^chart|^list\.|^exclam|^square|circle|^moon|^arrow|^bed\.|^calendar\.badge|^checkmark|^externaldrive|^pro\.(monthly|yearly)$|^workout-in-progress|^cue-|^b\d')
+missing=[]
+for u in used:
+    u=u.strip('"')
+    if not u or skip.search(u): continue
+    n=re.sub(r'\\\((?:[^()]|\([^()]*\))*\)','%',u)
+    if n not in have: missing.append(u)
+print("missing:",missing)
+usednorm={re.sub(r'\\\((?:[^()]|\([^()]*\))*\)','%',u.strip('"')) for u in used}
+print("unused:",[k for k in S if norm(k) not in usednorm and not k.startswith("muscle.")])
+if missing: sys.exit(1)

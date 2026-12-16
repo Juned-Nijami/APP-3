@@ -50,6 +50,7 @@ struct SessionDetailScreen: View {
                 }
             }
         }
+        .readableWidth()
         .navigationTitle(session.focus.titleKey)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {

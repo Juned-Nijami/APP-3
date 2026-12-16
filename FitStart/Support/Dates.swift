@@ -34,3 +34,14 @@ enum ClockFormat {
         Duration.seconds(max(0, seconds)).formatted(.time(pattern: .minuteSecond))
     }
 }
+
+/// Today's plan day. In debug builds the "pretend it is later" switch shifts it.
+enum AppClock {
+    static func today(_ now: Date = Date()) -> LocalDay {
+        #if DEBUG
+        LocalDay.from(now).adding(days: UserDefaults.standard.integer(forKey: DebugKeys.dayOffset))
+        #else
+        LocalDay.from(now)
+        #endif
+    }
+}

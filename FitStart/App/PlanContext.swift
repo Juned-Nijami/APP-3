@@ -1,6 +1,7 @@
 import FitStartCore
 import Foundation
 import Observation
+import SwiftUI
 
 /// Everything the main screens need to know about the user's plan today.
 struct PlanContext {
@@ -10,13 +11,15 @@ struct PlanContext {
     let completed: [CompletedWorkout]
     let today: LocalDay
     let isSubscribed: Bool
+    /// Schedules of earlier plans, for streaks.
+    let history: [ScheduleSegment]
 
     var todayState: TodayState {
         ProgressCalculator.todayState(plan: plan, planStart: planStart, completed: completed, today: today, isSubscribed: isSubscribed)
     }
 
     var snapshot: ProgressSnapshot {
-        ProgressCalculator.snapshot(planStart: planStart, daysPerWeek: plan.daysPerWeek, completed: completed, today: today)
+        ProgressCalculator.snapshot(planStart: planStart, daysPerWeek: plan.daysPerWeek, completed: completed, today: today, history: history)
     }
 
     var nextSession: PlanSession? {
@@ -24,7 +27,7 @@ struct PlanContext {
     }
 
     var coachTips: [CoachTip] {
-        Coach.tips(plan: plan, planStart: planStart, completed: completed, today: today)
+        Coach.tips(plan: plan, planStart: planStart, completed: completed, today: today, history: history)
     }
 
     var minutesByWeek: [Int] {
@@ -39,9 +42,19 @@ struct PlanContext {
         Entitlement.isUnlocked(session, blockIndex: plan.blockIndex, isSubscribed: isSubscribed)
     }
 
-    /// Only the next unfinished session can be started, and only when it is unlocked.
+    /// The next unfinished, unlocked session, at most one plan workout a day.
     func canStart(_ session: PlanSession) -> Bool {
-        nextSession?.id == session.id && isUnlocked(session)
+        ProgressCalculator.canStart(session, plan: plan, completed: completed, today: today, isSubscribed: isSubscribed)
+    }
+
+    var reminderDays: [LocalDay] {
+        ReminderPlanner.reminderDays(plan: plan, planStart: planStart, completed: completed, today: today, isSubscribed: isSubscribed)
+    }
+
+    /// Changes whenever the reminders would change.
+    var reminderKey: String {
+        let settings = "\(profile.remindersEnabled)-\(profile.reminderHour)-\(profile.reminderMinute)"
+        return settings + "|" + reminderDays.map(\.description).joined(separator: ",")
     }
 }
 
@@ -55,6 +68,19 @@ final class AppRouter {
 
 enum SettingsKeys {
     static let soundCues = "settings.soundCues"
+    static let appearance = "settings.appearance"
+}
+
+enum Appearance: String {
+    case system, light, dark
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
 }
 
 /// Switches for testing in the simulator. They are honoured only in debug builds, so a saved value

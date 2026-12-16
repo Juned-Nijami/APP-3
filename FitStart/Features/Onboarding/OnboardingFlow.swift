@@ -3,7 +3,11 @@ import SwiftData
 import SwiftUI
 
 /// First launch: goals, level, days per week, reminder, disclaimer, then the generated plan.
+/// Also used to build a new plan later; earlier history is kept.
 struct OnboardingFlow: View {
+    /// Set when the flow is presented over the app, to close it on cancel or when done.
+    var onDismiss: (() -> Void)? = nil
+
     enum Step: Hashable {
         case goals, level, days, reminder, disclaimer, ready
     }
@@ -26,6 +30,13 @@ struct OnboardingFlow: View {
     var body: some View {
         NavigationStack(path: $path) {
             welcome
+                .toolbar {
+                    if let onDismiss {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("common.cancel", action: onDismiss)
+                        }
+                    }
+                }
                 .navigationDestination(for: Step.self) { step in
                     switch step {
                     case .goals: goalsStep
@@ -141,7 +152,11 @@ struct OnboardingFlow: View {
         let minutes = plan?.sessions.first?.estimatedMinutes ?? 0
         return StepScaffold(title: "onboarding.ready.title", subtitle: nil, buttonTitle: "onboarding.ready.start", canContinue: plan != nil, action: finish) {
             Section {
-                Text("onboarding.ready.summary \(days) \(minutes)")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("onboarding.ready.perWeek \(days)")
+                    Text("onboarding.ready.length \(minutes)")
+                        .foregroundStyle(.secondary)
+                }
             }
             if let plan {
                 Section("onboarding.ready.week1") {
@@ -181,31 +196,35 @@ struct OnboardingFlow: View {
         }
     }
 
+    /// Saves the new plan. A previous profile is replaced, but its schedule is kept for streaks,
+    /// and the new plan gets the next plan number so finished workouts never match new sessions.
     private func finish() {
-        guard let plan = draftPlan, let data = try? JSONEncoder().encode(plan) else {
+        let existing = (try? modelContext.fetch(FetchDescriptor<UserProfile>())) ?? []
+        let logs = (try? modelContext.fetch(FetchDescriptor<WorkoutLog>())) ?? []
+        let usedBlocks = existing.map(\.blockIndex) + logs.compactMap(\.blockIndex)
+        let blockIndex = (usedBlocks.max() ?? 0) + 1
+        guard let catalog = content.catalog,
+              let plan = try? PlanGenerator.generate(goals: goals, level: level, daysPerWeek: days, catalog: catalog, blockIndex: blockIndex) else {
             showError = true
             return
         }
+        let history = ScheduleSegment.normalized(existing.flatMap(\.allSegments))
+        let units = existing.first?.units ?? (Locale.current.measurementSystem == .metric ? .metric : .imperial)
         let time = Calendar.current.dateComponents([.hour, .minute], from: reminderTime)
-        let start = LocalDay.from(Date())
-        let existing = (try? modelContext.fetch(FetchDescriptor<UserProfile>())) ?? []
         for item in existing { modelContext.delete(item) }
-        let profile = UserProfile(
+        modelContext.insert(UserProfile(
             goals: goals,
             level: level,
             daysPerWeek: days,
             remindersEnabled: reminderOn,
             reminderHour: time.hour ?? 18,
             reminderMinute: time.minute ?? 0,
-            units: Locale.current.measurementSystem == .metric ? .metric : .imperial,
-            planStart: start,
-            planJSON: data
-        )
-        modelContext.insert(profile)
-        let enabled = reminderOn, hour = profile.reminderHour, minute = profile.reminderMinute, perWeek = days
-        Task {
-            await ReminderScheduler.reschedule(enabled: enabled, hour: hour, minute: minute, planStart: start, daysPerWeek: perWeek)
-        }
+            units: units,
+            planStart: AppClock.today(),
+            plan: plan,
+            history: history
+        ))
+        onDismiss?()
     }
 }
 

@@ -141,15 +141,63 @@
       "extractionState": "manual",
       "localizations": {
         "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سلسلتك الآن %lld يوم. تمرين اليوم يبقيها مستمرة."
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلتك الآن %lld أيام. تمرين اليوم يبقيها مستمرة."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلتك الآن %lld يومًا. تمرين اليوم يبقيها مستمرة."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلتك الآن يوم واحد. تمرين اليوم يبقيها مستمرة."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلتك الآن %lld يوم. تمرين اليوم يبقيها مستمرة."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلتك الآن يومان. تمرين اليوم يبقيها مستمرة."
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلتك الآن %lld يوم. تمرين اليوم يبقيها مستمرة."
+                }
+              }
+            }
           }
         },
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You are on a %lld-day streak. Today’s workout keeps it going."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You are on a %lld-day streak. Today’s workout keeps it going."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You are on a %lld-day streak. Today’s workout keeps it going."
+                }
+              }
+            }
           }
         }
       }
@@ -158,15 +206,63 @@
       "extractionState": "manual",
       "localizations": {
         "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أكملت %lld تمرينًا في المجموع."
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت %lld تمارين في المجموع."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت %lld تمرينًا في المجموع."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت تمرينًا واحدًا في المجموع."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت %lld تمرين في المجموع."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت تمرينين في المجموع."
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت %lld تمرين في المجموع."
+                }
+              }
+            }
           }
         },
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld workouts completed in total."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld workout completed in total."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld workouts completed in total."
+                }
+              }
+            }
           }
         }
       }
@@ -337,6 +433,71 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        }
+      }
+    },
+    "count.exercises %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تمارين"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تمرينًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرين واحد"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تمرين"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرينان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا تمارين"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercise"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercises"
+                }
+              }
+            }
           }
         }
       }
@@ -575,6 +736,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "The workout content could not be loaded"
+          }
+        }
+      }
+    },
+    "error.store.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحذف أي شيء. يُرجى تحديث التطبيق أو التواصل مع الدعم عبر صفحة التطبيق على App Store."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing has been deleted. Please update the app, or contact support through the App Store page."
+          }
+        }
+      }
+    },
+    "error.store.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر فتح بياناتك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data could not be opened"
           }
         }
       }
@@ -908,13 +1103,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نص مؤقت. كل ما تدخله يبقى على هذا الجهاز. ستُضمَّن السياسة النهائية داخل التطبيق لتُقرأ بدون اتصال."
+            "value": "آخر تحديث: 16 ديسمبر 2026\n\nصُمّم هذا التطبيق ليعمل دون جمع بياناتك الشخصية.\n\n**ما الذي يحفظه التطبيق**\n• إجاباتك عند الإعداد: الأهداف ومستوى النشاط وعدد الأيام في الأسبوع ووقت التذكير والوحدات.\n• خطتك والتمارين التي تُنهيها (التاريخ والمدة وعدد التمارين)، وقراءات وزنك إن اخترت إضافتها.\nكل ذلك محفوظ على جهازك فقط، في مساحة التخزين الخاصة بالتطبيق، ويشفّرها نظام iOS عندما يكون جهازك مقفلًا.\n\n**ما الذي يغادر جهازك**\n• لا يُرسَل أي شيء إلينا أو إلى أي جهة أخرى. لا يوجد في التطبيق حساب أو خادم أو تحليلات أو إعلانات أو تتبّع.\n• تتضمن النسخة الاحتياطية لجهازك (على iCloud أو على الكمبيوتر) بيانات التطبيق، لتتمكن من استعادتها على جهاز جديد. تديرها Apple وتديرها أنت.\n• إذا صدّرت بياناتك، فلا يذهب الملف إلا إلى حيث تختار مشاركته.\n• تتولى Apple عمليات الشراء، ولا نتلقى بيانات الدفع الخاصة بك.\n\n**الإشعارات**\nإذا سمحت بها، يجدول التطبيق تذكيرات التمارين على جهازك. لا تحتوي هذه التذكيرات على أي بيانات شخصية.\n\n**خياراتك**\n• الإعدادات ← بياناتك ← تصدير بياناتي: ينشئ نسخة من كل ما يحفظه التطبيق.\n• الإعدادات ← بياناتك ← مسح كل البيانات: يحذفها من هذا الجهاز. ويؤدي حذف التطبيق أيضًا إلى حذفها.\n\n**المعلومات الصحية**\nالتطبيق ليس جهازًا طبيًا ولا يجمع سجلات صحية. إضافة قراءات الوزن اختيارية.\n\n**الأطفال**\nالتطبيق غير موجّه للأطفال دون سن 13 عامًا.\n\n**التغييرات**\nإذا تغيّرت هذه السياسة، تأتي النسخة الجديدة مع تحديث للتطبيق وتاريخ جديد.\n\n**التواصل**\nاستخدم رابط الدعم في صفحة التطبيق على App Store."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placeholder text. Everything you enter stays on this device. The final policy will be bundled in the app so it can be read offline."
+            "value": "Last updated: 16 December 2026\n\nThis app is designed to work without collecting your personal data.\n\n**What the app stores**\n• Your answers from setup: goals, activity level, days per week, reminder time and units.\n• Your plan, the workouts you finish (date, duration, number of exercises) and, if you choose to add them, your weight entries.\nAll of this is stored only on your device, in the app’s own storage, which iOS encrypts while your device is locked.\n\n**What leaves your device**\n• Nothing is sent to us or to anyone else. The app has no account, no server, no analytics, no advertising and no tracking.\n• Your device backup (iCloud or computer) includes the app’s data, so you can restore it on a new device. These backups are managed by Apple and by you.\n• If you export your data, the file goes only where you choose to share it.\n• Purchases are handled by Apple. We never receive your payment details.\n\n**Notifications**\nIf you allow them, the app schedules workout reminders on your device. They contain no personal data.\n\n**Your choices**\n• Settings → Your data → Export my data creates a copy of everything the app stores.\n• Settings → Your data → Erase all data deletes it from this device. Deleting the app also deletes it.\n\n**Health information**\nThe app is not a medical device and does not collect health records. Weight entries are optional.\n\n**Children**\nThe app is not directed at children under 13.\n\n**Changes**\nIf this policy changes, the new version comes with an app update and a new date.\n\n**Contact**\nUse the support link on the app’s App Store page."
           }
         }
       }
@@ -925,13 +1120,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نص مؤقت. ستُضمَّن الشروط النهائية داخل التطبيق لتُقرأ بدون اتصال."
+            "value": "آخر تحديث: 16 ديسمبر 2026\n\n**1. ليست نصيحة طبية.** يقدّم التطبيق إرشادات لياقة عامة للبالغين الأصحاء، ولا يشخّص أي حالة أو يعالجها أو يقي منها. استشر طبيبك قبل بدء أي برنامج تمارين، وتوقف إذا شعرت بألم أو دوار أو ضيق في التنفس. تمارس التمارين على مسؤوليتك.\n\n**2. الاشتراكات.** الأسبوع الأول من خطتك الأولى مجاني. تتطلب المتابعة اشتراكًا شهريًا أو سنويًا، ولكلٍّ منهما تجربة مجانية لمدة 7 أيام للمشتركين الجدد. يُخصم المبلغ من حساب Apple عند انتهاء التجربة. يتجدد الاشتراك تلقائيًا ما لم تُلغِه قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكنك إدارته أو إلغاؤه من إعدادات حساب Apple أو من الإعدادات ← الاشتراك. تتولى Apple طلبات الاسترداد.\n\n**3. الترخيص.** يخضع استخدامك للتطبيق أيضًا لاتفاقية ترخيص المستخدم النهائي القياسية من Apple ‏(EULA).\n\n**4. المحتوى.** رسومات التمارين ملك لأصحابها وتُستخدم بموجب رخصة CC BY-SA 4.0، راجع صفحة حقوق الصور.\n\n**5. دون ضمان.** يُقدَّم التطبيق «كما هو». وبالقدر الذي يسمح به القانون، لا نتحمل المسؤولية عن أي إصابة أو خسارة ناتجة عن استخدام التطبيق.\n\n**6. التغييرات.** قد تتغير هذه الشروط مع تحديث للتطبيق، ويوضح التاريخ أعلاه أحدث نسخة.\n\n**التواصل:** استخدم رابط الدعم في صفحة التطبيق على App Store."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placeholder text. The final terms will be bundled in the app so they can be read offline."
+            "value": "Last updated: 16 December 2026\n\n**1. Not medical advice.** The app provides general fitness guidance for healthy adults. It does not diagnose, treat or prevent any condition. Consult your doctor before starting any exercise programme. Stop if you feel pain, dizziness or shortness of breath. You exercise at your own risk.\n\n**2. Subscriptions.** Week 1 of your first plan is free. Continuing needs a monthly or yearly subscription, each with a 7-day free trial for new subscribers. Payment is charged to your Apple ID when the trial ends. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period. You can manage or cancel it in your Apple ID settings or in Settings → Subscription. Refunds are handled by Apple.\n\n**3. Licence.** Your use of the app is also governed by Apple’s Standard Licensed Application End User License Agreement (EULA).\n\n**4. Content.** Exercise illustrations belong to their authors and are used under the CC BY-SA 4.0 licence; see Credits.\n\n**5. No warranty.** The app is provided as is. To the extent permitted by law, we are not liable for injury or loss arising from use of the app.\n\n**6. Changes.** These terms may change with an app update; the date above shows the latest version.\n\n**Contact:** use the support link on the app’s App Store page."
           }
         }
       }
@@ -1225,6 +1420,91 @@
         }
       }
     },
+    "nextPlan.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأهداف وعدد الأيام نفسها. لتغييرها استخدم الإعدادات ← خطة جديدة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same goals and days per week. To change them, use Settings → New plan."
+          }
+        }
+      }
+    },
+    "nextPlan.footer.pro": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطط الجديدة جزء من الاشتراك برو."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New plans are part of Pro."
+          }
+        }
+      }
+    },
+    "nextPlan.repeat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكرار هذا المستوى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeat this level"
+          }
+        }
+      }
+    },
+    "nextPlan.stepUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الانتقال إلى مستوى أعلى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step up a level"
+          }
+        }
+      }
+    },
+    "nextPlan.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسابيعك الأربعة القادمة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your next 4 weeks"
+          }
+        }
+      }
+    },
     "onboarding.days.subtitle": {
       "extractionState": "manual",
       "localizations": {
@@ -1463,6 +1743,136 @@
         }
       }
     },
+    "onboarding.ready.length %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نحو %lld دقائق لكل تمرين."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نحو %lld دقيقة لكل تمرين."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نحو دقيقة واحدة لكل تمرين."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نحو %lld دقيقة لكل تمرين."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نحو دقيقتين لكل تمرين."
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نحو %lld دقيقة لكل تمرين."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "About %lld minute each."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "About %lld minutes each."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "onboarding.ready.perWeek %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تمارين في الأسبوع لمدة 4 أسابيع."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تمرينًا في الأسبوع لمدة 4 أسابيع."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرين واحد في الأسبوع لمدة 4 أسابيع."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تمرين في الأسبوع لمدة 4 أسابيع."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرينان في الأسبوع لمدة 4 أسابيع."
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تمرين في الأسبوع لمدة 4 أسابيع."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld workout a week for 4 weeks."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld workouts a week for 4 weeks."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "onboarding.ready.start": {
       "extractionState": "manual",
       "localizations": {
@@ -1476,23 +1886,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start week 1"
-          }
-        }
-      }
-    },
-    "onboarding.ready.summary %lld %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld تمارين في الأسبوع لمدة 4 أسابيع، نحو %2$lld دقيقة لكل تمرين."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld workouts a week for 4 weeks, about %2$lld minutes each."
           }
         }
       }
@@ -1765,6 +2158,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Week %lld"
+          }
+        }
+      }
+    },
+    "player.announce.rest %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "راحة. التالي: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest. Next: %@"
+          }
+        }
+      }
+    },
+    "player.announce.work %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start: %@"
           }
         }
       }
@@ -2279,6 +2706,57 @@
         }
       }
     },
+    "recovery.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجلك وسجل الوزن بأمان. أنشئ خطة جديدة لتواصل."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your history and weight log are safe. Build a new plan to carry on."
+          }
+        }
+      }
+    },
+    "recovery.startOver": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء خطة جديدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build a new plan"
+          }
+        }
+      }
+    },
+    "recovery.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تحميل خطتك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your plan could not be loaded"
+          }
+        }
+      }
+    },
     "reminder.body": {
       "extractionState": "manual",
       "localizations": {
@@ -2398,23 +2876,6 @@
         }
       }
     },
-    "session.meta %lld %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld دقيقة · %2$lld تمارين"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld min · %2$lld exercises"
-          }
-        }
-      }
-    },
     "session.rounds": {
       "extractionState": "manual",
       "localizations": {
@@ -2445,6 +2906,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "About"
+          }
+        }
+      }
+    },
+    "settings.appearance": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المظهر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        }
+      }
+    },
+    "settings.appearance.dark": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داكن"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        }
+      }
+    },
+    "settings.appearance.light": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فاتح"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "settings.appearance.system": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب النظام"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
           }
         }
       }
@@ -2513,6 +3042,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "The language is changed in iOS Settings."
+          }
+        }
+      }
+    },
+    "settings.plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        }
+      }
+    },
+    "settings.plan.current": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستوى الحالي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current level"
+          }
+        }
+      }
+    },
+    "settings.plan.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر أهدافًا أو مستوى أو أيامًا جديدة. تبقى سلسلتك وسجلك وسجل الوزن كما هي."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose new goals, level or days. Your streak, history and weight log are kept."
+          }
+        }
+      }
+    },
+    "settings.plan.level %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستوى %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld"
+          }
+        }
+      }
+    },
+    "settings.plan.new": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطة جديدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New plan"
           }
         }
       }
@@ -3180,6 +3794,23 @@
         }
       }
     },
+    "today.resume": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة التمرين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume workout"
+          }
+        }
+      }
+    },
     "today.seeExercises": {
       "extractionState": "manual",
       "localizations": {
@@ -3252,15 +3883,63 @@
       "extractionState": "manual",
       "localizations": {
         "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld دقيقة"
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld دقائق"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld دقيقة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "دقيقة واحدة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld دقيقة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "دقيقتان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld دقيقة"
+                }
+              }
+            }
           }
         },
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld min"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld min"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld min"
+                }
+              }
+            }
           }
         }
       }

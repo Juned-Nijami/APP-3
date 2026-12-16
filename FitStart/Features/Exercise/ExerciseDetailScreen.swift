@@ -39,6 +39,7 @@ struct ExerciseDetailScreen: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .readableWidth()
         .navigationTitle(exercise.displayName(locale))
         .navigationBarTitleDisplayMode(.inline)
     }

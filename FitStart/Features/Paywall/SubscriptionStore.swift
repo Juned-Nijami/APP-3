@@ -1,3 +1,4 @@
+import FitStartCore
 import Foundation
 import Observation
 import StoreKit
@@ -34,15 +35,19 @@ final class SubscriptionStore {
 
     /// Reads the current entitlements, which StoreKit keeps on the device, so this works offline.
     @MainActor
+    /// Unverified transactions are ignored. Refunds arrive as revoked transactions through
+    /// `Transaction.updates`, which triggers a refresh. See `SubscriptionRules` for the rule.
     func refresh() async {
-        var active = false
+        var records: [EntitlementRecord] = []
         for await entitlement in StoreKit.Transaction.currentEntitlements {
-            if case .verified(let transaction) = entitlement,
-               Self.productIDs.contains(transaction.productID),
-               transaction.revocationDate == nil {
-                active = true
+            if case .verified(let transaction) = entitlement {
+                records.append(EntitlementRecord(
+                    productID: transaction.productID,
+                    revocationDate: transaction.revocationDate,
+                    isUpgraded: transaction.isUpgraded
+                ))
             }
         }
-        isSubscribed = active
+        isSubscribed = SubscriptionRules.isEntitled(records, productIDs: Set(Self.productIDs))
     }
 }

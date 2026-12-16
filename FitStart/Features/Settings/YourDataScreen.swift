@@ -87,8 +87,10 @@ struct YourDataScreen: View {
         for key in [DebugKeys.dayOffset, DebugKeys.unlockAll, DebugKeys.fastTimers, SettingsKeys.soundCues] {
             UserDefaults.standard.removeObject(forKey: key)
         }
-        Task {
-            await ReminderScheduler.reschedule(enabled: false, hour: 0, minute: 0, planStart: LocalDay(ordinal: 0), daysPerWeek: 3)
+        for key in [SettingsKeys.appearance] {
+            UserDefaults.standard.removeObject(forKey: key)
         }
+        ReminderScheduler.cancelAll()
+        ResumeStore.clear()
     }
 }

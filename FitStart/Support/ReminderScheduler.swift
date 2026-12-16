@@ -2,24 +2,30 @@ import FitStartCore
 import Foundation
 import UserNotifications
 
-/// One local reminder on each training day of the week, at the time the user chose.
+/// One local reminder on each upcoming training day that still has a workout the user can open.
+/// Rescheduled whenever the plan, history, subscription or reminder settings change.
 enum ReminderScheduler {
-    private static let identifiers = (1...7).map { "workout-reminder-\($0)" }
-
     static func requestAuthorization() async -> Bool {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    /// Weekdays (1 = Sunday) that are training days for a plan that started on `planStart`.
-    static func trainingWeekdays(planStart: LocalDay, daysPerWeek: Int) -> [Int] {
-        let startWeekday = planStart.weekday
-        return Schedule.trainingOffsets(daysPerWeek: daysPerWeek).map { (startWeekday - 1 + $0) % 7 + 1 }
+    static func dateComponents(for day: LocalDay, hour: Int, minute: Int) -> DateComponents {
+        var when = DateComponents()
+        when.calendar = AppCalendar.gregorian
+        when.timeZone = .current
+        when.year = day.year
+        when.month = day.month
+        when.day = day.day
+        when.hour = hour
+        when.minute = minute
+        return when
     }
 
-    static func reschedule(enabled: Bool, hour: Int, minute: Int, planStart: LocalDay, daysPerWeek: Int) async {
+    static func reschedule(enabled: Bool, hour: Int, minute: Int, days: [LocalDay]) async {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: identifiers)
-        guard enabled else { return }
+        // The app schedules nothing else, so every pending request is one of ours.
+        center.removeAllPendingNotificationRequests()
+        guard enabled, !days.isEmpty else { return }
         let status = await center.notificationSettings().authorizationStatus
         guard status == .authorized || status == .provisional else { return }
 
@@ -28,15 +34,18 @@ enum ReminderScheduler {
         content.body = String(localized: "reminder.body")
         content.sound = .default
 
-        for weekday in trainingWeekdays(planStart: planStart, daysPerWeek: daysPerWeek) {
-            var when = DateComponents()
-            when.calendar = AppCalendar.gregorian
-            when.weekday = weekday
-            when.hour = hour
-            when.minute = minute
-            let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
-            let request = UNNotificationRequest(identifier: identifiers[weekday - 1], content: content, trigger: trigger)
+        let now = Date()
+        for day in days {
+            let when = dateComponents(for: day, hour: hour, minute: minute)
+            // A reminder time already past today is skipped.
+            guard let date = AppCalendar.gregorian.date(from: when), date > now else { continue }
+            let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: false)
+            let request = UNNotificationRequest(identifier: "workout-\(day)", content: content, trigger: trigger)
             try? await center.add(request)
         }
+    }
+
+    static func cancelAll() {
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
     }
 }

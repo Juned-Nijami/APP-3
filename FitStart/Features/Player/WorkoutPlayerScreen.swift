@@ -1,4 +1,3 @@
-import AudioToolbox
 import Combine
 import FitStartCore
 import SwiftData
@@ -30,7 +29,9 @@ struct WorkoutPlayerScreen: View {
     init(session: PlanSession, context: PlanContext) {
         self.session = session
         self.context = context
-        _player = State(initialValue: WorkoutPlayer(session: session))
+        // A workout interrupted earlier today continues where it stopped, paused.
+        let resumed = ResumeStore.load(sessionID: session.id, day: context.today)
+        _player = State(initialValue: resumed ?? WorkoutPlayer(session: session))
     }
 
     var body: some View {
@@ -47,21 +48,29 @@ struct WorkoutPlayerScreen: View {
             advance(to: now)
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active && !player.isPaused && !player.isFinished {
-                player.togglePause()
+            if phase != .active && !player.isFinished {
+                player.pause()
+                ResumeStore.save(player, day: context.today)
             }
             lastTick = nil
         }
         .onChange(of: player.isFinished) { _, finished in
-            if finished { save() }
+            if finished {
+                save()
+                ResumeStore.clear()
+            }
         }
+        .task { SoundCues.shared.prepare() }
         .sensoryFeedback(.impact(weight: .light), trigger: countdownBeats)
         .sensoryFeedback(.success, trigger: phaseBeats)
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .interactiveDismissDisabled()
         .confirmationDialog("player.quit.title", isPresented: $showQuit, titleVisibility: .visible) {
-            Button("player.quit.confirm", role: .destructive) { dismiss() }
+            Button("player.quit.confirm", role: .destructive) {
+                ResumeStore.clear()
+                dismiss()
+            }
             Button("player.quit.resume", role: .cancel) {}
         } message: {
             Text("player.quit.message")
@@ -126,7 +135,7 @@ struct WorkoutPlayerScreen: View {
             controls
         }
         .padding()
-        .frame(maxWidth: 640)
+        .frame(maxWidth: Theme.focusedWidth)
     }
 
     private var controls: some View {
@@ -161,7 +170,7 @@ struct WorkoutPlayerScreen: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 6)
-        .glassPanel(cornerRadius: 44)
+        .glassPanel(cornerRadius: Theme.Radius.controls)
     }
 
     // MARK: What is on screen
@@ -214,24 +223,32 @@ struct WorkoutPlayerScreen: View {
             switch event {
             case .countdown:
                 countdownBeats += 1
-                play(1103)
+                play(.tick)
             case .started(let phase):
                 if phase == .work {
                     phaseBeats += 1
-                    play(1113)
+                    play(.go)
+                    announce(String(localized: "player.announce.work \(shownName)"))
                 } else if phase == .rest {
                     phaseBeats += 1
-                    play(1114)
+                    play(.rest)
+                    announce(String(localized: "player.announce.rest \(shownName)"))
                 }
             case .finished:
                 phaseBeats += 1
-                play(1114)
+                play(.done)
+                announce(String(localized: "summary.title"))
             }
         }
     }
 
-    private func play(_ soundID: SystemSoundID) {
-        if soundCues { AudioServicesPlaySystemSound(soundID) }
+    private func play(_ cue: SoundCues.Cue) {
+        if soundCues { SoundCues.shared.play(cue) }
+    }
+
+    /// Tells VoiceOver users what is happening, since the screen changes on its own.
+    private func announce(_ text: String) {
+        AccessibilityNotification.Announcement(text).post()
     }
 
     /// A workout counts once at least one exercise was done rather than skipped.
@@ -243,7 +260,8 @@ struct WorkoutPlayerScreen: View {
             day: context.today,
             activeSec: Int(player.activeSeconds.rounded()),
             completedItems: player.completedItems,
-            skippedItems: player.skippedItems
+            skippedItems: player.skippedItems,
+            focus: session.focus
         ))
     }
 }
@@ -303,7 +321,7 @@ struct WorkoutSummaryView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
-        .background(.quaternary, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }

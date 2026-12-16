@@ -37,6 +37,7 @@ struct PlanScreen: View {
                 }
             }
         }
+        .readableWidth()
         .navigationTitle("tab.plan")
     }
 
@@ -45,6 +46,15 @@ struct PlanScreen: View {
         if !context.isUnlocked(session) { return .locked }
         if context.nextSession?.id == session.id { return .next }
         return .upcoming
+    }
+}
+
+/// "12 min · 10 exercises", with correct plural forms in each language.
+struct SessionMetaText: View {
+    let session: PlanSession
+
+    var body: some View {
+        Text("unit.minutes \(session.estimatedMinutes)") + Text(verbatim: " · ") + Text("count.exercises \(session.exerciseIDs.count)")
     }
 }
 
@@ -63,7 +73,7 @@ struct SessionRow: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(session.focus.titleKey)
-                Text("session.meta \(session.estimatedMinutes) \(session.exerciseIDs.count)")
+                SessionMetaText(session: session)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }

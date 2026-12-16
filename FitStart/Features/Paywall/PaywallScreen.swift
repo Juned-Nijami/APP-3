@@ -31,6 +31,12 @@ struct PaywallScreen: View {
                 .padding()
             }
             .storeButton(.visible, for: .restorePurchases)
+            .subscriptionStorePolicyDestination(for: .termsOfService) {
+                TextScreen(title: "settings.terms", text: "legal.terms.body")
+            }
+            .subscriptionStorePolicyDestination(for: .privacyPolicy) {
+                TextScreen(title: "settings.privacy", text: "legal.privacy.body")
+            }
             .onInAppPurchaseCompletion { _, _ in
                 await store.refresh()
             }

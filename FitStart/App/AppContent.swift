@@ -9,6 +9,7 @@ final class AppContent {
     let loadError: String?
 
     @ObservationIgnored private var frameCache: [String: [Path]] = [:]
+    @ObservationIgnored private var planCache: (data: Data, plan: Plan)?
     @ObservationIgnored private let bundle: Bundle
 
     init(bundle: Bundle = .main) {
@@ -25,6 +26,14 @@ final class AppContent {
             catalog = nil
             loadError = String(describing: error)
         }
+    }
+
+    /// Decodes a stored plan once and reuses it until the stored data changes.
+    func plan(from data: Data) -> Plan? {
+        if let planCache, planCache.data == data { return planCache.plan }
+        guard let plan = try? JSONDecoder().decode(Plan.self, from: data) else { return nil }
+        planCache = (data, plan)
+        return plan
     }
 
     func exercise(id: String) -> Exercise? {

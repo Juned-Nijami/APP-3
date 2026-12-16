@@ -71,6 +71,10 @@ struct WeightChart: View {
 
 /// Every finished workout, newest first.
 struct HistoryScreen: View {
+    static func minutes(_ log: WorkoutLog) -> Int {
+        max(1, Int((Double(log.activeSec) / 60).rounded()))
+    }
+
     let context: PlanContext
     let logs: [WorkoutLog]
 
@@ -82,8 +86,8 @@ struct HistoryScreen: View {
             ForEach(logs.reversed()) { log in
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        if let session = context.plan.session(id: log.sessionID) {
-                            Text(session.focus.titleKey)
+                        if let focus = log.focus ?? context.plan.session(id: log.sessionID)?.focus {
+                            Text(focus.titleKey)
                         } else {
                             Text("role.work")
                         }
@@ -92,7 +96,7 @@ struct HistoryScreen: View {
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Text("unit.minutes \(max(1, Int((Double(log.activeSec) / 60).rounded())))")
+                    Text("unit.minutes \(Self.minutes(log))")
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                 }

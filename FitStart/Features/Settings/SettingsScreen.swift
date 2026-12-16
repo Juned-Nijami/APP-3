@@ -13,7 +13,9 @@ struct SettingsScreen: View {
     @AppStorage(DebugKeys.dayOffset) private var dayOffset = 0
     @AppStorage(DebugKeys.unlockAll) private var unlockAll = false
     @AppStorage(DebugKeys.fastTimers) private var fastTimers = false
+    @AppStorage(SettingsKeys.appearance) private var appearance = Appearance.system.rawValue
     @State private var reminderDenied = false
+    @State private var buildingNewPlan = false
 
     var body: some View {
         @Bindable var profile = context.profile
@@ -28,6 +30,22 @@ struct SettingsScreen: View {
             }
 
             Section {
+                LabeledContent("settings.plan.current") {
+                    Text("settings.plan.level \(context.plan.level)")
+                }
+                Button("settings.plan.new") { buildingNewPlan = true }
+            } header: {
+                Text("settings.plan")
+            } footer: {
+                Text("settings.plan.footer")
+            }
+
+            Section {
+                Picker("settings.appearance", selection: $appearance) {
+                    Text("settings.appearance.system").tag(Appearance.system.rawValue)
+                    Text("settings.appearance.light").tag(Appearance.light.rawValue)
+                    Text("settings.appearance.dark").tag(Appearance.dark.rawValue)
+                }
                 Picker("settings.units", selection: $profile.unitsRaw) {
                     Text("settings.units.metric").tag(Units.metric.rawValue)
                     Text("settings.units.imperial").tag(Units.imperial.rawValue)
@@ -79,13 +97,15 @@ struct SettingsScreen: View {
             }
             #endif
         }
+        .readableWidth()
         .navigationTitle("tab.settings")
         .manageSubscriptionsSheet(isPresented: $managingSubscription)
+        .fullScreenCover(isPresented: $buildingNewPlan) {
+            OnboardingFlow(onDismiss: { buildingNewPlan = false })
+        }
         .onChange(of: profile.remindersEnabled) { _, enabled in
             Task { await remindersToggled(enabled) }
         }
-        .onChange(of: profile.reminderHour) { _, _ in reschedule() }
-        .onChange(of: profile.reminderMinute) { _, _ in reschedule() }
     }
 
     private var reminderFooter: LocalizedStringKey {
@@ -107,42 +127,20 @@ struct SettingsScreen: View {
         }
     }
 
+    /// Asks for permission when reminders are turned on. Scheduling itself follows the settings
+    /// automatically (see MainTabs); this schedules once more after permission is granted.
     private func remindersToggled(_ enabled: Bool) async {
-        if enabled {
-            let granted = await ReminderScheduler.requestAuthorization()
-            reminderDenied = !granted
-            if !granted {
-                context.profile.remindersEnabled = false
-                return
-            }
+        guard enabled else { return }
+        let granted = await ReminderScheduler.requestAuthorization()
+        reminderDenied = !granted
+        guard granted else {
+            context.profile.remindersEnabled = false
+            return
         }
-        reschedule()
-    }
-
-    private func reschedule() {
         let profile = context.profile
-        let enabled = profile.remindersEnabled, hour = profile.reminderHour, minute = profile.reminderMinute
-        let start = context.planStart, perWeek = context.plan.daysPerWeek
-        Task {
-            await ReminderScheduler.reschedule(enabled: enabled, hour: hour, minute: minute, planStart: start, daysPerWeek: perWeek)
-        }
+        await ReminderScheduler.reschedule(enabled: true, hour: profile.reminderHour, minute: profile.reminderMinute, days: context.reminderDays)
     }
 
-}
-
-private struct TextScreen: View {
-    let title: LocalizedStringKey
-    let text: LocalizedStringKey
-
-    var body: some View {
-        ScrollView {
-            Text(text)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-        }
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.inline)
-    }
 }
 
 /// Attribution for bundled content. CC BY-SA requires the author, the licence and a note of changes.

@@ -1,0 +1,59 @@
+import FitStartCore
+import SwiftUI
+
+/// After the last session: start the next 4 weeks, one level up or at the same level.
+/// The goals and days per week stay the same; Settings can build a different plan.
+struct NextPlanSection: View {
+    let context: PlanContext
+
+    @Environment(AppContent.self) private var content
+    @Environment(AppRouter.self) private var router
+    @State private var failed = false
+
+    var body: some View {
+        Section {
+            if context.plan.level < 3 {
+                Button {
+                    start(level: context.plan.level + 1)
+                } label: {
+                    Label("nextPlan.stepUp", systemImage: "arrow.up.circle")
+                }
+            }
+            Button {
+                start(level: context.plan.level)
+            } label: {
+                Label("nextPlan.repeat", systemImage: "arrow.clockwise.circle")
+            }
+        } header: {
+            Text("nextPlan.title")
+        } footer: {
+            Text(footer)
+        }
+        .alert("onboarding.error.title", isPresented: $failed) {
+            Button("common.ok", role: .cancel) {}
+        }
+    }
+
+    private var footer: LocalizedStringKey {
+        context.isSubscribed ? "nextPlan.footer" : "nextPlan.footer.pro"
+    }
+
+    private func start(level: Int) {
+        guard context.isSubscribed else {
+            router.showPaywall = true
+            return
+        }
+        guard let catalog = content.catalog,
+              let plan = try? PlanGenerator.generate(
+                goals: context.plan.goals,
+                level: level,
+                daysPerWeek: context.plan.daysPerWeek,
+                catalog: catalog,
+                blockIndex: context.plan.blockIndex + 1
+              ) else {
+            failed = true
+            return
+        }
+        context.profile.startPlan(plan, on: context.today)
+    }
+}
