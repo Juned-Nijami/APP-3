@@ -52,7 +52,7 @@ p{line-height:1.45;margin:8px 0}
 .art path{fill:var(--accent);opacity:0;transition:opacity .13s linear}
 .art path.on{opacity:1}
 .thumb{width:56px;height:56px;border-radius:12px;background:var(--card2);flex:none;padding:3px}
-.stage{background:var(--card);border-radius:24px;padding:8px;margin-bottom:12px}
+.stage{background:var(--card);border-radius:24px;padding:8px;margin-bottom:12px}.cols>.stage,.cols>.card{margin-bottom:12px}
 .bm{display:flex;justify-content:center;gap:6px}
 .bm svg{width:46%;max-width:150px;height:auto}
 .bm path{fill:var(--body)}.bm path.p{fill:var(--pri)}.bm path.s{fill:var(--sec)}.bm path.hair{fill:var(--sub)}
@@ -96,6 +96,41 @@ input[type=time],input[type=number]{font:inherit;font-size:22px;padding:10px 14p
 .switch.on{background:var(--ok)}.switch.on::after{inset-inline-start:22px}
 .seg{display:flex;background:var(--card2);border-radius:9px;padding:2px}.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:7px;color:var(--text);cursor:pointer}.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- Liquid Glass layer: controls and navigation float over content ---------- */
+:root{--wash:#d9e3ff;--glass:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.7);--glass-sh:0 8px 28px rgba(20,35,90,.16)}
+[data-theme=dark]{--wash:#172352;--glass:rgba(60,64,80,.45);--glass-b:rgba(255,255,255,.16);--glass-sh:0 8px 28px rgba(0,0,0,.5)}
+.phone{background:radial-gradient(130% 46% at 50% 0%,var(--wash),transparent 62%),radial-gradient(90% 30% at 100% 100%,var(--wash),transparent 70%),var(--bg)}
+.glass,.tabbar,.nav button,.ctl button:not(.main),.pill,.seg{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--glass-b);box-shadow:var(--glass-sh),inset 0 1px 0 rgba(255,255,255,.35)}
+.tabbar{position:absolute;inset-inline:14px;bottom:14px;border-radius:999px;padding:6px;z-index:10;border-top:1px solid var(--glass-b)}
+.tabbar button{border-radius:999px;padding:7px 4px}
+.tabbar button.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.view{padding-bottom:104px}
+.nav button{border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.btn{border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent2));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px color-mix(in srgb,var(--accent2) 38%,transparent)}
+.btn.ghost{background:transparent;border-color:transparent;box-shadow:none}
+.btn.soft{background:var(--glass);color:var(--accent);box-shadow:var(--glass-sh)}
+.foot{position:absolute;inset-inline:0;bottom:0;z-index:9;padding:26px 16px 18px;background:linear-gradient(180deg,transparent,var(--bg) 55%)}
+.card,.list,.stat,.opt,.plan,.stage{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card,.stage{border-radius:24px}.list{border-radius:20px}.opt,.plan{border-radius:22px}
+.ctl button.main{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent2));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 26px color-mix(in srgb,var(--accent2) 40%,transparent)}
+.sheet-bg{padding:8px;background:rgba(0,0,0,.28)}
+.sheet{border-radius:34px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--glass-b)}
+.sheet .view{padding-bottom:24px}
+.full{background:radial-gradient(130% 46% at 50% 0%,var(--wash),transparent 62%),var(--bg)}
+@media (prefers-reduced-transparency: reduce){.glass,.tabbar,.nav button,.ctl button:not(.main),.pill,.seg,.sheet{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
+/* ---------- iPad ---------- */
+.phone.ipad{width:min(100vw,880px)}
+.ipad .tabbar{position:static;order:-1;flex:none;width:min(92%,460px);margin:14px auto 0;inset:auto}
+.ipad .tabbar button{flex-direction:row;justify-content:center;gap:7px;font-size:13px}
+.ipad .tabbar svg{width:18px;height:18px}
+.ipad .view{padding-inline:max(20px,calc(50% - 340px));padding-bottom:40px}
+.ipad .foot{padding-inline:max(20px,calc(50% - 340px))}
+.ipad .nav{padding-inline:max(12px,calc(50% - 348px))}
+.ipad .sheet-bg{align-items:center;justify-content:center}
+.ipad .sheet{width:min(92%,580px);max-height:88%}
+.ipad .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.ipad .cols>*{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -179,7 +214,7 @@ const mName=m=>MUSCLE[m][st.lang==='ar'?1:0];
 /* ---------- state ---------- */
 const fresh=()=>({lang:'en',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',fast:true,screen:'intro',step:0,
  profile:{goals:[],level:null,days:4,time:'07:30',accepted:false},plan:null,day:0,logs:[],sub:false,tab:'today',push:null,sheet:null,player:null,
- units:'kg',gender:'male',reminder:true,weights:[],payPlan:'yearly'});
+ device:'iphone',units:'kg',gender:'male',reminder:true,weights:[],payPlan:'yearly'});
 let st=fresh();
 
 /* ---------- rules (same logic the Swift core will implement) ---------- */
@@ -252,7 +287,7 @@ function vSession(s){const m=musclesOf(s.ids),grp=r=>s.items.filter((x,i,a)=>x.r
  const rounds=Math.max(...s.items.map(i=>i.round||1));
  const sec=(r,label)=>`<h3>${label}</h3><div class="list">${grp(r).map(i=>`<button class="item" data-a="exercise" data-id="${i.id}"><div class="thumb">${art(i.id,false)}</div><div class="grow"><div class="t">${exName(i.id)}</div><div class="d">${i.work} ${t('sec')}${r==='work'&&rounds>1?' × '+rounds:''}</div></div><span class="chev">›</span></button>`).join('')}</div>`;
  return `<div class="nav"><button data-a="pop">‹ ${t('back')}</button><div class="ttl">${focusName(s.focus)}</div><span style="width:60px"></span></div><div class="view"><p class="sub center" style="margin-top:0">${t('week',{n:s.week})} · ${s.min} ${t('min')} · ${s.ids.length} ${t('exercises')}</p><div class="card"><div style="font-weight:700;margin-bottom:8px">${t('musclesWorked')}</div>${bodyMap(m.p,m.s)}<div style="margin-top:10px">${chips(m.p,m.s)}</div></div>${sec('warmup',t('warmup'))}${sec('work',t('work'))}${sec('cooldown',t('cooldown'))}</div><div class="foot"><button class="btn" data-a="${s.week>1&&!st.sub?'paywall':'startPlayer'}" data-o="${s.order}">${t('startBtn')}</button></div>`;}
-function shExercise(id){const e=EX[id];return `<div class="grab"></div><div class="nav"><span style="width:60px"></span><div class="ttl">${exName(id)}</div><button data-a="closeSheet">${t('done')}</button></div><div class="view"><div class="stage"><div style="max-width:260px;margin:0 auto">${art(id,true)}</div></div><div class="card"><div style="font-weight:700;margin-bottom:8px">${t('musclesWorked')}</div>${bodyMap(e.pri,e.sec)}<div style="margin-top:10px">${chips(e.pri,e.sec)}</div></div><div class="card"><div style="font-weight:700;margin-bottom:4px">${t('howTo')}</div><ol style="margin:6px 0;padding-inline-start:20px;line-height:1.5">${e.steps[st.lang].map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;}
+function shExercise(id){const e=EX[id];return `<div class="grab"></div><div class="nav"><span style="width:60px"></span><div class="ttl">${exName(id)}</div><button data-a="closeSheet">${t('done')}</button></div><div class="view"><div class="cols" style="margin-bottom:12px"><div class="stage"><div style="max-width:260px;margin:0 auto">${art(id,true)}</div></div><div class="card"><div style="font-weight:700;margin-bottom:8px">${t('musclesWorked')}</div>${bodyMap(e.pri,e.sec)}<div style="margin-top:10px">${chips(e.pri,e.sec)}</div></div></div><div class="card"><div style="font-weight:700;margin-bottom:4px">${t('howTo')}</div><ol style="margin:6px 0;padding-inline-start:20px;line-height:1.5">${e.steps[st.lang].map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;}
 function shPaywall(){const pl=(k,title,price,note,best)=>`<button class="plan ${st.payPlan===k?'on':''}" data-a="payPlan" data-v="${k}" aria-pressed="${st.payPlan===k}"><div class="grow"><div style="font-weight:800">${title}${best?`<span class="badge">${t('best')}</span>`:''}</div><div style="font-weight:700;margin-top:2px">${price}</div><div class="sub small">${note}</div></div><div style="font-size:22px;color:var(--accent)">${st.payPlan===k?'◉':'○'}</div></button>`;
  return `<div class="grab"></div><div class="nav"><span style="width:60px"></span><div class="ttl"></div><button data-a="closeSheet" aria-label="Close">✕</button></div><div class="view"><div style="max-width:150px;margin:0 auto">${art('plank',true)}</div><h1 class="center">${t('payT')}</h1><p class="sub center">${t('payP')}</p>${pl('yearly',t('yearly'),t('yPrice'),t('yNote'),true)}${pl('monthly',t('monthly'),t('mPrice'),t('mNote'),false)}<button class="btn" data-a="subscribe">${t('trial')}</button><button class="btn ghost" data-a="subscribe">${t('restore')}</button><p class="sub small center">${t('payFine')}</p><p class="small center"><a href="#" data-a="legal" data-v="terms" style="color:var(--accent)">${t('terms')}</a> · <a href="#" data-a="legal" data-v="privacy" style="color:var(--accent)">${t('privacy')}</a></p></div>`;}
 function shText(title,body){return `<div class="grab"></div><div class="nav"><span style="width:60px"></span><div class="ttl">${title}</div><button data-a="closeSheet">${t('done')}</button></div><div class="view">${body}</div>`;}
@@ -277,10 +312,10 @@ function player(){const p=st.player,s=st.plan.sessions[p.order],it=s.items[p.i],
 const fmt=s=>Math.floor(s/60)+':'+String(Math.ceil(s)%60).padStart(2,'0');
 
 /* ---------- render ---------- */
-function tools(){$('#tools').innerHTML=`<button data-a="lang">${t('tLang')}</button><button data-a="theme">${st.theme==='dark'?t('tLight'):t('tDark')}</button><button data-a="fast" class="${st.fast?'on':''}">${t('tFast')}</button>${st.screen==='main'?`<button data-a="nextDay">${t('tDay')} →</button><span>${t('day',{n:st.day+1})}</span>`:''}<button data-a="restart">${t('tRestart')}</button>`;}
+function tools(){$('#tools').innerHTML=`<button data-a="lang">${t('tLang')}</button><button data-a="theme">${st.theme==='dark'?t('tLight'):t('tDark')}</button><button data-a="device">${st.device==='ipad'?'iPhone':'iPad'}</button><button data-a="fast" class="${st.fast?'on':''}">${t('tFast')}</button>${st.screen==='main'?`<button data-a="nextDay">${t('tDay')} →</button><span>${t('day',{n:st.day+1})}</span>`:''}<button data-a="restart">${t('tRestart')}</button>`;}
 function render(){
  document.documentElement.dataset.theme=st.theme;document.documentElement.lang=st.lang;
- const ph=$('#phone');ph.dir=st.lang==='ar'?'rtl':'ltr';$('#tools').dir=ph.dir;tools();
+ const ph=$('#phone');ph.classList.toggle('ipad',st.device==='ipad');ph.dir=st.lang==='ar'?'rtl':'ltr';$('#tools').dir=ph.dir;tools();
  let h='';
  if(st.screen==='intro')h=intro();
  else if(st.screen==='onb')h=onboarding();
@@ -354,11 +389,12 @@ const A={
  lang(){st.lang=st.lang==='en'?'ar':'en';render.keep=true;render();},
  theme(){st.theme=st.theme==='dark'?'light':'dark';render.keep=true;render();},
  fast(){st.fast=!st.fast;tools();},
+ device(){st.device=st.device==='ipad'?'iphone':'ipad';render.keep=true;render();},
  nextDay(){st.day=Math.min(27,st.day+1);render();},
  reminder(){st.reminder=!st.reminder;render.keep=true;render();},
  units(d){st.units=d.v;render.keep=true;render();},
  gender(d){st.gender=d.v;render.keep=true;render();},
- restart(){clearInterval(timer);const keep={lang:st.lang,theme:st.theme};st=Object.assign(fresh(),keep);render();}
+ restart(){clearInterval(timer);const keep={lang:st.lang,theme:st.theme,device:st.device};st=Object.assign(fresh(),keep);render();}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.tagName==='A')e.preventDefault();A[el.dataset.a]?.(el.dataset,e);});
 document.addEventListener('change',e=>{if(e.target.id==='time2')st.profile.time=e.target.value;});
