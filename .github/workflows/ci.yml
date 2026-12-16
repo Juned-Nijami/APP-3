@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core tests (Swift package)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        working-directory: Packages/FitStartCore
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tee "$RUNNER_TEMP/core.log" || {
+            grep -E "error:|failed" "$RUNNER_TEMP/core.log" | head -9 | sed 's/^/::error::/'
+            exit 1
+          }
+
+  app:
+    name: App build and tests (iOS Simulator)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Pick a simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; c.sort(key=lambda t: [int(p) for p in t[0].split('iOS-')[1].split('-')]); print(c[-1][1]['udid'])")
+          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test -project FitStart.xcodeproj -scheme FitStart \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/app.log" | tail -n 400 || {
+            grep -E "error:|\*\* TEST FAILED|\*\* BUILD FAILED|recorded an issue" "$RUNNER_TEMP/app.log" | sort -u | head -9 | sed 's/^/::error::/'
+            exit 1
+          }
