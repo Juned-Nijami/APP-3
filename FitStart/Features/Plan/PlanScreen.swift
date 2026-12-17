@@ -97,7 +97,7 @@ struct SessionRow: View {
     private var badge: (symbol: String, color: Color)? {
         switch status {
         case .done: ("checkmark.circle.fill", Palette.green)
-        case .next: ("play.circle.fill", Palette.blue)
+        case .next: ("play.circle.fill", Palette.orange)
         case .upcoming: nil
         case .locked: ("lock.fill", Palette.gold)
         }

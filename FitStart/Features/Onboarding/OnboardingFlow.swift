@@ -318,7 +318,7 @@ private struct WelcomeArt: View {
             Image(systemName: "figure.highintensity.intervaltraining")
                 .font(.system(size: 76, weight: .semibold))
                 .foregroundStyle(.white)
-            IconBadge("flame.fill", color: Palette.orange, size: 52)
+            IconBadge("flame.fill", color: Palette.coral, size: 52)
                 .background(Color(.systemBackground), in: Circle())
                 .offset(x: 72, y: -52)
             IconBadge("timer", color: Palette.blue, size: 52)

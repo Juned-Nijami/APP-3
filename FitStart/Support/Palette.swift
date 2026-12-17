@@ -7,7 +7,10 @@ import UIKit
 enum Palette {
     static let pink = Color(light: 0xE11D5C, dark: 0xFF6B92)
     static let violet = Color(light: 0x6A4DFF, dark: 0x9D8BFF)
-    static let orange = Color(light: 0xEA6A0C, dark: 0xFF9A4D)
+    /// Warm coral, the second brand colour next to ocean blue (#D97757, a shade deeper in light
+    /// mode so symbols keep 3:1 contrast on white).
+    static let orange = Color(light: 0xC4603F, dark: 0xE38B6B)
+    static let coral = Color(hex: 0xD97757)
     static let blue = Color(light: 0x2563EB, dark: 0x6AA5FF)
     static let green = Color(light: 0x15803D, dark: 0x4ADE80)
     static let gold = Color(light: 0xB87400, dark: 0xFFC94D)
