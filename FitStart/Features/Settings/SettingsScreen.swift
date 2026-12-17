@@ -15,6 +15,8 @@ struct SettingsScreen: View {
     @AppStorage(DebugKeys.fastTimers) private var fastTimers = false
     @AppStorage(SettingsKeys.appearance) private var appearance = Appearance.system.rawValue
     @AppStorage(SettingsKeys.bodyFigure) private var bodyFigure = BodyFigure.male.rawValue
+    @AppStorage(SettingsKeys.stepsEnabled) private var stepsEnabled = false
+    @AppStorage(SettingsKeys.stepGoal) private var stepGoal = StepCounter.defaultGoal
     @State private var reminderDenied = false
     @State private var buildingNewPlan = false
 
@@ -32,6 +34,25 @@ struct SettingsScreen: View {
                 }
             } footer: {
                 Text(reminderFooter)
+            }
+
+            if StepCounter.isAvailable {
+                Section {
+                    Toggle(isOn: $stepsEnabled) {
+                        RowLabel("settings.steps", symbol: "shoeprints.fill", color: Palette.coral)
+                    }
+                    if stepsEnabled {
+                        Picker(selection: $stepGoal) {
+                            ForEach(StepCounter.goals, id: \.self) { goal in
+                                Text(goal, format: .number).tag(goal)
+                            }
+                        } label: {
+                            RowLabel("settings.steps.goal", symbol: "target", color: Palette.blue)
+                        }
+                    }
+                } footer: {
+                    Text("settings.steps.footer")
+                }
             }
 
             Section {
@@ -148,6 +169,12 @@ struct SettingsScreen: View {
         .manageSubscriptionsSheet(isPresented: $managingSubscription)
         .fullScreenCover(isPresented: $buildingNewPlan) {
             OnboardingFlow(onDismiss: { buildingNewPlan = false })
+        }
+        .onChange(of: stepsEnabled) { _, enabled in
+            guard enabled else { return }
+            Task {
+                if !(await StepCounter.requestAccess()) { stepsEnabled = false }
+            }
         }
         .onChange(of: profile.remindersEnabled) { _, enabled in
             Task { await remindersToggled(enabled) }

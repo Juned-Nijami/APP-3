@@ -27,3 +27,11 @@ requests in app code. No third-party SDKs.
 | PRV-08 | Content | Coach tips use only the user's plan and history, no health inference | Informational | `Coach.tips` | None | Keep tips factual | Reviewed |
 
 Expected App Store privacy label, to be confirmed at submission: "Data Not Collected".
+
+## Update, 17 December 2026: step count from Apple Health
+
+- The home screen can show today's steps as one of four rings. It is off until the user turns it on (home screen or Settings).
+- The app requests read-only access to step count (`NSHealthShareUsageDescription`, HealthKit entitlement). It writes nothing to Health.
+- The number is held in memory for display only. It is not stored, exported or sent anywhere.
+- The in-app privacy policy describes this. The App Store privacy answers stay "data not collected", because the value never leaves the device.
+- Not yet verified on a device: the permission sheet and the reading itself. The HealthKit entitlement needs a developer team to run on a real iPhone.

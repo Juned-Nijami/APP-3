@@ -85,6 +85,8 @@ enum SettingsKeys {
     static let soundCues = "settings.soundCues"
     static let appearance = "settings.appearance"
     static let bodyFigure = "settings.bodyFigure"
+    static let stepsEnabled = "settings.stepsEnabled"
+    static let stepGoal = "settings.stepGoal"
 }
 
 enum Appearance: String {

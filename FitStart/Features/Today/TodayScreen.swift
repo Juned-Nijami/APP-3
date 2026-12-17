@@ -243,51 +243,112 @@ private struct HomeHeader: View {
     }
 }
 
-/// This week of the plan: a ring of workouts done, the week's numbers and the seven days.
+/// Four rings with their numbers, and the seven days of this week of the plan.
+/// Outside to inside: workouts this week, active minutes this week, the plan, steps today.
 private struct WeekCard: View {
     let context: PlanContext
+
+    @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(SettingsKeys.stepsEnabled) private var stepsEnabled = false
+    @AppStorage(SettingsKeys.stepGoal) private var stepGoal = StepCounter.defaultGoal
+    @State private var steps: Int?
 
     var body: some View {
         let done = context.doneThisWeek
         let planned = context.plan.daysPerWeek
         let minutes = context.minutesByWeek.indices.contains(context.weekIndex) ? context.minutesByWeek[context.weekIndex] : 0
+        // The week's goal in minutes: the planned length of this week's sessions.
+        let minuteGoal = context.plan.sessions(inWeek: context.weekIndex + 1).map(\.estimatedMinutes).reduce(0, +)
+        let planDone = context.plan.sessions.filter { context.doneSessionIDs.contains($0.id) }.count
+        let planTotal = context.plan.sessions.count
+        let rings = RingStack(fractions: [
+            RingStack.fraction(done, of: planned),
+            RingStack.fraction(minutes, of: minuteGoal),
+            RingStack.fraction(planDone, of: planTotal),
+            RingStack.fraction(stepsEnabled ? steps ?? 0 : 0, of: stepGoal)
+        ])
+        let numbers = VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+            metric("progress.workouts", value: Self.pair(done, planned), color: RingStack.colors[0])
+            metric("summary.minutes", value: Self.pair(minutes, minuteGoal), color: RingStack.colors[1])
+            metric("tab.plan", value: Self.pair(planDone, planTotal), color: RingStack.colors[2])
+            if stepsEnabled {
+                metric("home.steps", value: Self.pair(steps ?? 0, stepGoal), color: RingStack.colors[3])
+            } else if StepCounter.isAvailable {
+                Button {
+                    Task { await turnOnSteps() }
+                } label: {
+                    Label("home.steps.connect", systemImage: "shoeprints.fill")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(RingStack.colors[3])
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 2)
+            }
+        }
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
             HStack(alignment: .firstTextBaseline) {
                 Text("home.week.title")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: Theme.Spacing.s)
                 Text("home.week.position \(context.weekIndex + 1) \(PlanGenerator.weeks)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            HStack(spacing: Theme.Spacing.xl) {
-                WeekRing(done: done, planned: planned)
-                VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-                    metric("progress.workouts", value: "\(done.formatted())/\(planned.formatted())", color: Palette.blue)
-                    metric("summary.minutes", value: minutes.formatted(), color: Palette.teal)
-                    metric("progress.currentStreak", value: context.snapshot.currentStreak.formatted(), color: Palette.orange)
+            // Side by side when there is room; stacked at large text sizes.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.xl) {
+                    rings
+                    numbers
+                }
+                VStack(alignment: .leading, spacing: Theme.Spacing.l) {
+                    rings
+                    numbers
                 }
             }
             WeekStrip(context: context)
+                .accessibilityHidden(true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("home.week.title"))
-        .accessibilityValue(Text("coach.onTrack \(done) \(planned)"))
+        .task(id: stepsEnabled) { await loadSteps() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await loadSteps() } }
+        }
     }
 
-    /// A small caption over a big coloured number.
+    private static func pair(_ value: Int, _ goal: Int) -> String {
+        "\(value.formatted())/\(goal.formatted())"
+    }
+
+    private func loadSteps() async {
+        steps = stepsEnabled ? await StepCounter.stepsToday() : nil
+    }
+
+    private func turnOnSteps() async {
+        if await StepCounter.requestAccess() { stepsEnabled = true }
+    }
+
+    /// A caption with a dot in its ring's colour, over a big coloured number.
     private func metric(_ title: LocalizedStringKey, value: String, color: Color) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(title)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            HStack(spacing: 5) {
+                Circle()
+                    .fill(color)
+                    .frame(width: 8, height: 8)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             Text(verbatim: value)
-                .font(.system(.title2, design: .rounded).weight(.bold))
+                .font(.system(.title3, design: .rounded).weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(color)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -347,30 +408,49 @@ private struct MiniBars: View {
     }
 }
 
-private struct WeekRing: View {
-    let done: Int
-    let planned: Int
-    @ScaledMetric(relativeTo: .title) private var size: CGFloat = 104
+/// Concentric rings, the first outermost, each in its own colour: blue, turquoise, violet, coral.
+private struct RingStack: View {
+    let fractions: [CGFloat]
+    @ScaledMetric(relativeTo: .title) private var size: CGFloat = 150
+
+    static let colors: [Color] = [Palette.blue, Palette.teal, Palette.violet, Palette.orange]
+    private static let gradients: [[Color]] = [
+        [Color(hex: 0x2563EB), Color(hex: 0x38BDF8)],
+        [Color(hex: 0x0EA5A4), Color(hex: 0x34F5C5)],
+        [Color(hex: 0x6A4DFF), Color(hex: 0xB79CFF)],
+        [Color(hex: 0xD97757), Color(hex: 0xF4A582)]
+    ]
+    private static let width: CGFloat = 11
+    private static let gap: CGFloat = 3
 
     var body: some View {
         ZStack {
-            Circle()
-                .stroke(Color(.systemFill), lineWidth: 14)
-            Circle()
-                .trim(from: 0, to: planned > 0 ? min(1, CGFloat(done) / CGFloat(planned)) : 0)
-                .stroke(Palette.ring, style: StrokeStyle(lineWidth: 14, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            VStack(spacing: 0) {
-                Text(done, format: .number)
-                    .font(.system(.title, design: .rounded).weight(.bold))
-                    .monospacedDigit()
-                Text("home.week.of \(planned)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            ForEach(fractions.indices, id: \.self) { index in
+                ring(fractions[index], colors: Self.gradients[index % Self.gradients.count])
+                    .padding(CGFloat(index) * (Self.width + Self.gap))
             }
         }
         .frame(width: size, height: size)
-        .padding(7)
+        .padding(Self.width / 2)
+        .accessibilityHidden(true)
+    }
+
+    private func ring(_ fraction: CGFloat, colors: [Color]) -> some View {
+        ZStack {
+            Circle()
+                .stroke(colors[0].opacity(0.18), lineWidth: Self.width)
+            Circle()
+                .trim(from: 0, to: fraction)
+                .stroke(
+                    LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom),
+                    style: StrokeStyle(lineWidth: Self.width, lineCap: .round)
+                )
+                .rotationEffect(.degrees(-90))
+        }
+    }
+
+    static func fraction(_ value: Int, of goal: Int) -> CGFloat {
+        goal > 0 ? min(1, CGFloat(value) / CGFloat(goal)) : 0
     }
 }
 
