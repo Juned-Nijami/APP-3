@@ -1,4 +1,6 @@
-# APP-3: daily home workout app (working name)
+# Workout Daily: 20 Min Home
+
+Workout Daily (App Store name "Workout Daily: 20 Min Home"). The Xcode project and folders keep the internal name FitStart.
 
 A native iPhone and iPad app: a 10 to 20 minute no-equipment workout every day, a clear 4-week plan, streaks.
 English and Arabic. Fully offline: no account, no server, no analytics.

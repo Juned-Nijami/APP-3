@@ -17,7 +17,7 @@ Assessment date: 2026-12-16. Scope: commit `3a17421`.
 
 | ID | Category | Description | Severity | Evidence | Potential impact | Recommended correction | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| REL-01 | Branding | App name not chosen; "FitStart" is taken on the App Store | High | `INFOPLIST_KEY_CFBundleDisplayName = FitStart` | Cannot submit | Owner chooses a name; rename display name and project | Open |
+| REL-01 | Branding | App name not chosen; "FitStart" is taken on the App Store | High | `INFOPLIST_KEY_CFBundleDisplayName` | Cannot submit | Owner chooses a name; rename display name | Fixed: home-screen name "Workout Daily"; App Store name "Workout Daily: 20 Min Home" to be reserved in App Store Connect |
 | REL-02 | Configuration | Bundle identifier is a placeholder and no development team is set | High | `PRODUCT_BUNDLE_IDENTIFIER = com.example.fitstart`, `DEVELOPMENT_TEAM = ""` | Cannot sign or submit | Set the real identifier and team | Open |
 | REL-03 | Branding | App icon set is empty | High | `Assets.xcassets/AppIcon.appiconset` | Cannot submit | Design and add the icon | Open |
 | REL-04 | Store | Subscriptions exist only in the local test file; nothing in App Store Connect | High | `Products.storekit` | No real purchases | Create the group and both products (SAR 14.99, SAR 99.99, 7-day trial) with IDs `pro.monthly`, `pro.yearly` | Open |
