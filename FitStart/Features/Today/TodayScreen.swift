@@ -36,11 +36,7 @@ struct TodayScreen: View {
                     NextPlanSection(context: context)
                 }
 
-                StatGrid(minimum: 100) {
-                    StatTile(title: "progress.currentStreak", value: context.snapshot.currentStreak, symbol: "flame.fill", color: Palette.orange)
-                    StatTile(title: "progress.totalMinutes", value: context.snapshot.totalMinutes, symbol: "timer", color: Palette.blue)
-                    StatTile(title: "progress.workouts", value: context.snapshot.totalWorkouts, symbol: "trophy.fill", color: Palette.gold)
-                }
+                summaryGrid
 
                 CoachCard(tips: context.coachTips)
             }
@@ -52,6 +48,38 @@ struct TodayScreen: View {
         .background(HomeBackground())
         .navigationTitle("tab.today")
         .toolbar(.hidden, for: .navigationBar)
+    }
+
+    // MARK: Summary cards
+
+    /// Two columns of numbers; each card opens the tab that explains it.
+    private var summaryGrid: some View {
+        let snapshot = context.snapshot
+        let done = context.plan.sessions.filter { context.doneSessionIDs.contains($0.id) }.count
+        return LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
+            SummaryCard(title: "progress.totalMinutes", value: snapshot.totalMinutes, color: Palette.teal, action: { router.tab = .progress }) {
+                MiniBars(values: context.minutesByWeek, highlight: context.weekIndex, color: Palette.teal)
+            }
+            SummaryCard(title: "progress.currentStreak", value: snapshot.currentStreak, color: Palette.orange, action: { router.tab = .progress }) {
+                HStack(spacing: 4) {
+                    Text("progress.bestStreak")
+                    Text(snapshot.bestStreak, format: .number)
+                        .monospacedDigit()
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            }
+            SummaryCard(title: "progress.workouts", value: snapshot.totalWorkouts, color: Palette.blue, action: { router.tab = .progress }) {
+                Text("history.title")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            SummaryCard(title: "tab.plan", value: done, color: Palette.violet, action: { router.tab = .plan }) {
+                ProgressView(value: Double(done), total: Double(max(context.plan.sessions.count, 1)))
+                    .tint(Palette.violet)
+                    .accessibilityHidden(true)
+            }
+        }
     }
 
     // MARK: Today's workout
@@ -215,23 +243,32 @@ private struct HomeHeader: View {
     }
 }
 
-/// This week of the plan: a ring of workouts done and the seven days.
+/// This week of the plan: a ring of workouts done, the week's numbers and the seven days.
 private struct WeekCard: View {
     let context: PlanContext
 
     var body: some View {
         let done = context.doneThisWeek
         let planned = context.plan.daysPerWeek
-        HStack(spacing: Theme.Spacing.l) {
-            WeekRing(done: done, planned: planned)
-            VStack(alignment: .leading, spacing: 6) {
+        let minutes = context.minutesByWeek.indices.contains(context.weekIndex) ? context.minutesByWeek[context.weekIndex] : 0
+        VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+            HStack(alignment: .firstTextBaseline) {
                 Text("home.week.title")
                     .font(.headline)
+                Spacer(minLength: Theme.Spacing.s)
                 Text("home.week.position \(context.weekIndex + 1) \(PlanGenerator.weeks)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                WeekStrip(context: context)
             }
+            HStack(spacing: Theme.Spacing.xl) {
+                WeekRing(done: done, planned: planned)
+                VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                    metric("progress.workouts", value: "\(done.formatted())/\(planned.formatted())", color: Palette.blue)
+                    metric("summary.minutes", value: minutes.formatted(), color: Palette.teal)
+                    metric("progress.currentStreak", value: context.snapshot.currentStreak.formatted(), color: Palette.orange)
+                }
+            }
+            WeekStrip(context: context)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
@@ -239,24 +276,93 @@ private struct WeekCard: View {
         .accessibilityLabel(Text("home.week.title"))
         .accessibilityValue(Text("coach.onTrack \(done) \(planned)"))
     }
+
+    /// A small caption over a big coloured number.
+    private func metric(_ title: LocalizedStringKey, value: String, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            Text(verbatim: value)
+                .font(.system(.title2, design: .rounded).weight(.bold))
+                .monospacedDigit()
+                .foregroundStyle(color)
+        }
+    }
+}
+
+/// A tappable card: title, a chevron, one big coloured number and a small footer.
+private struct SummaryCard<Footer: View>: View {
+    let title: LocalizedStringKey
+    let value: Int
+    let color: Color
+    let action: () -> Void
+    @ViewBuilder let footer: () -> Footer
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(title)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .lineLimit(2)
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.forward.circle.fill")
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
+                Text(value, format: .number)
+                    .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(color)
+                Spacer(minLength: 0)
+                footer()
+            }
+            .frame(maxWidth: .infinity, minHeight: 118, alignment: .topLeading)
+            .card()
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// Minutes in each week of the plan, as small bars; the current week is brightest.
+private struct MiniBars: View {
+    let values: [Int]
+    let highlight: Int
+    let color: Color
+
+    var body: some View {
+        let top = CGFloat(max(values.max() ?? 0, 1))
+        HStack(alignment: .bottom, spacing: 6) {
+            ForEach(values.indices, id: \.self) { index in
+                Capsule()
+                    .fill(color.opacity(index == highlight ? 1 : 0.35))
+                    .frame(width: 10, height: max(5, 34 * CGFloat(values[index]) / top))
+            }
+        }
+        .frame(height: 34, alignment: .bottom)
+        .accessibilityHidden(true)
+    }
 }
 
 private struct WeekRing: View {
     let done: Int
     let planned: Int
-    @ScaledMetric(relativeTo: .title) private var size: CGFloat = 84
+    @ScaledMetric(relativeTo: .title) private var size: CGFloat = 104
 
     var body: some View {
         ZStack {
             Circle()
-                .stroke(Color(.systemFill), lineWidth: 10)
+                .stroke(Color(.systemFill), lineWidth: 14)
             Circle()
                 .trim(from: 0, to: planned > 0 ? min(1, CGFloat(done) / CGFloat(planned)) : 0)
-                .stroke(Palette.ring, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                .stroke(Palette.ring, style: StrokeStyle(lineWidth: 14, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             VStack(spacing: 0) {
                 Text(done, format: .number)
-                    .font(.title2.bold())
+                    .font(.system(.title, design: .rounded).weight(.bold))
                     .monospacedDigit()
                 Text("home.week.of \(planned)")
                     .font(.caption)
@@ -264,7 +370,7 @@ private struct WeekRing: View {
             }
         }
         .frame(width: size, height: size)
-        .padding(5)
+        .padding(7)
     }
 }
 
