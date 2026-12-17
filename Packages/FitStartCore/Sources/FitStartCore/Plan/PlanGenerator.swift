@@ -5,7 +5,7 @@ public enum PlanGenerator {
     public static let maxGoals = 2
 
     public enum GeneratorError: Error, Equatable {
-        case noGoals, tooManyGoals, levelOutOfRange, daysOutOfRange
+        case noGoals, tooManyGoals, levelOutOfRange, daysOutOfRange, lengthOutOfRange
         case notEnoughContent(ExerciseRole)
     }
 

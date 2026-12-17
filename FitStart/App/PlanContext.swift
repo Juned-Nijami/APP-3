@@ -54,12 +54,51 @@ struct PlanContext {
     }
 
     func isUnlocked(_ session: PlanSession) -> Bool {
-        Entitlement.isUnlocked(session, blockIndex: plan.blockIndex, isSubscribed: isSubscribed)
+        if let minutes = QuickWorkout.minutes(ofSessionID: session.id) {
+            return QuickWorkout.isUnlocked(minutes: minutes, isSubscribed: isSubscribed)
+        }
+        return Entitlement.isUnlocked(session, blockIndex: plan.blockIndex, isSubscribed: isSubscribed)
     }
 
     /// The next unfinished, unlocked session, at most one plan workout a day.
+    /// Quick workouts can be started at any time once unlocked.
     func canStart(_ session: PlanSession) -> Bool {
-        ProgressCalculator.canStart(session, plan: plan, completed: completed, today: today, isSubscribed: isSubscribed)
+        if QuickWorkout.isQuick(session.id) { return isUnlocked(session) }
+        return ProgressCalculator.canStart(session, plan: plan, completed: completed, today: today, isSubscribed: isSubscribed)
+    }
+
+    /// This plan's schedule plus the earlier ones.
+    var segments: [ScheduleSegment] {
+        history + [ScheduleSegment(start: planStart, daysPerWeek: plan.daysPerWeek)]
+    }
+
+    var achievements: [AchievementProgress] {
+        Achievements.progress(Achievements.input(plan: plan, planStart: planStart, completed: completed, today: today, history: history))
+    }
+
+    /// A quick workout at the user's level, or nil if the content cannot build one.
+    func quickSession(focus: SessionFocus, minutes: Int, catalog: ExerciseCatalog?) -> PlanSession? {
+        guard let catalog else { return nil }
+        return try? QuickWorkout.generate(focus: focus, minutes: minutes, level: plan.level, catalog: catalog)
+    }
+
+    /// The distinct exercises behind finished workouts. Quick workouts are rebuilt from their id.
+    func exerciseIDs(forSessionIDs ids: [String], catalog: ExerciseCatalog?) -> [String] {
+        var seen = Set<String>()
+        var result: [String] = []
+        for id in ids {
+            var session = plan.session(id: id)
+            if session == nil, let minutes = QuickWorkout.minutes(ofSessionID: id) {
+                let raw = String(id.dropFirst(QuickWorkout.idPrefix.count).dropLast(String(minutes).count + 1))
+                if let focus = SessionFocus(rawValue: raw) {
+                    session = quickSession(focus: focus, minutes: minutes, catalog: catalog)
+                }
+            }
+            for exerciseID in session?.exerciseIDs ?? [] where seen.insert(exerciseID).inserted {
+                result.append(exerciseID)
+            }
+        }
+        return result
     }
 
     var reminderDays: [LocalDay] {
@@ -87,6 +126,11 @@ enum SettingsKeys {
     static let bodyFigure = "settings.bodyFigure"
     static let stepsEnabled = "settings.stepsEnabled"
     static let stepGoal = "settings.stepGoal"
+    static let heartEnabled = "settings.heartEnabled"
+    static let voiceCues = "settings.voiceCues"
+    static let chartStyle = "settings.chartStyle"
+    /// Favourite exercise ids, joined with commas.
+    static let favorites = "settings.favorites"
 }
 
 enum Appearance: String {
@@ -107,4 +151,17 @@ enum DebugKeys {
     static let dayOffset = "debug.dayOffset"
     static let unlockAll = "debug.unlockAll"
     static let fastTimers = "debug.fastTimers"
+}
+
+/// Favourite exercises, stored as one comma-separated setting.
+enum Favorites {
+    static func ids(_ raw: String) -> Set<String> {
+        Set(raw.split(separator: ",").map(String.init))
+    }
+
+    static func toggling(_ id: String, in raw: String) -> String {
+        var set = ids(raw)
+        if !set.insert(id).inserted { set.remove(id) }
+        return set.sorted().joined(separator: ",")
+    }
 }

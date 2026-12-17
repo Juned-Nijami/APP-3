@@ -14,6 +14,7 @@ struct WorkoutPlayerScreen: View {
     @Environment(\.locale) private var locale
     @Environment(AppContent.self) private var content
     @AppStorage(SettingsKeys.soundCues) private var soundCues = true
+    @AppStorage(SettingsKeys.voiceCues) private var voiceCues = false
     @AppStorage(DebugKeys.fastTimers) private var fastTimers = false
 
     @State private var player: WorkoutPlayer
@@ -64,7 +65,10 @@ struct WorkoutPlayerScreen: View {
         .sensoryFeedback(.impact(weight: .light), trigger: countdownBeats)
         .sensoryFeedback(.success, trigger: phaseBeats)
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
-        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
+            SoundCues.shared.stopSpeaking()
+        }
         .interactiveDismissDisabled()
         .confirmationDialog("player.quit.title", isPresented: $showQuit, titleVisibility: .visible) {
             Button("player.quit.confirm", role: .destructive) {
@@ -250,6 +254,10 @@ struct WorkoutPlayerScreen: View {
     /// Tells VoiceOver users what is happening, since the screen changes on its own.
     private func announce(_ text: String) {
         AccessibilityNotification.Announcement(text).post()
+        // The optional spoken coach. VoiceOver already reads the announcement itself.
+        if voiceCues && !UIAccessibility.isVoiceOverRunning {
+            SoundCues.shared.speak(text, language: locale.contentLanguage)
+        }
     }
 
     /// A workout counts once at least one exercise was done rather than skipped.

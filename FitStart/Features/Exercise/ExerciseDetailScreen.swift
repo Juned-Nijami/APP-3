@@ -4,6 +4,7 @@ import SwiftUI
 struct ExerciseDetailScreen: View {
     let exercise: Exercise
     @Environment(\.locale) private var locale
+    @AppStorage(SettingsKeys.favorites) private var favoritesRaw = ""
 
     var body: some View {
         List {
@@ -43,5 +44,20 @@ struct ExerciseDetailScreen: View {
         .readableWidth()
         .navigationTitle(exercise.displayName(locale))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                let isFavorite = Favorites.ids(favoritesRaw).contains(exercise.id)
+                Button {
+                    favoritesRaw = Favorites.toggling(exercise.id, in: favoritesRaw)
+                } label: {
+                    if isFavorite {
+                        Label("library.unfavorite", systemImage: "heart.fill")
+                    } else {
+                        Label("library.favorite", systemImage: "heart")
+                    }
+                }
+                .tint(Palette.pink)
+            }
+        }
     }
 }

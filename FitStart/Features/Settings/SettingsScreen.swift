@@ -17,6 +17,8 @@ struct SettingsScreen: View {
     @AppStorage(SettingsKeys.bodyFigure) private var bodyFigure = BodyFigure.male.rawValue
     @AppStorage(SettingsKeys.stepsEnabled) private var stepsEnabled = false
     @AppStorage(SettingsKeys.stepGoal) private var stepGoal = StepCounter.defaultGoal
+    @AppStorage(SettingsKeys.heartEnabled) private var heartEnabled = false
+    @AppStorage(SettingsKeys.voiceCues) private var voiceCues = false
     @State private var reminderDenied = false
     @State private var buildingNewPlan = false
 
@@ -52,6 +54,14 @@ struct SettingsScreen: View {
                     }
                 } footer: {
                     Text("settings.steps.footer")
+                }
+
+                Section {
+                    Toggle(isOn: $heartEnabled) {
+                        RowLabel("settings.heart", symbol: "heart.fill", color: Palette.pink)
+                    }
+                } footer: {
+                    Text("settings.heart.footer")
                 }
             }
 
@@ -94,6 +104,9 @@ struct SettingsScreen: View {
                 }
                 Toggle(isOn: $soundCues) {
                     RowLabel("settings.sound", symbol: "speaker.wave.2.fill", color: Palette.pink)
+                }
+                Toggle(isOn: $voiceCues) {
+                    RowLabel("settings.voice", symbol: "waveform", color: Palette.violet)
                 }
                 Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
@@ -174,6 +187,12 @@ struct SettingsScreen: View {
             guard enabled else { return }
             Task {
                 if !(await StepCounter.requestAccess()) { stepsEnabled = false }
+            }
+        }
+        .onChange(of: heartEnabled) { _, enabled in
+            guard enabled else { return }
+            Task {
+                if !(await HeartRate.requestAccess()) { heartEnabled = false }
             }
         }
         .onChange(of: profile.remindersEnabled) { _, enabled in

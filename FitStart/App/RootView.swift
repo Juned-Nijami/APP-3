@@ -2,14 +2,15 @@ import FitStartCore
 import SwiftData
 import SwiftUI
 
-/// The four top-level destinations of the app.
+/// The five top-level destinations of the app.
 enum AppTab: Hashable, CaseIterable {
-    case today, plan, progress, settings
+    case today, plan, play, progress, settings
 
     var title: LocalizedStringKey {
         switch self {
         case .today: "tab.today"
         case .plan: "tab.plan"
+        case .play: "tab.play"
         case .progress: "tab.progress"
         case .settings: "tab.settings"
         }
@@ -19,6 +20,7 @@ enum AppTab: Hashable, CaseIterable {
         switch self {
         case .today: "house"
         case .plan: "calendar"
+        case .play: "play.circle"
         case .progress: "chart.bar"
         case .settings: "gearshape"
         }
@@ -106,6 +108,9 @@ struct MainTabs: View {
             NavigationStack { PlanScreen(context: context) }
                 .tabItem { Label(AppTab.plan.title, systemImage: AppTab.plan.symbol) }
                 .tag(AppTab.plan)
+            NavigationStack { PlayScreen(context: context) }
+                .tabItem { Label(AppTab.play.title, systemImage: AppTab.play.symbol) }
+                .tag(AppTab.play)
             NavigationStack { ProgressScreen(context: context) }
                 .tabItem { Label(AppTab.progress.title, systemImage: AppTab.progress.symbol) }
                 .tag(AppTab.progress)

@@ -38,6 +38,8 @@ struct TodayScreen: View {
 
                 summaryGrid
 
+                quickLink
+
                 CoachCard(tips: context.coachTips)
             }
             .padding(.horizontal, Theme.Spacing.l)
@@ -80,6 +82,34 @@ struct TodayScreen: View {
                     .accessibilityHidden(true)
             }
         }
+    }
+
+    /// A shortcut to the quick workouts on the Play tab.
+    private var quickLink: some View {
+        Button {
+            router.tab = .play
+        } label: {
+            HStack(spacing: Theme.Spacing.m) {
+                IconBadge("bolt.fill", color: Palette.coral, size: 36)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("play.quick.title")
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Text("play.quick.subtitle")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .card()
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("today.quick")
     }
 
     // MARK: Today's workout
@@ -322,7 +352,11 @@ private struct WeekCard: View {
     }
 
     private func loadSteps() async {
-        steps = stepsEnabled ? await StepCounter.stepsToday() : nil
+        if stepsEnabled {
+            steps = await StepCounter.stepsToday()
+        } else {
+            steps = nil
+        }
     }
 
     private func turnOnSteps() async {

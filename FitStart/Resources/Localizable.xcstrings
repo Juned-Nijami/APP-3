@@ -1,6 +1,363 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "badge.earned": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكتسبة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earned"
+          }
+        }
+      }
+    },
+    "badge.earnedCount %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld من %2$lld مكتسبة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld earned"
+          }
+        }
+      }
+    },
+    "badge.firstWorkout": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول تمرين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First workout"
+          }
+        }
+      }
+    },
+    "badge.minutes1000": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 دقيقة نشطة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1,000 active minutes"
+          }
+        }
+      }
+    },
+    "badge.minutes300": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "300 دقيقة نشطة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "300 active minutes"
+          }
+        }
+      }
+    },
+    "badge.minutes60": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 دقيقة نشطة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 active minutes"
+          }
+        }
+      }
+    },
+    "badge.perfectWeek": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسبوع كامل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A full week"
+          }
+        }
+      }
+    },
+    "badge.perfectWeeks4": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 أسابيع كاملة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 full weeks"
+          }
+        }
+      }
+    },
+    "badge.planDone": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إكمال الخطة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan finished"
+          }
+        }
+      }
+    },
+    "badge.progress %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld من %2$lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "badge.quick5": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 تمارين سريعة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 quick workouts"
+          }
+        }
+      }
+    },
+    "badge.streak14": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلسلة 14 يومًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14-day streak"
+          }
+        }
+      }
+    },
+    "badge.streak3": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلسلة 3 أيام"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3-day streak"
+          }
+        }
+      }
+    },
+    "badge.streak30": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلسلة 30 يومًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30-day streak"
+          }
+        }
+      }
+    },
+    "badge.streak7": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلسلة 7 أيام"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7-day streak"
+          }
+        }
+      }
+    },
+    "badge.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكسبها من تمارينك."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earned from your own workouts."
+          }
+        }
+      }
+    },
+    "badge.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشارات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Badges"
+          }
+        }
+      }
+    },
+    "badge.workouts10": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 تمارين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 workouts"
+          }
+        }
+      }
+    },
+    "badge.workouts100": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 تمرين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 workouts"
+          }
+        }
+      }
+    },
+    "badge.workouts25": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 تمرينًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 workouts"
+          }
+        }
+      }
+    },
+    "badge.workouts50": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 تمرينًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 workouts"
+          }
+        }
+      }
+    },
     "calendar.done": {
       "extractionState": "manual",
       "localizations": {
@@ -86,19 +443,87 @@
         }
       }
     },
-    "chart.week": {
+    "category.cardio": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الأسبوع"
+            "value": "تمارين القلب"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Week"
+            "value": "Cardio"
+          }
+        }
+      }
+    },
+    "category.core": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجذع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core"
+          }
+        }
+      }
+    },
+    "category.lower": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الساقان والأرداف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legs and glutes"
+          }
+        }
+      }
+    },
+    "category.mobility": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرونة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mobility"
+          }
+        }
+      }
+    },
+    "category.upper": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجزء العلوي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upper body"
           }
         }
       }
@@ -1063,6 +1488,397 @@
         }
       }
     },
+    "graph.activity": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النشاط"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activity"
+          }
+        }
+      }
+    },
+    "graph.focus": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنواع التمارين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout types"
+          }
+        }
+      }
+    },
+    "graph.heat.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مربع لكل يوم، والاثنين في الأعلى. اللون الأغمق يعني دقائق نشطة أكثر."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One square per day, Monday at the top. Darker means more active minutes."
+          }
+        }
+      }
+    },
+    "graph.heat.less": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less"
+          }
+        }
+      }
+    },
+    "graph.heat.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "graph.heat.summary %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld يومًا نشطًا في آخر %2$lld أسبوعًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld active days in the last %2$lld weeks"
+          }
+        }
+      }
+    },
+    "graph.heat.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر 16 أسبوعًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 16 weeks"
+          }
+        }
+      }
+    },
+    "graph.metric": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        }
+      }
+    },
+    "graph.range": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفترة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time range"
+          }
+        }
+      }
+    },
+    "graph.range.month": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 يومًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days"
+          }
+        }
+      }
+    },
+    "graph.range.quarter": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 أسبوعًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 weeks"
+          }
+        }
+      }
+    },
+    "graph.range.week": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 أيام"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days"
+          }
+        }
+      }
+    },
+    "graph.style": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع الرسم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graph type"
+          }
+        }
+      }
+    },
+    "graph.style.area": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area"
+          }
+        }
+      }
+    },
+    "graph.style.bar": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعمدة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bars"
+          }
+        }
+      }
+    },
+    "graph.style.line": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خط"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line"
+          }
+        }
+      }
+    },
+    "heart.average": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوسط نبض القلب"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average heart rate"
+          }
+        }
+      }
+    },
+    "heart.connect": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفعيل معدل نبض القلب"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on heart rate"
+          }
+        }
+      }
+    },
+    "heart.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد قراءات لنبض القلب في تطبيق «صحتي» بعد. تأتي القراءات من ساعة أو مستشعر يحفظ في «صحتي»، ويجب السماح بالقراءة من تطبيق «صحتي»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No heart rate readings in Apple Health yet. They come from a watch or sensor that saves to Health, and reading must be allowed in the Health app."
+          }
+        }
+      }
+    },
+    "heart.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُقرأ من تطبيق «صحتي» وتُعرض للعلم فقط. هذا التطبيق ليس جهازًا طبيًا."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read from Apple Health and shown for your information only. This app is not a medical device."
+          }
+        }
+      }
+    },
+    "heart.latest": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر قراءة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest"
+          }
+        }
+      }
+    },
+    "heart.resting": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقت الراحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resting"
+          }
+        }
+      }
+    },
+    "heart.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل نبض القلب"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate"
+          }
+        }
+      }
+    },
     "history.empty.message": {
       "extractionState": "manual",
       "localizations": {
@@ -1239,13 +2055,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "آخر تحديث: 17 ديسمبر 2026\n\nصُمّم هذا التطبيق ليعمل دون جمع بياناتك الشخصية.\n\n**ما الذي يحفظه التطبيق**\n• إجاباتك عند الإعداد: الأهداف ومستوى النشاط وعدد الأيام في الأسبوع ووقت التذكير والوحدات.\n• خطتك والتمارين التي تُنهيها (التاريخ والمدة وعدد التمارين)، وقراءات وزنك إن اخترت إضافتها.\nكل ذلك محفوظ على جهازك فقط، في مساحة التخزين الخاصة بالتطبيق، ويشفّرها نظام iOS عندما يكون جهازك مقفلًا.\n• إذا فعّلت الخطوات، يقرأ التطبيق عدد خطوات اليوم من تطبيق «صحتي» لعرضه في الشاشة الرئيسية. لا يحفظ التطبيق هذا الرقم، ولا يكتب شيئًا في «صحتي»، ولا يغادر الرقم جهازك أبدًا.\n\n**ما الذي يغادر جهازك**\n• لا يُرسَل أي شيء إلينا أو إلى أي جهة أخرى. لا يوجد في التطبيق حساب أو خادم أو تحليلات أو إعلانات أو تتبّع.\n• تتضمن النسخة الاحتياطية لجهازك (على iCloud أو على الكمبيوتر) بيانات التطبيق، لتتمكن من استعادتها على جهاز جديد. تديرها Apple وتديرها أنت.\n• إذا صدّرت بياناتك، فلا يذهب الملف إلا إلى حيث تختار مشاركته.\n• تتولى Apple عمليات الشراء، ولا نتلقى بيانات الدفع الخاصة بك.\n\n**الإشعارات**\nإذا سمحت بها، يجدول التطبيق تذكيرات التمارين على جهازك. لا تحتوي هذه التذكيرات على أي بيانات شخصية.\n\n**خياراتك**\n• الإعدادات ← بياناتك ← تصدير بياناتي: ينشئ نسخة من كل ما يحفظه التطبيق.\n• الإعدادات ← بياناتك ← مسح كل البيانات: يحذفها من هذا الجهاز. ويؤدي حذف التطبيق أيضًا إلى حذفها.\n\n**المعلومات الصحية**\nالتطبيق ليس جهازًا طبيًا ولا يجمع سجلات صحية. إضافة قراءات الوزن اختيارية.\n\n**الأطفال**\nالتطبيق غير موجّه للأطفال دون سن 13 عامًا.\n\n**التغييرات**\nإذا تغيّرت هذه السياسة، تأتي النسخة الجديدة مع تحديث للتطبيق وتاريخ جديد.\n\n**التواصل**\nاستخدم رابط الدعم في صفحة التطبيق على App Store."
+            "value": "آخر تحديث: 17 ديسمبر 2026\n\nصُمّم هذا التطبيق ليعمل دون جمع بياناتك الشخصية.\n\n**ما الذي يحفظه التطبيق**\n• إجاباتك عند الإعداد: الأهداف ومستوى النشاط وعدد الأيام في الأسبوع ووقت التذكير والوحدات.\n• خطتك والتمارين التي تُنهيها (التاريخ والمدة وعدد التمارين)، وقراءات وزنك إن اخترت إضافتها.\nكل ذلك محفوظ على جهازك فقط، في مساحة التخزين الخاصة بالتطبيق، ويشفّرها نظام iOS عندما يكون جهازك مقفلًا.\n• إذا فعّلت الخطوات، يقرأ التطبيق عدد خطوات اليوم من تطبيق «صحتي» لعرضه في الشاشة الرئيسية. لا يحفظ التطبيق هذا الرقم، ولا يكتب شيئًا في «صحتي»، ولا يغادر الرقم جهازك أبدًا.\n• إذا فعّلت معدل نبض القلب، يقرأ التطبيق قراءات نبض القلب من تطبيق «صحتي» لعرضها في شاشة التقدم. لا يحفظها التطبيق ولا يكتب شيئًا في «صحتي». تُضاف إلى تقرير التقدم فقط إذا اخترت ذلك، ولا يغادر التقرير جهازك إلا عندما تشاركه بنفسك.\n\n**ما الذي يغادر جهازك**\n• لا يُرسَل أي شيء إلينا أو إلى أي جهة أخرى. لا يوجد في التطبيق حساب أو خادم أو تحليلات أو إعلانات أو تتبّع.\n• تتضمن النسخة الاحتياطية لجهازك (على iCloud أو على الكمبيوتر) بيانات التطبيق، لتتمكن من استعادتها على جهاز جديد. تديرها Apple وتديرها أنت.\n• إذا صدّرت بياناتك، فلا يذهب الملف إلا إلى حيث تختار مشاركته.\n• تتولى Apple عمليات الشراء، ولا نتلقى بيانات الدفع الخاصة بك.\n\n**الإشعارات**\nإذا سمحت بها، يجدول التطبيق تذكيرات التمارين على جهازك. لا تحتوي هذه التذكيرات على أي بيانات شخصية.\n\n**خياراتك**\n• الإعدادات ← بياناتك ← تصدير بياناتي: ينشئ نسخة من كل ما يحفظه التطبيق.\n• الإعدادات ← بياناتك ← مسح كل البيانات: يحذفها من هذا الجهاز. ويؤدي حذف التطبيق أيضًا إلى حذفها.\n\n**المعلومات الصحية**\nالتطبيق ليس جهازًا طبيًا ولا يجمع سجلات صحية. إضافة قراءات الوزن اختيارية.\n\n**الأطفال**\nالتطبيق غير موجّه للأطفال دون سن 13 عامًا.\n\n**التغييرات**\nإذا تغيّرت هذه السياسة، تأتي النسخة الجديدة مع تحديث للتطبيق وتاريخ جديد.\n\n**التواصل**\nاستخدم رابط الدعم في صفحة التطبيق على App Store."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last updated: 17 December 2026\n\nThis app is designed to work without collecting your personal data.\n\n**What the app stores**\n• Your answers from setup: goals, activity level, days per week, reminder time and units.\n• Your plan, the workouts you finish (date, duration, number of exercises) and, if you choose to add them, your weight entries.\nAll of this is stored only on your device, in the app’s own storage, which iOS encrypts while your device is locked.\n• If you turn on Steps, the app reads today’s step count from Apple Health to show it on the home screen. The app does not save this number, writes nothing to Health, and the number never leaves your device.\n\n**What leaves your device**\n• Nothing is sent to us or to anyone else. The app has no account, no server, no analytics, no advertising and no tracking.\n• Your device backup (iCloud or computer) includes the app’s data, so you can restore it on a new device. These backups are managed by Apple and by you.\n• If you export your data, the file goes only where you choose to share it.\n• Purchases are handled by Apple. We never receive your payment details.\n\n**Notifications**\nIf you allow them, the app schedules workout reminders on your device. They contain no personal data.\n\n**Your choices**\n• Settings → Your data → Export my data creates a copy of everything the app stores.\n• Settings → Your data → Erase all data deletes it from this device. Deleting the app also deletes it.\n\n**Health information**\nThe app is not a medical device and does not collect health records. Weight entries are optional.\n\n**Children**\nThe app is not directed at children under 13.\n\n**Changes**\nIf this policy changes, the new version comes with an app update and a new date.\n\n**Contact**\nUse the support link on the app’s App Store page."
+            "value": "Last updated: 17 December 2026\n\nThis app is designed to work without collecting your personal data.\n\n**What the app stores**\n• Your answers from setup: goals, activity level, days per week, reminder time and units.\n• Your plan, the workouts you finish (date, duration, number of exercises) and, if you choose to add them, your weight entries.\nAll of this is stored only on your device, in the app’s own storage, which iOS encrypts while your device is locked.\n• If you turn on Steps, the app reads today’s step count from Apple Health to show it on the home screen. The app does not save this number, writes nothing to Health, and the number never leaves your device.\n• If you turn on Heart rate, the app reads your heart rate readings from Apple Health to show them on the Progress screen. The app does not save them and writes nothing to Health. They are added to a progress report only if you choose that, and a report leaves your device only when you share it yourself.\n\n**What leaves your device**\n• Nothing is sent to us or to anyone else. The app has no account, no server, no analytics, no advertising and no tracking.\n• Your device backup (iCloud or computer) includes the app’s data, so you can restore it on a new device. These backups are managed by Apple and by you.\n• If you export your data or share a progress report, the file goes only where you choose to share it.\n• Purchases are handled by Apple. We never receive your payment details.\n\n**Notifications**\nIf you allow them, the app schedules workout reminders on your device. They contain no personal data.\n\n**Your choices**\n• Settings → Your data → Export my data creates a copy of everything the app stores.\n• Settings → Your data → Erase all data deletes it from this device. Deleting the app also deletes it.\n\n**Health information**\nThe app is not a medical device and does not collect health records. Weight entries are optional.\n\n**Children**\nThe app is not directed at children under 13.\n\n**Changes**\nIf this policy changes, the new version comes with an app update and a new date.\n\n**Contact**\nUse the support link on the app’s App Store page."
           }
         }
       }
@@ -1263,6 +2079,176 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last updated: 16 December 2026\n\n**1. Not medical advice.** The app provides general fitness guidance for healthy adults. It does not diagnose, treat or prevent any condition. Consult your doctor before starting any exercise programme. Stop if you feel pain, dizziness or shortness of breath. You exercise at your own risk.\n\n**2. Subscriptions.** Week 1 of your first plan is free. Continuing needs a monthly or yearly subscription, each with a 7-day free trial for new subscribers. Payment is charged to your Apple ID when the trial ends. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period. You can manage or cancel it in your Apple ID settings or in Settings → Subscription. Refunds are handled by Apple.\n\n**3. Licence.** Your use of the app is also governed by Apple’s Standard Licensed Application End User License Agreement (EULA).\n\n**4. Content.** Exercise illustrations belong to their authors and are used under the CC BY-SA 4.0 licence; see Credits.\n\n**5. No warranty.** The app is provided as is. To the extent permitted by law, we are not liable for injury or loss arising from use of the app.\n\n**6. Changes.** These terms may change with an app update; the date above shows the latest version.\n\n**Contact:** use the support link on the app’s App Store page."
+          }
+        }
+      }
+    },
+    "library.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد تمارين مطابقة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No exercises found"
+          }
+        }
+      }
+    },
+    "library.empty.favorites": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد مفضلة بعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No favourites yet"
+          }
+        }
+      }
+    },
+    "library.favorite": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة إلى المفضلة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to favourites"
+          }
+        }
+      }
+    },
+    "library.filter": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        }
+      }
+    },
+    "library.filter.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل التمارين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All exercises"
+          }
+        }
+      }
+    },
+    "library.filter.favorites": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المفضلة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favourites"
+          }
+        }
+      }
+    },
+    "library.search": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث في التمارين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search exercises"
+          }
+        }
+      }
+    },
+    "library.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل التمارين مع الخطوات والعضلات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every exercise, with steps and muscles"
+          }
+        }
+      }
+    },
+    "library.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكتبة التمارين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise library"
+          }
+        }
+      }
+    },
+    "library.unfavorite": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة من المفضلة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from favourites"
           }
         }
       }
@@ -2179,6 +3165,23 @@
         }
       }
     },
+    "paywall.benefit.quick": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل التمارين السريعة، ومنها 15 و20 دقيقة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every quick workout, including 15 and 20 minutes"
+          }
+        }
+      }
+    },
     "paywall.benefit.weeks": {
       "extractionState": "manual",
       "localizations": {
@@ -2294,6 +3297,227 @@
           "stringUnit": {
             "state": "translated",
             "value": "Week %lld"
+          }
+        }
+      }
+    },
+    "play.build.focus": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التركيز"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus"
+          }
+        }
+      }
+    },
+    "play.build.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صمّم تمرينك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build your own"
+          }
+        }
+      }
+    },
+    "play.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحتسب التمارين السريعة ضمن دقائقك وسلسلتك وشاراتك، ولا تحلّ محل تمارين خطتك. التمارين حتى 10 دقائق مجانية."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick workouts count towards your minutes, streak and badges. They do not replace the workouts of your plan. Workouts up to 10 minutes are free."
+          }
+        }
+      }
+    },
+    "play.preset.core": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجذع والذراعان"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core and arms"
+          }
+        }
+      }
+    },
+    "play.preset.full": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجسم كله"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole body"
+          }
+        }
+      }
+    },
+    "play.preset.legs": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم الساقين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leg day"
+          }
+        }
+      }
+    },
+    "play.preset.max": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جلسة كاملة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full session"
+          }
+        }
+      }
+    },
+    "play.preset.strong": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساقان أقوى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strong legs"
+          }
+        }
+      }
+    },
+    "play.preset.wake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنشيط الصباح"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wake-up"
+          }
+        }
+      }
+    },
+    "play.quick.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من 5 إلى 20 دقيقة في أي وقت، بدون خطة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 to 20 minutes, any time. No plan needed."
+          }
+        }
+      }
+    },
+    "play.quick.tag": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمرين سريع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick workout"
+          }
+        }
+      }
+    },
+    "play.quick.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين سريعة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick workouts"
+          }
+        }
+      }
+    },
+    "play.repeat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كرّر آخر تمرين سريع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeat your last quick workout"
           }
         }
       }
@@ -2655,23 +3879,6 @@
         }
       }
     },
-    "progress.minutesByWeek": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الدقائق النشطة لكل أسبوع"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Active minutes by week"
-          }
-        }
-      }
-    },
     "progress.muscles": {
       "extractionState": "manual",
       "localizations": {
@@ -2923,6 +4130,380 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time for today’s workout"
+          }
+        }
+      }
+    },
+    "report.activeDays": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأيام النشطة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active days"
+          }
+        }
+      }
+    },
+    "report.average": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوسط التمرين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average workout"
+          }
+        }
+      }
+    },
+    "report.consistency": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الالتزام"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consistency"
+          }
+        }
+      }
+    },
+    "report.footer %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُنشئ بتطبيق Workout Daily في %@. سجل للنشاط المدوَّن في التطبيق وليس نصيحة طبية."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created with Workout Daily on %@. A record of activity logged in the app, not medical advice."
+          }
+        }
+      }
+    },
+    "report.includeHeart": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تضمين نبض القلب"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include heart rate"
+          }
+        }
+      }
+    },
+    "report.longest": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أطول تمرين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longest workout"
+          }
+        }
+      }
+    },
+    "report.muscles": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أهم العضلات المدرَّبة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main muscles trained"
+          }
+        }
+      }
+    },
+    "report.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُنشأ التقرير على هاتفك، ولا يذهب إلا إلى حيث تشاركه، مثل مدرب أو طبيب أو وسائل التواصل."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The report is made on your phone. It goes only where you share it, for example to a trainer or a doctor, or to social media."
+          }
+        }
+      }
+    },
+    "report.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء تقرير"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a report"
+          }
+        }
+      }
+    },
+    "report.period": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفترة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Period"
+          }
+        }
+      }
+    },
+    "report.period.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الفترة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All time"
+          }
+        }
+      }
+    },
+    "report.period.month": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر 30 يومًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 30 days"
+          }
+        }
+      }
+    },
+    "report.period.week": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر 7 أيام"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 7 days"
+          }
+        }
+      }
+    },
+    "report.plannedDays": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأيام النشطة من الأيام المخططة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active days of planned days"
+          }
+        }
+      }
+    },
+    "report.section.activity": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدقائق النشطة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active minutes"
+          }
+        }
+      }
+    },
+    "report.section.details": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفاصيل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        }
+      }
+    },
+    "report.section.focus": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنواع التمارين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout types"
+          }
+        }
+      }
+    },
+    "report.section.weekdays": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التمارين حسب أيام الأسبوع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workouts by weekday"
+          }
+        }
+      }
+    },
+    "report.share.image": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة كصورة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share as picture"
+          }
+        }
+      }
+    },
+    "report.share.pdf": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة كملف PDF"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share as PDF"
+          }
+        }
+      }
+    },
+    "report.share.text": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة كنص"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share as text"
+          }
+        }
+      }
+    },
+    "report.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقرير التقدم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress report"
           }
         }
       }
@@ -3195,6 +4776,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Male"
+          }
+        }
+      }
+    },
+    "settings.heart": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض معدل نبض القلب"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show heart rate"
+          }
+        }
+      }
+    },
+    "settings.heart.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرأ نبض القلب من تطبيق «صحتي» لشاشة التقدم، ولتقاريرك إن اخترت ذلك. لا يحفظ التطبيق شيئًا ولا يكتب في «صحتي»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads heart rate from Apple Health for the Progress screen and, if you choose, your reports. The app saves nothing and writes nothing to Health."
           }
         }
       }
@@ -3624,6 +5239,23 @@
         }
       }
     },
+    "settings.voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدرب الصوتي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spoken coach"
+          }
+        }
+      }
+    },
     "status.done": {
       "extractionState": "manual",
       "localizations": {
@@ -3790,6 +5422,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plan"
+          }
+        }
+      }
+    },
+    "tab.play": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمرّن"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
           }
         }
       }
@@ -4079,6 +5728,71 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start workout"
+          }
+        }
+      }
+    },
+    "unit.bpm %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نبضة/د"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نبضة/د"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نبضة/د"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نبضة/د"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نبضة/د"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نبضة/د"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bpm"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bpm"
+                }
+              }
+            }
           }
         }
       }

@@ -13,6 +13,7 @@ struct ProgressScreen: View {
 
     var body: some View {
         let snapshot = context.snapshot
+        let badges = context.achievements
         List {
             Section {
                 StatGrid {
@@ -25,14 +26,56 @@ struct ProgressScreen: View {
 
             Section {
                 NavigationLink {
+                    ReportScreen(context: context)
+                } label: {
+                    RowLabel("report.open", symbol: "square.and.arrow.up.fill", color: Palette.blue)
+                }
+                .accessibilityIdentifier("progress.report")
+                NavigationLink {
+                    AchievementsScreen(items: badges)
+                } label: {
+                    LabeledContent {
+                        Text(verbatim: "\(badges.filter(\.isEarned).count.formatted())/\(badges.count.formatted())")
+                            .monospacedDigit()
+                    } label: {
+                        RowLabel("badge.title", symbol: "trophy.fill", color: Palette.gold)
+                    }
+                }
+                .accessibilityIdentifier("progress.badges")
+                NavigationLink {
                     HistoryScreen(context: context, logs: logs)
                 } label: {
                     RowLabel("history.title", symbol: "clock.arrow.circlepath", color: Palette.violet)
                 }
             }
 
-            Section("progress.minutesByWeek") {
-                WeeklyMinutesChart(minutes: context.minutesByWeek)
+            Section("graph.activity") {
+                ActivitySection(completed: context.completed, today: context.today)
+            }
+
+            Section {
+                ActivityHeatMap(completed: context.completed, today: context.today)
+            } header: {
+                Text("graph.heat.title")
+            } footer: {
+                Text("graph.heat.footer")
+            }
+
+            let slices = FocusSlice.slices(logs.compactMap(\.focus))
+            if !slices.isEmpty {
+                Section("graph.focus") {
+                    FocusDonut(slices: slices)
+                }
+            }
+
+            if HeartRate.isAvailable {
+                Section {
+                    HeartSection()
+                } header: {
+                    Text("heart.title")
+                } footer: {
+                    Text("heart.footer")
+                }
             }
 
             Section {
@@ -100,9 +143,7 @@ struct ProgressScreen: View {
         let weekStart = context.planStart.adding(days: max(0, context.today.days(since: context.planStart)) / 7 * 7)
         let weekEnd = weekStart.adding(days: 6)
         let sessionIDs = context.completed.filter { $0.day >= weekStart && $0.day <= weekEnd }.map(\.sessionID)
-        let exerciseIDs = sessionIDs.compactMap(context.plan.session(id:)).flatMap(\.exerciseIDs)
-        var seen = Set<String>()
-        let unique = exerciseIDs.filter { seen.insert($0).inserted }
+        let unique = context.exerciseIDs(forSessionIDs: sessionIDs, catalog: content.catalog)
         return MuscleSummary(exercises: unique.compactMap(content.exercise(id:)))
     }
 }

@@ -2,33 +2,6 @@ import Charts
 import FitStartCore
 import SwiftUI
 
-/// Active minutes in each of the plan's four weeks.
-struct WeeklyMinutesChart: View {
-    let minutes: [Int]
-
-    private struct Bar: Identifiable {
-        let id: Int
-        let label: String
-        let minutes: Int
-    }
-
-    var body: some View {
-        let bars = minutes.indices.map { index in
-            Bar(id: index, label: String(localized: "plan.week \(index + 1)"), minutes: minutes[index])
-        }
-        Chart(bars) { bar in
-            BarMark(
-                x: .value(Text("chart.week"), bar.label),
-                y: .value(Text("summary.minutes"), bar.minutes)
-            )
-            .foregroundStyle(Palette.brand)
-            .cornerRadius(8)
-        }
-        .frame(height: 170)
-        .padding(.vertical, 4)
-    }
-}
-
 /// Weight over time, in the user's units. Shown once there are at least two entries.
 struct WeightChart: View {
     let entries: [WeightEntry]
@@ -93,6 +66,11 @@ struct HistoryScreen: View {
                             Text(focus.titleKey)
                         } else {
                             Text("role.work")
+                        }
+                        if QuickWorkout.isQuick(log.sessionID) {
+                            Text("play.quick.tag")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Palette.orange)
                         }
                         Text(log.finishedAt, format: .dateTime.weekday(.wide).day().month())
                             .font(.subheadline)

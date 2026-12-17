@@ -20,6 +20,7 @@ struct PaywallScreen: View {
                     VStack(alignment: .leading, spacing: 12) {
                         benefit("paywall.benefit.weeks", symbol: "calendar", color: Palette.pink)
                         benefit("paywall.benefit.plans", symbol: "figure.strengthtraining.functional", color: Palette.violet)
+                        benefit("paywall.benefit.quick", symbol: "bolt.fill", color: Palette.coral)
                         benefit("paywall.benefit.offline", symbol: "wifi.slash", color: Palette.teal)
                     }
                     .padding(.top, 4)

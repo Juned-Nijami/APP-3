@@ -6,8 +6,8 @@ import Testing
 
 // These tests run inside the app, so Bundle.main is the app bundle.
 
-@Test func appHasFourTabs() {
-    #expect(AppTab.allCases.count == 4)
+@Test func appHasFiveTabs() {
+    #expect(AppTab.allCases.count == 5)
 }
 
 @Suite("Bundled content")

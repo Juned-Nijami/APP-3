@@ -22,7 +22,8 @@ public enum Coach {
     public static func tips(plan: Plan, planStart: LocalDay, completed: [CompletedWorkout], today: LocalDay, history: [ScheduleSegment] = []) -> [CoachTip] {
         guard !completed.isEmpty else { return [.firstWorkout] }
         var tips: [CoachTip] = []
-        let doneToday = completed.contains { $0.day == today }
+        // A quick workout does not replace today's plan workout.
+        let doneToday = completed.contains { $0.day == today && !$0.isQuick }
         if doneToday, milestones.contains(completed.count) {
             tips.append(.milestone(workouts: completed.count))
         }

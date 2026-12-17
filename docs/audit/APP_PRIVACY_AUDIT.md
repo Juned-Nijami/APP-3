@@ -35,3 +35,13 @@ Expected App Store privacy label, to be confirmed at submission: "Data Not Colle
 - The number is held in memory for display only. It is not stored, exported or sent anywhere.
 - The in-app privacy policy describes this. The App Store privacy answers stay "data not collected", because the value never leaves the device.
 - Not yet verified on a device: the permission sheet and the reading itself. The HealthKit entitlement needs a developer team to run on a real iPhone.
+
+## Update, 17 December 2026: heart rate, reports and the spoken coach
+
+- Heart rate: off until the user turns it on (Progress screen or Settings). The app requests read-only access to heart rate and resting heart rate. Readings are held in memory for display and are not stored or exported with "Export my data".
+- Progress reports: built on the device as a picture, a one-page PDF or plain text. A report holds workout totals, streaks, badges, workout types, muscles, and weight and heart rate if they exist. Heart rate has its own "Include heart rate" switch. A report leaves the device only through the system share sheet, when the user chooses to share it. The PDF is written to the app's temporary folder.
+- The report and the heart rate screen state that the numbers are for information and that the app is not a medical device. No heart rate zones, targets or advice are given.
+- Spoken coach: uses the device's built-in voice (AVSpeechSynthesizer). No audio is recorded and nothing is sent anywhere.
+- Favourite exercises and the chosen graph type are stored in the app's settings on the device, and are removed by "Erase all data".
+- The in-app privacy policy describes heart rate and report sharing. The App Store privacy answers are expected to stay "data not collected"; confirm this at submission, because Apple asks about Health data separately.
+- Not yet verified on a device: the Health permission sheet, the heart rate reading, the report picture and PDF, and the share sheet.

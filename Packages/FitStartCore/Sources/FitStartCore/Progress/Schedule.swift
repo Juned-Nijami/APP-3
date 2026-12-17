@@ -54,6 +54,9 @@ public struct CompletedWorkout: Codable, Sendable, Equatable {
         self.day = day
         self.activeSec = activeSec
     }
+
+    /// A quick workout from the Play tab, not a session of the plan.
+    public var isQuick: Bool { QuickWorkout.isQuick(sessionID) }
 }
 
 public enum TodayState: Sendable, Equatable {
@@ -90,15 +93,16 @@ public enum ProgressCalculator {
     }
 
     /// Only the next unfinished, unlocked session can be started, and at most one plan workout a day.
+    /// Quick workouts from the Play tab do not use up the day.
     public static func canStart(_ session: PlanSession, plan: Plan, completed: [CompletedWorkout], today: LocalDay, isSubscribed: Bool) -> Bool {
         nextSession(in: plan, completed: completed)?.id == session.id
             && Entitlement.isUnlocked(session, blockIndex: plan.blockIndex, isSubscribed: isSubscribed)
-            && !completed.contains { $0.day == today }
+            && !completed.contains { $0.day == today && !$0.isQuick }
     }
 
     public static func todayState(plan: Plan, planStart: LocalDay, completed: [CompletedWorkout], today: LocalDay, isSubscribed: Bool) -> TodayState {
         let next = nextSession(in: plan, completed: completed)
-        if completed.contains(where: { $0.day == today }) { return .done(next: next) }
+        if completed.contains(where: { $0.day == today && !$0.isQuick }) { return .done(next: next) }
         guard let next else { return .finished }
         guard Schedule.isTrainingDay(today, planStart: planStart, daysPerWeek: plan.daysPerWeek) else { return .rest(next: next) }
         guard Entitlement.isUnlocked(next, blockIndex: plan.blockIndex, isSubscribed: isSubscribed) else { return .locked(next) }

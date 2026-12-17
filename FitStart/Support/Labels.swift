@@ -48,6 +48,86 @@ extension SessionFocus {
     }
 }
 
+extension QuickPreset {
+    var titleKey: LocalizedStringKey {
+        switch id {
+        case "wake": "play.preset.wake"
+        case "core": "play.preset.core"
+        case "legs": "play.preset.legs"
+        case "strong": "play.preset.strong"
+        case "max": "play.preset.max"
+        default: "play.preset.full"
+        }
+    }
+}
+
+extension ExerciseCategory {
+    var titleKey: LocalizedStringKey {
+        switch self {
+        case .lower: "category.lower"
+        case .upper: "category.upper"
+        case .core: "category.core"
+        case .cardio: "category.cardio"
+        case .mobility: "category.mobility"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .lower: Palette.violet
+        case .upper: Palette.orange
+        case .core: Palette.pink
+        case .cardio: Palette.blue
+        case .mobility: Palette.green
+        }
+    }
+}
+
+extension Achievement {
+    var titleKey: LocalizedStringKey {
+        switch self {
+        case .firstWorkout: "badge.firstWorkout"
+        case .workouts10: "badge.workouts10"
+        case .workouts25: "badge.workouts25"
+        case .workouts50: "badge.workouts50"
+        case .workouts100: "badge.workouts100"
+        case .streak3: "badge.streak3"
+        case .streak7: "badge.streak7"
+        case .streak14: "badge.streak14"
+        case .streak30: "badge.streak30"
+        case .minutes60: "badge.minutes60"
+        case .minutes300: "badge.minutes300"
+        case .minutes1000: "badge.minutes1000"
+        case .perfectWeek: "badge.perfectWeek"
+        case .perfectWeeks4: "badge.perfectWeeks4"
+        case .planDone: "badge.planDone"
+        case .quick5: "badge.quick5"
+        }
+    }
+
+    var symbol: String {
+        switch kind {
+        case .workouts: "medal.fill"
+        case .streak: "flame.fill"
+        case .minutes: "stopwatch.fill"
+        case .perfectWeeks: "checkmark.seal.fill"
+        case .plans: "trophy.fill"
+        case .quickWorkouts: "bolt.fill"
+        }
+    }
+
+    var color: Color {
+        switch kind {
+        case .workouts: Palette.blue
+        case .streak: Palette.orange
+        case .minutes: Palette.teal
+        case .perfectWeeks: Palette.green
+        case .plans: Palette.gold
+        case .quickWorkouts: Palette.violet
+        }
+    }
+}
+
 extension ExerciseRole {
     var titleKey: LocalizedStringKey {
         switch self {

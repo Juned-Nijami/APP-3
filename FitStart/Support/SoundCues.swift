@@ -11,6 +11,7 @@ final class SoundCues {
     static let shared = SoundCues()
 
     private var players: [Cue: AVAudioPlayer] = [:]
+    private let synthesizer = AVSpeechSynthesizer()
 
     private init() {}
 
@@ -30,5 +31,18 @@ final class SoundCues {
         guard let player = players[cue] else { return }
         player.currentTime = 0
         player.play()
+    }
+
+    /// Says a short line with the device's built-in voice. Works offline.
+    func speak(_ text: String, language: String) {
+        synthesizer.stopSpeaking(at: .immediate)
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: language)
+            ?? AVSpeechSynthesisVoice(language: language.hasPrefix("ar") ? "ar-001" : "en-US")
+        synthesizer.speak(utterance)
+    }
+
+    func stopSpeaking() {
+        synthesizer.stopSpeaking(at: .immediate)
     }
 }
