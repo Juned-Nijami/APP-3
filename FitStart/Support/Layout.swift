@@ -12,6 +12,7 @@ enum Theme {
 
     enum Radius {
         static let card: CGFloat = 16
+        static let tile: CGFloat = 22
         static let panel: CGFloat = 28
         static let controls: CGFloat = 44
     }

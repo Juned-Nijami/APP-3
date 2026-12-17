@@ -34,6 +34,21 @@ struct PlanContext {
         ProgressCalculator.minutesByWeek(planStart: planStart, completed: completed)
     }
 
+    /// The week of the plan that today falls in, counted from 0 and kept inside the plan.
+    var weekIndex: Int {
+        min(max(0, today.days(since: planStart)) / 7, PlanGenerator.weeks - 1)
+    }
+
+    /// The seven days of that week, starting on the weekday the plan began.
+    var weekDays: [LocalDay] {
+        (0..<7).map { planStart.adding(days: weekIndex * 7 + $0) }
+    }
+
+    /// Days of that week with a finished workout.
+    var doneThisWeek: Int {
+        Set(completed.map(\.day)).intersection(weekDays).count
+    }
+
     var doneSessionIDs: Set<String> {
         Set(completed.map(\.sessionID))
     }

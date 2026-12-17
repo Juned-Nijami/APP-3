@@ -2,8 +2,8 @@ import FitStartCore
 import SwiftUI
 import UIKit
 
-/// The app's colours. Each area has its own colour, shown as a coloured symbol on a soft
-/// circle of the same colour. Every colour has a lighter version for dark mode.
+/// The app's colours. Each area has its own colour, shown as a bold coloured symbol on a plain
+/// card, in the style of the Health app. Every colour has a lighter version for dark mode.
 enum Palette {
     static let pink = Color(light: 0xE11D5C, dark: 0xFF6B92)
     static let violet = Color(light: 0x6A4DFF, dark: 0x9D8BFF)
@@ -18,6 +18,15 @@ enum Palette {
 
     /// Ocean blue to turquoise, matching the app icon. Main buttons and charts.
     /// Both ends keep white text readable (contrast above 4.5:1).
+    /// Exercise drawings: deep navy ink on light backgrounds, near-white in dark mode.
+    static let ink = Color(light: 0x14224D, dark: 0xEEF3FF)
+
+    static let ring = LinearGradient(
+        colors: [Color(hex: 0x2563EB), Color(hex: 0x22D3EE)],
+        startPoint: .top,
+        endPoint: .bottom
+    )
+
     static let brand = LinearGradient(
         colors: [Color(hex: 0x2563EB), Color(hex: 0x0E7490)],
         startPoint: .topLeading,
@@ -46,7 +55,8 @@ extension SessionFocus {
     }
 }
 
-/// A coloured SF Symbol on a soft circle of the same colour. Grows with Dynamic Type.
+/// A bold coloured SF Symbol with no background, as in the Health app. Symbols that have their
+/// own colours (flame, trophy, crown) use them. Grows with Dynamic Type.
 struct IconBadge: View {
     let symbol: String
     let color: Color
@@ -60,11 +70,10 @@ struct IconBadge: View {
 
     var body: some View {
         Image(systemName: symbol)
-            .symbolRenderingMode(.hierarchical)
-            .font(.system(size: size * 0.46, weight: .semibold))
+            .symbolRenderingMode(.multicolor)
+            .font(.system(size: size * 0.74, weight: .semibold))
             .foregroundStyle(color)
             .frame(width: size, height: size)
-            .background(color.opacity(0.16), in: Circle())
             .accessibilityHidden(true)
     }
 }
@@ -91,7 +100,7 @@ struct RowLabel: View {
     }
 }
 
-/// One number with its badge and caption, on a card tinted with the badge's colour.
+/// One number with its symbol and caption, on a plain rounded card.
 struct StatTile: View {
     let title: LocalizedStringKey
     let value: Int
@@ -113,12 +122,7 @@ struct StatTile: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background {
-            RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-            RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-                .fill(color.opacity(0.12))
-        }
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
         .accessibilityValue(Text(value, format: .number))
@@ -127,10 +131,11 @@ struct StatTile: View {
 
 /// Tiles side by side, wrapping on narrow screens and large text sizes.
 struct StatGrid<Content: View>: View {
+    var minimum: CGFloat = 150
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: minimum), spacing: 12)], spacing: 12) {
             content()
         }
         .listRowBackground(Color.clear)
@@ -160,6 +165,36 @@ struct VividButtonStyle: ButtonStyle {
 
 extension ButtonStyle where Self == VividButtonStyle {
     static var vivid: VividButtonStyle { VividButtonStyle() }
+}
+
+/// The call to action on a coloured card: blue text on white.
+struct OnCardButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(Color(hex: 0x1D4ED8))
+            .padding(.vertical, 15)
+            .padding(.horizontal, 20)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .background(.white, in: Capsule())
+            .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .contentShape(Capsule())
+    }
+}
+
+extension ButtonStyle where Self == OnCardButtonStyle {
+    static var onCard: OnCardButtonStyle { OnCardButtonStyle() }
+}
+
+extension View {
+    /// A plain rounded card, for screens that are not lists.
+    func card(padding: CGFloat = Theme.Spacing.l) -> some View {
+        self
+            .padding(padding)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous))
+    }
 }
 
 extension Color {

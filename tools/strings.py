@@ -52,6 +52,8 @@ S = {
 "data.erase":("Erase all data","مسح كل البيانات"),"data.erase.footer":("Removes your plan, history, weight log and reminders from this device. Subscriptions are not affected.","يزيل خطتك وسجلك وسجل الوزن والتذكيرات من هذا الجهاز. الاشتراكات لا تتأثر."),
 "data.erase.confirm.title":("Erase all data?","مسح كل البيانات؟"),"data.erase.confirm.message":("This cannot be undone.","لا يمكن التراجع عن هذا الإجراء."),"data.erase.confirm.action":("Erase everything","مسح كل شيء"),
 "coach.title":("Coach","المدرب"),
+"home.greeting.morning":("Good morning","صباح الخير"),"home.greeting.afternoon":("Good afternoon","نهارك سعيد"),"home.greeting.evening":("Good evening","مساء الخير"),
+"home.week.title":("This week","هذا الأسبوع"),"home.week.position %lld %lld":("Week %1$lld of %2$lld","الأسبوع %1$lld من %2$lld"),"home.week.of %lld":("of %lld","من %lld"),
 "coach.firstWorkout":("Your first workout is ready. Start at a pace that feels comfortable.","تمرينك الأول جاهز. ابدأ بإيقاع مريح لك."),
 "coach.backOnTrack":("Your plan waited for you. Today’s workout picks up where you left off.","خطتك بانتظارك. تمرين اليوم يكمل من حيث توقفت."),
 "coach.restDay":("Today is a rest day in your plan. A short walk is always welcome.","اليوم يوم راحة في خطتك. نزهة قصيرة مرحّب بها دائمًا."),
@@ -151,7 +153,7 @@ json.dump(out,open("FitStart/Resources/Localizable.xcstrings","w"),ensure_ascii=
 used=subprocess.run(r'''grep -rhE '"[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+' FitStart --include=*.swift | grep -vE 'accessibilityIdentifier|verbatim:' | grep -oE '"[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+( \\\([^"]*\))?"' | sort -u''',shell=True,capture_output=True,text=True).stdout.split("\n")
 norm=lambda k: re.sub(r'%(lld|@)','%',k)
 have={norm(k) for k in S}
-skip=re.compile(r'^(debug|settings\.(soundCues|appearance|bodyFigure)$)|fill|^figure|^chart|^list\.|^exclam|^square|circle|^moon|^arrow|^bed\.|^wifi\.|^calendar\.badge|^checkmark|^externaldrive|^pro\.(monthly|yearly)$|^workout-in-progress|^cue-|^b\d')
+skip=re.compile(r'^(debug|settings\.(soundCues|appearance|bodyFigure)$)|fill|^figure|^chart|^list\.|^exclam|^square|circle|^moon|^arrow|^bed\.|^wifi\.|^chevron\.|^calendar\.badge|^checkmark|^externaldrive|^pro\.(monthly|yearly)$|^workout-in-progress|^cue-|^b\d')
 missing=[]
 for u in used:
     u=u.strip('"')

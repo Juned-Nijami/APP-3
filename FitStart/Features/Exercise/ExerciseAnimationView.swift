@@ -23,11 +23,10 @@ struct ExerciseFrameView: View {
         let frames = content.frames(for: exercise)
         Group {
             if frames.indices.contains(frame) {
-                FrameShape(source: frames[frame])
-                    .fill(Color.accentColor.gradient, style: FillStyle(eoFill: true))
+                ExerciseDrawing(source: frames[frame], color: Palette.ink)
             } else {
                 Image(systemName: "figure.stand")
-                    .foregroundStyle(.tint)
+                    .foregroundStyle(Palette.ink)
             }
         }
         .aspectRatio(1, contentMode: .fit)
@@ -35,10 +34,29 @@ struct ExerciseFrameView: View {
     }
 }
 
-/// The exercise drawing, looping between its start and end pose with a short cross-fade.
+/// One pose of an exercise: the drawing filled and lightly outlined in the same colour, so the
+/// thin lines stay clear at small sizes.
+struct ExerciseDrawing: View {
+    let source: Path
+    let color: Color
+
+    var body: some View {
+        FrameShape(source: source)
+            .fill(color, style: FillStyle(eoFill: true))
+            .overlay {
+                FrameShape(source: source)
+                    .stroke(color, style: StrokeStyle(lineWidth: 0.9, lineJoin: .round))
+            }
+    }
+}
+
+/// The exercise drawing, looping between its start and end pose. Each pose melts into the next
+/// with a slow cross-fade, which reads as one smooth movement.
 struct ExerciseAnimationView: View {
     let exercise: Exercise
     var isPlaying = true
+    /// The drawing's colour; dark ink (white in dark mode) when not set.
+    var color: Color?
 
     @Environment(AppContent.self) private var content
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -48,8 +66,8 @@ struct ExerciseAnimationView: View {
     static func sequence(frameCount: Int) -> [(frame: Int, milliseconds: Int)] {
         switch frameCount {
         case ...1: []
-        case 2: [(0, 800), (1, 800)]
-        default: [(0, 750), (1, 150), (frameCount - 1, 750), (1, 150)]
+        case 2: [(0, 900), (1, 900)]
+        default: [(0, 800), (1, 260), (frameCount - 1, 800), (1, 260)]
         }
     }
 
@@ -61,15 +79,15 @@ struct ExerciseAnimationView: View {
             if frames.isEmpty {
                 Image(systemName: "figure.stand")
                     .font(.largeTitle)
-                    .foregroundStyle(.tint)
+                    .foregroundStyle(color ?? Palette.ink)
             }
             ForEach(frames.indices, id: \.self) { index in
-                FrameShape(source: frames[index])
-                    .fill(Color.accentColor.gradient, style: FillStyle(eoFill: true))
+                ExerciseDrawing(source: frames[index], color: color ?? Palette.ink)
                     .opacity(index == current ? 1 : 0)
             }
         }
-        .animation(.easeInOut(duration: 0.12), value: current)
+        .drawingGroup()
+        .animation(.easeInOut(duration: reduceMotion ? 0.15 : 0.32), value: current)
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)
         .task(id: isPlaying) {

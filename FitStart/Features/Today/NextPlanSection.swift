@@ -11,24 +11,29 @@ struct NextPlanSection: View {
     @State private var failed = false
 
     var body: some View {
-        Section {
+        VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+            Text("nextPlan.title")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             if context.plan.level < 3 {
                 Button {
                     start(level: context.plan.level + 1)
                 } label: {
                     RowLabel("nextPlan.stepUp", symbol: "arrow.up.forward", color: Palette.pink)
                 }
+                Divider()
             }
             Button {
                 start(level: context.plan.level)
             } label: {
                 RowLabel("nextPlan.repeat", symbol: "arrow.clockwise", color: Palette.blue)
             }
-        } header: {
-            Text("nextPlan.title")
-        } footer: {
             Text(footer)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
         .alert("onboarding.error.title", isPresented: $failed) {
             Button("common.ok", role: .cancel) {}
         }
