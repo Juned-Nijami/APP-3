@@ -19,9 +19,9 @@ struct LaunchIntroView: View {
         let frames = content.catalog?.exercise(id: "bodyweight_squat").map(content.frames(for:)) ?? []
         ZStack {
             Self.navy.ignoresSafeArea()
-            RadialGradient(colors: [Color(hex: 0x6A4DFF).opacity(0.45), .clear], center: .top, startRadius: 0, endRadius: 520)
+            RadialGradient(colors: [Color(hex: 0x2563EB).opacity(0.5), .clear], center: .top, startRadius: 0, endRadius: 520)
                 .ignoresSafeArea()
-            RadialGradient(colors: [Color(hex: 0xE11D5C).opacity(0.35), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 480)
+            RadialGradient(colors: [Color(hex: 0x14B8A6).opacity(0.35), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 480)
                 .ignoresSafeArea()
             VStack(spacing: Theme.Spacing.xl) {
                 ZStack {
@@ -30,7 +30,7 @@ struct LaunchIntroView: View {
                     Circle()
                         .trim(from: 0, to: ring)
                         .stroke(
-                            AngularGradient(colors: [Color(hex: 0xFF6B92), Color(hex: 0xFF9A4D), Color(hex: 0x9D8BFF), Color(hex: 0xFF6B92)], center: .center),
+                            AngularGradient(colors: [Color(hex: 0x60A5FA), Color(hex: 0x22D3EE), Color(hex: 0x34F5C5), Color(hex: 0x60A5FA)], center: .center),
                             style: StrokeStyle(lineWidth: 8, lineCap: .round)
                         )
                         .rotationEffect(.degrees(-90))

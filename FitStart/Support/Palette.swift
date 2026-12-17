@@ -13,9 +13,10 @@ enum Palette {
     static let gold = Color(light: 0xB87400, dark: 0xFFC94D)
     static let teal = Color(light: 0x0F8A88, dark: 0x2DD4BF)
 
-    /// Main buttons and hero cards. Both ends keep white text readable (contrast above 4.5:1).
+    /// Ocean blue to turquoise, matching the app icon. Main buttons and charts.
+    /// Both ends keep white text readable (contrast above 4.5:1).
     static let brand = LinearGradient(
-        colors: [Color(hex: 0xE11D5C), Color(hex: 0x6A4DFF)],
+        colors: [Color(hex: 0x2563EB), Color(hex: 0x0E7490)],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
@@ -134,7 +135,7 @@ struct StatGrid<Content: View>: View {
     }
 }
 
-/// The main call to action: white text on the brand gradient.
+/// The main call to action: white text on the ocean gradient.
 struct VividButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -146,7 +147,7 @@ struct VividButtonStyle: ButtonStyle {
             .padding(.horizontal, 20)
             .frame(maxWidth: .infinity, minHeight: 50)
             .background(Palette.brand, in: Capsule())
-            .shadow(color: Color(hex: 0x6A4DFF).opacity(isEnabled ? 0.3 : 0), radius: 10, y: 4)
+            .shadow(color: Color(hex: 0x2563EB).opacity(isEnabled ? 0.3 : 0), radius: 10, y: 4)
             .opacity(isEnabled ? 1 : 0.4)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)

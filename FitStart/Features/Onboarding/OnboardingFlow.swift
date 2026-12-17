@@ -314,7 +314,7 @@ private struct WelcomeArt: View {
             Circle()
                 .fill(Palette.brand)
                 .frame(width: 150, height: 150)
-                .shadow(color: Palette.violet.opacity(0.35), radius: 18, y: 8)
+                .shadow(color: Palette.blue.opacity(0.35), radius: 18, y: 8)
             Image(systemName: "figure.highintensity.intervaltraining")
                 .font(.system(size: 76, weight: .semibold))
                 .foregroundStyle(.white)

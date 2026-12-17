@@ -87,7 +87,7 @@ struct TodayScreen: View {
                 ZStack {
                     Color(.secondarySystemGroupedBackground)
                     LinearGradient(
-                        colors: [session.focus.color.opacity(0.16), Palette.violet.opacity(0.06)],
+                        colors: [session.focus.color.opacity(0.16), Palette.teal.opacity(0.08)],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
