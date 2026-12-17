@@ -19,13 +19,20 @@ struct LaunchIntroView: View {
         let frames = content.catalog?.exercise(id: "bodyweight_squat").map(content.frames(for:)) ?? []
         ZStack {
             Self.navy.ignoresSafeArea()
+            RadialGradient(colors: [Color(hex: 0x6A4DFF).opacity(0.45), .clear], center: .top, startRadius: 0, endRadius: 520)
+                .ignoresSafeArea()
+            RadialGradient(colors: [Color(hex: 0xE11D5C).opacity(0.35), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 480)
+                .ignoresSafeArea()
             VStack(spacing: Theme.Spacing.xl) {
                 ZStack {
                     Circle()
                         .stroke(.white.opacity(0.12), lineWidth: 6)
                     Circle()
                         .trim(from: 0, to: ring)
-                        .stroke(Color(red: 0.49, green: 0.61, blue: 1), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                        .stroke(
+                            AngularGradient(colors: [Color(hex: 0xFF6B92), Color(hex: 0xFF9A4D), Color(hex: 0x9D8BFF), Color(hex: 0xFF6B92)], center: .center),
+                            style: StrokeStyle(lineWidth: 8, lineCap: .round)
+                        )
                         .rotationEffect(.degrees(-90))
                     ForEach(frames.indices, id: \.self) { index in
                         FrameShape(source: frames[index])

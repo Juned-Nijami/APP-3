@@ -22,19 +22,29 @@ struct SettingsScreen: View {
         @Bindable var profile = context.profile
         Form {
             Section {
-                Toggle("settings.reminder", isOn: $profile.remindersEnabled)
+                Toggle(isOn: $profile.remindersEnabled) {
+                    RowLabel("settings.reminder", symbol: "bell.badge.fill", color: Palette.orange)
+                }
                 if profile.remindersEnabled {
-                    DatePicker("settings.reminder.time", selection: reminderTime, displayedComponents: .hourAndMinute)
+                    DatePicker(selection: reminderTime, displayedComponents: .hourAndMinute) {
+                        RowLabel("settings.reminder.time", symbol: "clock.fill", color: Palette.blue)
+                    }
                 }
             } footer: {
                 Text(reminderFooter)
             }
 
             Section {
-                LabeledContent("settings.plan.current") {
+                LabeledContent {
                     Text("settings.plan.level \(context.plan.level)")
+                } label: {
+                    RowLabel("settings.plan.current", symbol: "list.clipboard.fill", color: Palette.violet)
                 }
-                Button("settings.plan.new") { buildingNewPlan = true }
+                Button {
+                    buildingNewPlan = true
+                } label: {
+                    RowLabel("settings.plan.new", symbol: "sparkles", color: Palette.pink)
+                }
             } header: {
                 Text("settings.plan")
             } footer: {
@@ -42,54 +52,84 @@ struct SettingsScreen: View {
             }
 
             Section {
-                Picker("settings.appearance", selection: $appearance) {
+                Picker(selection: $appearance) {
                     Text("settings.appearance.system").tag(Appearance.system.rawValue)
                     Text("settings.appearance.light").tag(Appearance.light.rawValue)
                     Text("settings.appearance.dark").tag(Appearance.dark.rawValue)
+                } label: {
+                    RowLabel("settings.appearance", symbol: "circle.lefthalf.filled", color: Palette.violet)
                 }
-                Picker("settings.figure", selection: $bodyFigure) {
+                Picker(selection: $bodyFigure) {
                     Text("settings.figure.male").tag(BodyFigure.male.rawValue)
                     Text("settings.figure.female").tag(BodyFigure.female.rawValue)
+                } label: {
+                    RowLabel("settings.figure", symbol: "figure.stand", color: Palette.blue)
                 }
-                Picker("settings.units", selection: $profile.unitsRaw) {
+                Picker(selection: $profile.unitsRaw) {
                     Text("settings.units.metric").tag(Units.metric.rawValue)
                     Text("settings.units.imperial").tag(Units.imperial.rawValue)
+                } label: {
+                    RowLabel("settings.units", symbol: "ruler.fill", color: Palette.teal)
                 }
-                Toggle("settings.sound", isOn: $soundCues)
-                Button("settings.language") {
+                Toggle(isOn: $soundCues) {
+                    RowLabel("settings.sound", symbol: "speaker.wave.2.fill", color: Palette.pink)
+                }
+                Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                } label: {
+                    RowLabel("settings.language", symbol: "globe", color: Palette.blue)
                 }
             } footer: {
                 Text("settings.language.footer")
             }
 
             Section("settings.subscription") {
-                LabeledContent("settings.subscription.plan") {
+                LabeledContent {
                     Text(subscriptionStatus)
+                } label: {
+                    RowLabel("settings.subscription.plan", symbol: "crown.fill", color: Palette.gold)
                 }
                 if context.isSubscribed {
-                    Button("settings.subscription.manage") { managingSubscription = true }
+                    Button {
+                        managingSubscription = true
+                    } label: {
+                        RowLabel("settings.subscription.manage", symbol: "creditcard.fill", color: Palette.violet)
+                    }
                 } else {
-                    Button("paywall.open") { router.showPaywall = true }
+                    Button {
+                        router.showPaywall = true
+                    } label: {
+                        RowLabel("paywall.open", symbol: "lock.open.fill", color: Palette.pink)
+                    }
                 }
             }
 
             Section("settings.about") {
-                NavigationLink("disclaimer.title") {
+                NavigationLink {
                     TextScreen(title: "disclaimer.title", text: "disclaimer.body")
+                } label: {
+                    RowLabel("disclaimer.title", symbol: "stethoscope", color: Palette.green)
                 }
-                NavigationLink("settings.privacy") {
+                NavigationLink {
                     TextScreen(title: "settings.privacy", text: "legal.privacy.body")
+                } label: {
+                    RowLabel("settings.privacy", symbol: "hand.raised.fill", color: Palette.blue)
                 }
-                NavigationLink("settings.terms") {
+                NavigationLink {
                     TextScreen(title: "settings.terms", text: "legal.terms.body")
+                } label: {
+                    RowLabel("settings.terms", symbol: "doc.text.fill", color: Palette.violet)
                 }
-                NavigationLink("settings.data") {
+                NavigationLink {
                     YourDataScreen(context: context)
+                } label: {
+                    RowLabel("settings.data", symbol: "externaldrive.fill", color: Palette.teal)
                 }
                 .accessibilityIdentifier("settings.data")
-                NavigationLink("settings.credits") {
+                NavigationLink {
                     CreditsScreen()
+                } label: {
+                    RowLabel("settings.credits", symbol: "heart.fill", color: Palette.pink)
                 }
             }
 

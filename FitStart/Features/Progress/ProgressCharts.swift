@@ -21,8 +21,8 @@ struct WeeklyMinutesChart: View {
                 x: .value(Text("chart.week"), bar.label),
                 y: .value(Text("summary.minutes"), bar.minutes)
             )
-            .foregroundStyle(Color.accentColor.gradient)
-            .cornerRadius(6)
+            .foregroundStyle(Palette.brand)
+            .cornerRadius(8)
         }
         .frame(height: 170)
         .padding(.vertical, 4)
@@ -58,10 +58,13 @@ struct WeightChart: View {
                 y: .value(Text("progress.weight"), point.value)
             )
             .interpolationMethod(.monotone)
+            .foregroundStyle(Palette.teal)
+            .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
             PointMark(
                 x: .value(Text("progress.weight.date"), point.date),
                 y: .value(Text("progress.weight"), point.value)
             )
+            .foregroundStyle(Palette.teal)
         }
         .chartYScale(domain: low...high)
         .frame(height: 170)

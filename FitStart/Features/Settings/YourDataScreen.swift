@@ -30,7 +30,7 @@ struct YourDataScreen: View {
             Section {
                 if let data = exportData {
                     ShareLink(item: ExportFile(data: data), preview: SharePreview("data.export.preview")) {
-                        Label("data.export", systemImage: "square.and.arrow.up")
+                        RowLabel("data.export", symbol: "square.and.arrow.up.fill", color: Palette.blue)
                     }
                 }
             } footer: {
@@ -41,7 +41,11 @@ struct YourDataScreen: View {
                 Button(role: .destructive) {
                     confirmingErase = true
                 } label: {
-                    Label("data.erase", systemImage: "trash")
+                    Label {
+                        Text("data.erase")
+                    } icon: {
+                        IconBadge("trash.fill", color: .red, size: 30)
+                    }
                 }
                 .accessibilityIdentifier("data.erase")
             } footer: {

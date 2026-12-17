@@ -10,18 +10,9 @@ struct TodayScreen: View {
     var body: some View {
         List {
             Section {
-                LabeledContent {
-                    Text("\(context.snapshot.currentStreak)")
-                        .font(.title2.bold())
-                        .monospacedDigit()
-                        .foregroundStyle(.primary)
-                } label: {
-                    Label {
-                        Text("progress.currentStreak")
-                    } icon: {
-                        Image(systemName: "flame.fill")
-                            .foregroundStyle(.orange)
-                    }
+                StatGrid {
+                    StatTile(title: "progress.currentStreak", value: context.snapshot.currentStreak, symbol: "flame.fill", color: Palette.orange)
+                    StatTile(title: "progress.totalMinutes", value: context.snapshot.totalMinutes, symbol: "timer", color: Palette.blue)
                 }
             }
 
@@ -29,12 +20,12 @@ struct TodayScreen: View {
             case .due(let session):
                 workout(session, header: "today.header.due")
             case .done(let next):
-                status(symbol: "checkmark.seal.fill", title: "today.done.title", message: "today.done.message")
+                status(symbol: "checkmark.seal.fill", color: Palette.green, title: "today.done.title", message: "today.done.message")
                 if let next {
                     upNext(next)
                 }
             case .rest(let next):
-                status(symbol: "moon.zzz.fill", title: "today.rest.title", message: "today.rest.message")
+                status(symbol: "moon.zzz.fill", color: Palette.blue, title: "today.rest.title", message: "today.rest.message")
                 if context.isUnlocked(next) {
                     workout(next, header: "today.header.bonus")
                 } else {
@@ -43,7 +34,7 @@ struct TodayScreen: View {
             case .locked:
                 locked
             case .finished:
-                status(symbol: "trophy.fill", title: "today.finished.title", message: "today.finished.message")
+                status(symbol: "trophy.fill", color: Palette.gold, title: "today.finished.title", message: "today.finished.message")
                 NextPlanSection(context: context)
             }
 
@@ -55,37 +46,58 @@ struct TodayScreen: View {
 
     private func workout(_ session: PlanSession, header: LocalizedStringKey) -> some View {
         Section {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 14) {
                 if let exercise = heroExercise(of: session) {
                     ExerciseAnimationView(exercise: exercise)
                         .frame(maxWidth: .infinity)
                         .frame(height: 200)
                 }
-                Text(session.focus.titleKey)
-                    .font(.title2.bold())
-                SessionMetaText(session: session)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 12) {
+                    IconBadge(session.focus.symbol, color: session.focus.color, size: 44)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(session.focus.titleKey)
+                            .font(.title2.bold())
+                        SessionMetaText(session: session)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 if let goal = session.goal {
-                    Label(goal.titleKey, systemImage: goal.symbol)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    Label {
+                        Text(goal.titleKey)
+                    } icon: {
+                        Image(systemName: goal.symbol)
+                            .foregroundStyle(goal.color)
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(goal.color.opacity(0.14), in: Capsule())
                 }
                 Button {
                     router.playing = session
                 } label: {
                     Label(startTitle(for: session), systemImage: "play.fill")
-                        .frame(maxWidth: .infinity)
                 }
                 .accessibilityIdentifier("today.start")
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .buttonStyle(.vivid)
             }
-            .padding(.vertical, 4)
+            .padding(.vertical, 6)
+            .listRowBackground(
+                ZStack {
+                    Color(.secondarySystemGroupedBackground)
+                    LinearGradient(
+                        colors: [session.focus.color.opacity(0.16), Palette.violet.opacity(0.06)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                }
+            )
 
             NavigationLink {
                 SessionDetailScreen(session: session, context: context)
             } label: {
-                Label("today.seeExercises", systemImage: "list.bullet")
+                RowLabel("today.seeExercises", symbol: "list.bullet", color: Palette.violet)
             }
         } header: {
             Text(header)
@@ -104,13 +116,10 @@ struct TodayScreen: View {
         }
     }
 
-    private func status(symbol: String, title: LocalizedStringKey, message: LocalizedStringKey) -> some View {
+    private func status(symbol: String, color: Color, title: LocalizedStringKey, message: LocalizedStringKey) -> some View {
         Section {
-            VStack(spacing: 8) {
-                Image(systemName: symbol)
-                    .font(.system(.largeTitle))
-                    .foregroundStyle(.tint)
-                    .accessibilityHidden(true)
+            VStack(spacing: 10) {
+                IconBadge(symbol, color: color, size: 72)
                 Text(title)
                     .font(.title3.bold())
                 Text(message)
@@ -124,11 +133,8 @@ struct TodayScreen: View {
 
     private var locked: some View {
         Section {
-            VStack(spacing: 8) {
-                Image(systemName: "lock.fill")
-                    .font(.system(.largeTitle))
-                    .foregroundStyle(.tint)
-                    .accessibilityHidden(true)
+            VStack(spacing: 10) {
+                IconBadge("crown.fill", color: Palette.gold, size: 72)
                 Text("today.locked.title")
                     .font(.title3.bold())
                 Text("today.locked.message")
@@ -138,10 +144,8 @@ struct TodayScreen: View {
                     router.showPaywall = true
                 } label: {
                     Text("paywall.open")
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .buttonStyle(.vivid)
                 .padding(.top, 4)
             }
             .frame(maxWidth: .infinity)

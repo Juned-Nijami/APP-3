@@ -151,7 +151,7 @@ json.dump(out,open("FitStart/Resources/Localizable.xcstrings","w"),ensure_ascii=
 used=subprocess.run(r'''grep -rhE '"[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+' FitStart --include=*.swift | grep -vE 'accessibilityIdentifier|verbatim:' | grep -oE '"[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+( \\\([^"]*\))?"' | sort -u''',shell=True,capture_output=True,text=True).stdout.split("\n")
 norm=lambda k: re.sub(r'%(lld|@)','%',k)
 have={norm(k) for k in S}
-skip=re.compile(r'^(debug|settings\.(soundCues|appearance|bodyFigure)$)|fill|^figure|^chart|^list\.|^exclam|^square|circle|^moon|^arrow|^bed\.|^calendar\.badge|^checkmark|^externaldrive|^pro\.(monthly|yearly)$|^workout-in-progress|^cue-|^b\d')
+skip=re.compile(r'^(debug|settings\.(soundCues|appearance|bodyFigure)$)|fill|^figure|^chart|^list\.|^exclam|^square|circle|^moon|^arrow|^bed\.|^wifi\.|^calendar\.badge|^checkmark|^externaldrive|^pro\.(monthly|yearly)$|^workout-in-progress|^cue-|^b\d')
 missing=[]
 for u in used:
     u=u.strip('"')

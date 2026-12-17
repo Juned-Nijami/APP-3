@@ -10,22 +10,18 @@ struct PaywallScreen: View {
         NavigationStack {
             SubscriptionStoreView(productIDs: SubscriptionStore.productIDs) {
                 VStack(spacing: 12) {
-                    Image(systemName: "calendar.badge.checkmark")
-                        .font(.system(size: 56))
-                        .foregroundStyle(.tint)
-                        .accessibilityHidden(true)
+                    IconBadge("crown.fill", color: Palette.gold, size: 84)
                     Text("paywall.title")
                         .font(.title.bold())
                         .multilineTextAlignment(.center)
                     Text("paywall.message")
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
-                    VStack(alignment: .leading, spacing: 8) {
-                        Label("paywall.benefit.weeks", systemImage: "checkmark.circle.fill")
-                        Label("paywall.benefit.plans", systemImage: "checkmark.circle.fill")
-                        Label("paywall.benefit.offline", systemImage: "checkmark.circle.fill")
+                    VStack(alignment: .leading, spacing: 12) {
+                        benefit("paywall.benefit.weeks", symbol: "calendar", color: Palette.pink)
+                        benefit("paywall.benefit.plans", symbol: "figure.strengthtraining.functional", color: Palette.violet)
+                        benefit("paywall.benefit.offline", symbol: "wifi.slash", color: Palette.teal)
                     }
-                    .font(.subheadline)
                     .padding(.top, 4)
                 }
                 .padding()
@@ -48,6 +44,15 @@ struct PaywallScreen: View {
         }
         .onChange(of: store.isSubscribed) { _, subscribed in
             if subscribed { dismiss() }
+        }
+    }
+
+    private func benefit(_ title: LocalizedStringKey, symbol: String, color: Color) -> some View {
+        Label {
+            Text(title)
+                .font(.subheadline.weight(.medium))
+        } icon: {
+            IconBadge(symbol, color: color, size: 32)
         }
     }
 }

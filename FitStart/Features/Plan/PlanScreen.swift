@@ -10,10 +10,10 @@ struct PlanScreen: View {
                 Section {
                     Label {
                         Text("plan.combined")
+                            .font(.subheadline)
                     } icon: {
-                        Image(systemName: "square.stack.3d.up")
+                        IconBadge("square.stack.3d.up.fill", color: Palette.violet, size: 30)
                     }
-                    .font(.subheadline)
                 }
             }
 
@@ -32,6 +32,11 @@ struct PlanScreen: View {
                         Spacer()
                         if week == 1 && context.plan.blockIndex == 1 && !context.isSubscribed {
                             Text("plan.free")
+                                .font(.caption.bold())
+                                .foregroundStyle(Palette.green)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(Palette.green.opacity(0.15), in: Capsule())
                         }
                     }
                 }
@@ -68,28 +73,33 @@ struct SessionRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(.title3)
-                .foregroundStyle(status == .done || status == .next ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
-                .frame(width: 28)
-                .accessibilityHidden(true)
+            IconBadge(session.focus.symbol, color: status == .locked ? .secondary : session.focus.color, size: 40)
             VStack(alignment: .leading, spacing: 2) {
                 Text(session.focus.titleKey)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(status == .locked ? .secondary : .primary)
                 SessionMetaText(session: session)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            if let badge {
+                Image(systemName: badge.symbol)
+                    .font(.title3)
+                    .foregroundStyle(badge.color)
+                    .accessibilityHidden(true)
             }
         }
         .accessibilityElement(children: .combine)
         .accessibilityValue(Text(statusKey))
     }
 
-    private var symbol: String {
+    private var badge: (symbol: String, color: Color)? {
         switch status {
-        case .done: "checkmark.circle.fill"
-        case .next: "play.circle.fill"
-        case .upcoming: "circle"
-        case .locked: "lock.fill"
+        case .done: ("checkmark.circle.fill", Palette.green)
+        case .next: ("play.circle.fill", Palette.pink)
+        case .upcoming: nil
+        case .locked: ("lock.fill", Palette.gold)
         }
     }
 

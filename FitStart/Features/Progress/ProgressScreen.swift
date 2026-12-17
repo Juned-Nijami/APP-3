@@ -15,12 +15,19 @@ struct ProgressScreen: View {
         let snapshot = context.snapshot
         List {
             Section {
-                LabeledContent("progress.currentStreak") { Text("\(snapshot.currentStreak)") }
-                LabeledContent("progress.bestStreak") { Text("\(snapshot.bestStreak)") }
-                LabeledContent("progress.totalMinutes") { Text("\(snapshot.totalMinutes)") }
-                LabeledContent("progress.workouts") { Text("\(snapshot.totalWorkouts)") }
-                NavigationLink("history.title") {
+                StatGrid {
+                    StatTile(title: "progress.currentStreak", value: snapshot.currentStreak, symbol: "flame.fill", color: Palette.orange)
+                    StatTile(title: "progress.bestStreak", value: snapshot.bestStreak, symbol: "trophy.fill", color: Palette.gold)
+                    StatTile(title: "progress.totalMinutes", value: snapshot.totalMinutes, symbol: "timer", color: Palette.blue)
+                    StatTile(title: "progress.workouts", value: snapshot.totalWorkouts, symbol: "figure.strengthtraining.functional", color: Palette.pink)
+                }
+            }
+
+            Section {
+                NavigationLink {
                     HistoryScreen(context: context, logs: logs)
+                } label: {
+                    RowLabel("history.title", symbol: "clock.arrow.circlepath", color: Palette.violet)
                 }
             }
 
@@ -74,7 +81,7 @@ struct ProgressScreen: View {
                 Button {
                     addingWeight = true
                 } label: {
-                    Label("progress.weight.add", systemImage: "plus")
+                    RowLabel("progress.weight.add", symbol: "scalemass.fill", color: Palette.teal)
                 }
             } header: {
                 Text("progress.weight")
@@ -146,13 +153,13 @@ private struct DayCell: View {
     var body: some View {
         ZStack {
             if isDone {
-                Circle().fill(.tint)
+                Circle().fill(Palette.green.gradient)
                 Image(systemName: "checkmark")
                     .font(.caption.bold())
                     .foregroundStyle(.white)
             } else {
                 if isTraining {
-                    Circle().strokeBorder(isPast ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.tint), lineWidth: isToday ? 2.5 : 1)
+                    Circle().strokeBorder(isPast ? AnyShapeStyle(.tertiary) : AnyShapeStyle(Palette.pink), lineWidth: isToday ? 2.5 : 1.5)
                 } else if isToday {
                     Circle().strokeBorder(.secondary, style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
                 }

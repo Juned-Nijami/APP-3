@@ -60,10 +60,8 @@ struct OnboardingFlow: View {
     private var welcome: some View {
         VStack(spacing: 16) {
             Spacer()
-            Image(systemName: "figure.mixed.cardio")
-                .font(.system(size: 72))
-                .foregroundStyle(.tint)
-                .accessibilityHidden(true)
+            WelcomeArt()
+                .padding(.bottom, 8)
             Text("onboarding.welcome.title")
                 .font(.largeTitle.bold())
                 .multilineTextAlignment(.center)
@@ -76,11 +74,9 @@ struct OnboardingFlow: View {
                 path.append(.goals)
             } label: {
                 Text("onboarding.welcome.start")
-                    .frame(maxWidth: .infinity)
             }
             .accessibilityIdentifier("onboarding.start")
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(.vivid)
         }
         .padding(24)
         .frame(maxWidth: 560)
@@ -90,7 +86,7 @@ struct OnboardingFlow: View {
         StepScaffold(title: "onboarding.goals.title", subtitle: "onboarding.goals.subtitle", buttonTitle: "common.continue", canContinue: !goals.isEmpty, action: { path.append(.level) }) {
             Section {
                 ForEach(Goal.allCases, id: \.self) { goal in
-                    ChoiceRow(title: goal.titleKey, detail: goal.detailKey, symbol: goal.symbol, isSelected: goals.contains(goal)) {
+                    ChoiceRow(title: goal.titleKey, detail: goal.detailKey, symbol: goal.symbol, color: goal.color, isSelected: goals.contains(goal)) {
                         toggle(goal)
                     }
                     .accessibilityIdentifier("goal.\(goal.rawValue)")
@@ -106,9 +102,9 @@ struct OnboardingFlow: View {
     private var levelStep: some View {
         StepScaffold(title: "onboarding.level.title", subtitle: nil, buttonTitle: "common.continue", canContinue: true, action: { path.append(.days) }) {
             Section {
-                ChoiceRow(title: "onboarding.level.1.title", detail: "onboarding.level.1.detail", symbol: "1.circle", isSelected: level == 1) { level = 1 }
-                ChoiceRow(title: "onboarding.level.2.title", detail: "onboarding.level.2.detail", symbol: "2.circle", isSelected: level == 2) { level = 2 }
-                ChoiceRow(title: "onboarding.level.3.title", detail: "onboarding.level.3.detail", symbol: "3.circle", isSelected: level == 3) { level = 3 }
+                ChoiceRow(title: "onboarding.level.1.title", detail: "onboarding.level.1.detail", symbol: "1.circle.fill", color: Palette.green, isSelected: level == 1) { level = 1 }
+                ChoiceRow(title: "onboarding.level.2.title", detail: "onboarding.level.2.detail", symbol: "2.circle.fill", color: Palette.orange, isSelected: level == 2) { level = 2 }
+                ChoiceRow(title: "onboarding.level.3.title", detail: "onboarding.level.3.detail", symbol: "3.circle.fill", color: Palette.pink, isSelected: level == 3) { level = 3 }
             }
         }
     }
@@ -129,10 +125,14 @@ struct OnboardingFlow: View {
     private var reminderStep: some View {
         StepScaffold(title: "onboarding.reminder.title", subtitle: "onboarding.reminder.subtitle", buttonTitle: "common.continue", canContinue: true, action: continueFromReminder) {
             Section {
-                Toggle("settings.reminder", isOn: $reminderOn)
-                    .accessibilityIdentifier("onboarding.reminder")
+                Toggle(isOn: $reminderOn) {
+                    RowLabel("settings.reminder", symbol: "bell.badge.fill", color: Palette.orange)
+                }
+                .accessibilityIdentifier("onboarding.reminder")
                 if reminderOn {
-                    DatePicker("settings.reminder.time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                    DatePicker(selection: $reminderTime, displayedComponents: .hourAndMinute) {
+                        RowLabel("settings.reminder.time", symbol: "clock.fill", color: Palette.blue)
+                    }
                 }
             }
         }
@@ -144,7 +144,7 @@ struct OnboardingFlow: View {
                 Label {
                     Text("disclaimer.body")
                 } icon: {
-                    Image(systemName: "stethoscope")
+                    IconBadge("stethoscope", color: Palette.green, size: 30)
                 }
             }
         }
@@ -260,10 +260,8 @@ private struct StepScaffold<Content: View>: View {
         .safeAreaInset(edge: .bottom) {
             Button(action: action) {
                 Text(buttonTitle)
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(.vivid)
             .disabled(!canContinue)
             .accessibilityIdentifier("onboarding.continue")
             .padding()
@@ -276,19 +274,17 @@ private struct ChoiceRow: View {
     let title: LocalizedStringKey
     let detail: LocalizedStringKey
     let symbol: String
+    let color: Color
     let isSelected: Bool
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Image(systemName: symbol)
-                    .font(.title2)
-                    .foregroundStyle(.tint)
-                    .frame(width: 36)
-                    .accessibilityHidden(true)
+                IconBadge(symbol, color: color, size: 44)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(.primary)
                     Text(detail)
                         .font(.subheadline)
@@ -297,10 +293,39 @@ private struct ChoiceRow: View {
                 Spacer()
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                    .foregroundStyle(isSelected ? AnyShapeStyle(color) : AnyShapeStyle(.tertiary))
                     .accessibilityHidden(true)
             }
         }
+        .listRowBackground(
+            ZStack {
+                Color(.secondarySystemGroupedBackground)
+                if isSelected { color.opacity(0.12) }
+            }
+        )
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// Three colourful badges for the first screen: the workout, the timer and the streak.
+private struct WelcomeArt: View {
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(Palette.brand)
+                .frame(width: 150, height: 150)
+                .shadow(color: Palette.violet.opacity(0.35), radius: 18, y: 8)
+            Image(systemName: "figure.highintensity.intervaltraining")
+                .font(.system(size: 76, weight: .semibold))
+                .foregroundStyle(.white)
+            IconBadge("flame.fill", color: Palette.orange, size: 52)
+                .background(Color(.systemBackground), in: Circle())
+                .offset(x: 72, y: -52)
+            IconBadge("timer", color: Palette.blue, size: 52)
+                .background(Color(.systemBackground), in: Circle())
+                .offset(x: -74, y: 50)
+        }
+        .frame(height: 210)
+        .accessibilityHidden(true)
     }
 }

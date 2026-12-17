@@ -11,8 +11,8 @@ struct CoachSection: View {
                 Label {
                     Text(text(for: tips[index]))
                 } icon: {
-                    Image(systemName: symbol(for: tips[index]))
-                        .foregroundStyle(.tint)
+                    let look = style(for: tips[index])
+                    IconBadge(look.symbol, color: look.color, size: 30)
                 }
             }
         }
@@ -30,15 +30,15 @@ struct CoachSection: View {
         }
     }
 
-    private func symbol(for tip: CoachTip) -> String {
+    private func style(for tip: CoachTip) -> (symbol: String, color: Color) {
         switch tip {
-        case .firstWorkout: "sparkles"
-        case .keepStreak: "flame"
-        case .backOnTrack: "arrow.uturn.forward"
-        case .restDay: "bed.double"
-        case .onTrack: "chart.line.uptrend.xyaxis"
-        case .weekDone: "checkmark.seal"
-        case .milestone: "rosette"
+        case .firstWorkout: ("sparkles", Palette.violet)
+        case .keepStreak: ("flame.fill", Palette.orange)
+        case .backOnTrack: ("arrow.uturn.forward", Palette.blue)
+        case .restDay: ("bed.double.fill", Palette.teal)
+        case .onTrack: ("chart.line.uptrend.xyaxis", Palette.green)
+        case .weekDone: ("checkmark.seal.fill", Palette.green)
+        case .milestone: ("rosette", Palette.gold)
         }
     }
 }

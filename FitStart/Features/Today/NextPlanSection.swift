@@ -16,13 +16,13 @@ struct NextPlanSection: View {
                 Button {
                     start(level: context.plan.level + 1)
                 } label: {
-                    Label("nextPlan.stepUp", systemImage: "arrow.up.circle")
+                    RowLabel("nextPlan.stepUp", symbol: "arrow.up.forward", color: Palette.pink)
                 }
             }
             Button {
                 start(level: context.plan.level)
             } label: {
-                Label("nextPlan.repeat", systemImage: "arrow.clockwise.circle")
+                RowLabel("nextPlan.repeat", symbol: "arrow.clockwise", color: Palette.blue)
             }
         } header: {
             Text("nextPlan.title")

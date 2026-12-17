@@ -276,18 +276,15 @@ struct WorkoutSummaryView: View {
     var body: some View {
         VStack(spacing: 20) {
             Spacer()
-            Image(systemName: saved ? "checkmark.seal.fill" : "forward.end.circle")
-                .font(.system(size: 72))
-                .foregroundStyle(.tint)
-                .accessibilityHidden(true)
+            IconBadge(saved ? "trophy.fill" : "forward.end.fill", color: saved ? Palette.gold : Palette.blue, size: 110)
             Text(title)
                 .font(.largeTitle.bold())
                 .multilineTextAlignment(.center)
             if saved {
                 HStack(spacing: 12) {
-                    stat("summary.minutes", value: max(1, Int((player.activeSeconds / 60).rounded())))
-                    stat("summary.exercises", value: player.completedItems)
-                    stat("progress.currentStreak", value: streak)
+                    stat("summary.minutes", value: max(1, Int((player.activeSeconds / 60).rounded())), symbol: "timer", color: Palette.blue)
+                    stat("summary.exercises", value: player.completedItems, symbol: "figure.strengthtraining.functional", color: Palette.pink)
+                    stat("progress.currentStreak", value: streak, symbol: "flame.fill", color: Palette.orange)
                 }
             } else {
                 Text("summary.skipped.message")
@@ -297,11 +294,9 @@ struct WorkoutSummaryView: View {
             Spacer()
             Button(action: onDone) {
                 Text("common.done")
-                    .frame(maxWidth: .infinity)
             }
             .accessibilityIdentifier("summary.done")
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(.vivid)
         }
         .padding(24)
         .frame(maxWidth: 560)
@@ -311,8 +306,9 @@ struct WorkoutSummaryView: View {
         saved ? "summary.title" : "summary.skipped.title"
     }
 
-    private func stat(_ title: LocalizedStringKey, value: Int) -> some View {
-        VStack(spacing: 4) {
+    private func stat(_ title: LocalizedStringKey, value: Int, symbol: String, color: Color) -> some View {
+        VStack(spacing: 6) {
+            IconBadge(symbol, color: color, size: 30)
             Text("\(value)")
                 .font(.title.bold())
                 .monospacedDigit()
@@ -323,7 +319,7 @@ struct WorkoutSummaryView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
-        .background(.quaternary, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+        .background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }

@@ -60,10 +60,8 @@ struct SessionDetailScreen: View {
                     router.playing = session
                 } label: {
                     Label("today.start", systemImage: "play.fill")
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .buttonStyle(.vivid)
                 .padding()
                 .background(.bar)
             } else if !context.isUnlocked(session) {
@@ -71,10 +69,8 @@ struct SessionDetailScreen: View {
                     router.showPaywall = true
                 } label: {
                     Label("paywall.open", systemImage: "lock.open.fill")
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .buttonStyle(.vivid)
                 .padding()
                 .background(.bar)
             }
