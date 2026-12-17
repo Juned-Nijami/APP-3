@@ -21,10 +21,11 @@ enum Palette {
     /// Exercise drawings: deep navy ink on light backgrounds, near-white in dark mode.
     static let ink = Color(light: 0x14224D, dark: 0xEEF3FF)
 
+    /// The four ring colours of the app icon: blue, green, yellow, pink.
     static let ring = LinearGradient(
-        colors: [Color(hex: 0x2563EB), Color(hex: 0x22D3EE)],
-        startPoint: .top,
-        endPoint: .bottom
+        colors: [Color(hex: 0x2563EB), Color(hex: 0x16A34A), Color(hex: 0xF59E0B), Color(hex: 0xE11D5C)],
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
     )
 
     static let brand = LinearGradient(

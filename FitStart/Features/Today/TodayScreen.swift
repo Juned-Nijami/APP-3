@@ -523,7 +523,7 @@ private struct DayDot: View {
     var body: some View {
         ZStack {
             if isDone {
-                Circle().fill(Palette.ring)
+                Circle().fill(Palette.green.gradient)
                 Image(systemName: "checkmark")
                     .font(.caption2.bold())
                     .foregroundStyle(.white)
