@@ -449,19 +449,15 @@ private struct RingStack: View {
 
     /// Four clearly different colours, the same as on the app icon: blue, green, yellow, pink.
     static let colors: [Color] = [Palette.blue, Palette.green, Palette.gold, Palette.pink]
-    private static let gradients: [[Color]] = [
-        [Color(hex: 0x2563EB), Color(hex: 0x38BDF8)],
-        [Color(hex: 0x16A34A), Color(hex: 0x5EEA8A)],
-        [Color(hex: 0xF59E0B), Color(hex: 0xFFD45E)],
-        [Color(hex: 0xE11D5C), Color(hex: 0xFF7AA2)]
-    ]
+    /// Plain solid rings, the same colours as the app icon.
+    private static let solid: [Color] = [Color(hex: 0x2F7BF6), Color(hex: 0x22C55E), Color(hex: 0xFBBF24), Color(hex: 0xF43F6E)]
     private static let width: CGFloat = 11
     private static let gap: CGFloat = 3
 
     var body: some View {
         ZStack {
             ForEach(fractions.indices, id: \.self) { index in
-                ring(fractions[index], colors: Self.gradients[index % Self.gradients.count])
+                ring(fractions[index], color: Self.solid[index % Self.solid.count])
                     .padding(CGFloat(index) * (Self.width + Self.gap))
             }
         }
@@ -470,16 +466,13 @@ private struct RingStack: View {
         .accessibilityHidden(true)
     }
 
-    private func ring(_ fraction: CGFloat, colors: [Color]) -> some View {
+    private func ring(_ fraction: CGFloat, color: Color) -> some View {
         ZStack {
             Circle()
-                .stroke(colors[0].opacity(0.18), lineWidth: Self.width)
+                .stroke(color.opacity(0.22), lineWidth: Self.width)
             Circle()
                 .trim(from: 0, to: fraction)
-                .stroke(
-                    LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom),
-                    style: StrokeStyle(lineWidth: Self.width, lineCap: .round)
-                )
+                .stroke(color, style: StrokeStyle(lineWidth: Self.width, lineCap: .round))
                 .rotationEffect(.degrees(-90))
         }
     }

@@ -30,7 +30,7 @@ struct LaunchIntroView: View {
                     Circle()
                         .trim(from: 0, to: ring)
                         .stroke(
-                            AngularGradient(colors: [Color(hex: 0x38BDF8), Color(hex: 0x5EEA8A), Color(hex: 0xFFD45E), Color(hex: 0xFF7AA2), Color(hex: 0x38BDF8)], center: .center),
+                            Color(hex: 0x2F7BF6),
                             style: StrokeStyle(lineWidth: 8, lineCap: .round)
                         )
                         .rotationEffect(.degrees(-90))

@@ -107,10 +107,10 @@ struct ReportCard: View {
         HStack(spacing: 18) {
             ZStack {
                 Circle()
-                    .stroke(Color(hex: 0x2563EB).opacity(0.15), lineWidth: 12)
+                    .stroke(Color(hex: 0x2F7BF6).opacity(0.22), lineWidth: 12)
                 Circle()
                     .trim(from: 0, to: max(0.001, data.summary.consistency))
-                    .stroke(Palette.ring, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                    .stroke(Color(hex: 0x2F7BF6), style: StrokeStyle(lineWidth: 12, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                 VStack(spacing: 0) {
                     Text(data.summary.consistency, format: .percent.precision(.fractionLength(0)))
