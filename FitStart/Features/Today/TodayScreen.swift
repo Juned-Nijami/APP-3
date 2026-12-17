@@ -447,12 +447,13 @@ private struct RingStack: View {
     let fractions: [CGFloat]
     @ScaledMetric(relativeTo: .title) private var size: CGFloat = 150
 
-    static let colors: [Color] = [Palette.blue, Palette.teal, Palette.violet, Palette.orange]
+    /// Four clearly different colours, the same as on the app icon: blue, green, yellow, pink.
+    static let colors: [Color] = [Palette.blue, Palette.green, Palette.gold, Palette.pink]
     private static let gradients: [[Color]] = [
         [Color(hex: 0x2563EB), Color(hex: 0x38BDF8)],
-        [Color(hex: 0x0EA5A4), Color(hex: 0x34F5C5)],
-        [Color(hex: 0x6A4DFF), Color(hex: 0xB79CFF)],
-        [Color(hex: 0xD97757), Color(hex: 0xF4A582)]
+        [Color(hex: 0x16A34A), Color(hex: 0x5EEA8A)],
+        [Color(hex: 0xF59E0B), Color(hex: 0xFFD45E)],
+        [Color(hex: 0xE11D5C), Color(hex: 0xFF7AA2)]
     ]
     private static let width: CGFloat = 11
     private static let gap: CGFloat = 3
