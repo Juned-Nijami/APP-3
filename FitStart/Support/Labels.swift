@@ -138,6 +138,11 @@ extension ExerciseRole {
     }
 }
 
+/// The app's own muscle type, under a name that cannot be confused with the body figure
+/// library's `Muscle`. (The package also has an enum called `FitStartCore`, so writing
+/// `FitStartCore.Muscle` does not reach the type.)
+typealias CoreMuscle = Muscle
+
 extension Muscle {
     var localizedName: String {
         String(localized: String.LocalizationValue("muscle." + rawValue))
