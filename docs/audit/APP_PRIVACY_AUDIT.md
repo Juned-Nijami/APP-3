@@ -53,3 +53,11 @@ Expected App Store privacy label, to be confirmed at submission: "Data Not Colle
 - Weekly challenges and the square share card use the workout history already on the device. The card leaves the device only through the share sheet.
 - The Health permission texts now have Arabic versions (`InfoPlist.xcstrings`).
 - Not yet verified on a device: the Health write permission and the saved workout, the shortcuts, and the share card picture.
+
+## Update, 18 December 2026: Home Screen widget and Lock Screen activity
+
+- A widget extension (`FitStartWidgets`) is added. The app writes a small summary for it (today's status, the week's count and minutes, the streak, the next workout's name) into the app's own App Group container on the device. The widget only reads it. Nothing leaves the device, and "Erase all data" removes the summary.
+- The Lock Screen activity shows the exercise name, the phase and the time left while a workout is open. It is local (no push updates) and ends when the workout ends or is closed.
+- Both privacy manifests declare the App Group settings reason (1C8F.1).
+- The App Group id is one build setting, `APP_GROUP_ID`. It has to change together with the bundle id before release.
+- Not yet verified on a device: the widget target has not been compiled, and the App Group has not been tried with a real signing team.

@@ -70,6 +70,8 @@ S = {
 "plan.week %lld":("Week %lld","الأسبوع %lld"),"plan.free":("Free","مجاني"),
 "plan.combined":("Combined plan: workouts alternate between your two goals.","خطة مدمجة: تتناوب التمارين بين هدفيك."),
 "status.done":("Completed","مكتمل"),"status.next":("Next workout","التمرين التالي"),"status.upcoming":("Upcoming","قادم"),"status.locked":("Locked","مقفل"),
+"widget.due":("Workout today","تمرين اليوم"),"widget.streak":("Streak","السلسلة"),"widget.week":("This week","هذا الأسبوع"),"widget.minutes":("Min this week","دقائق الأسبوع"),
+"live.work":("Work","تمرين"),"live.rest":("Rest","راحة"),"live.paused":("Paused","متوقف مؤقتًا"),
 "focus.fullBody":("Full Body","الجسم كاملًا"),"focus.lower":("Legs & Glutes","الساقان والأرداف"),"focus.upperCore":("Upper Body & Core","الجزء العلوي والجذع"),
 "role.warmup":("Warm-up","الإحماء"),"role.work":("Workout","التمرين"),"role.cooldown":("Cool-down","التهدئة"),
 "exercise.muscles":("Muscles worked","العضلات المستهدفة"),"exercise.muscles.primary":("Primary","أساسية"),"exercise.muscles.secondary":("Secondary","مساعدة"),

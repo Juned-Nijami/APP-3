@@ -98,5 +98,6 @@ struct YourDataScreen: View {
         }
         ReminderScheduler.cancelAll()
         ResumeStore.clear()
+        WidgetSync.clear()
     }
 }

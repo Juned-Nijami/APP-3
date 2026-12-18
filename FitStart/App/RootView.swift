@@ -137,10 +137,20 @@ struct MainTabs: View {
         }
         .task(id: context.reminderKey) {
             await syncReminders()
+            WidgetSync.update(context)
+        }
+        .task {
+            if router.playing == nil { LiveWorkout.endLeftovers() }
+        }
+        .onChange(of: context.completed.count, initial: true) { _, _ in
+            WidgetSync.update(context)
         }
         .onChange(of: scenePhase) { _, phase in
             // Permission may have changed in iOS Settings.
-            if phase == .active { Task { await syncReminders() } }
+            if phase == .active {
+                Task { await syncReminders() }
+                WidgetSync.update(context)
+            }
         }
     }
 

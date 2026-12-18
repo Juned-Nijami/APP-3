@@ -62,6 +62,9 @@ struct WorkoutPlayerScreen: View {
                 ResumeStore.clear()
             }
         }
+        .onChange(of: liveKey, initial: true) { _, _ in
+            updateLive()
+        }
         .task { SoundCues.shared.prepare() }
         .sensoryFeedback(.impact(weight: .light), trigger: countdownBeats)
         .sensoryFeedback(.success, trigger: phaseBeats)
@@ -69,6 +72,7 @@ struct WorkoutPlayerScreen: View {
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
             SoundCues.shared.stopSpeaking()
+            LiveWorkout.end()
         }
         .interactiveDismissDisabled()
         .confirmationDialog("player.quit.title", isPresented: $showQuit, titleVisibility: .visible) {
@@ -204,6 +208,36 @@ struct WorkoutPlayerScreen: View {
         case .rest: "player.restNext"
         case .work, .finished: player.currentItem?.role.titleKey ?? "role.work"
         }
+    }
+
+    // MARK: Lock Screen activity
+
+    /// Changes whenever the Lock Screen activity needs new content.
+    private var liveKey: String {
+        "\(player.phase.rawValue)-\(player.index)-\(player.isPaused)-\(Int(player.phaseDuration))"
+    }
+
+    private func updateLive() {
+        guard !player.isFinished else {
+            LiveWorkout.end()
+            return
+        }
+        let phase: String
+        switch player.phase {
+        case .ready: phase = String(localized: "player.getReady")
+        case .rest: phase = String(localized: "live.rest")
+        case .work, .finished: phase = String(localized: "live.work")
+        }
+        LiveWorkout.show(name: session.focus.title, state: WorkoutActivityAttributes.ContentState(
+            phase: phase,
+            exercise: shownName,
+            endsAt: player.isPaused ? nil : Date().addingTimeInterval(player.remaining / speed),
+            remaining: Int(player.remaining.rounded(.up)),
+            step: min(player.index + 1, session.items.count),
+            steps: session.items.count,
+            isRest: player.phase == .rest,
+            pausedLabel: String(localized: "live.paused")
+        ))
     }
 
     // MARK: Clock and cues

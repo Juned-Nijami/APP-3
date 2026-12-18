@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		F1A500000000000000000032 /* FitStartCore in Frameworks */ = {isa = PBXBuildFile; productRef = F1A500000000000000000034 /* FitStartCore */; };
 		F1A500000000000000000072 /* MuscleMap in Frameworks */ = {isa = PBXBuildFile; productRef = F1A500000000000000000071 /* MuscleMap */; };
+		F1A50000000000000000008B /* FitStartWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F1A500000000000000000081 /* FitStartWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,12 +27,20 @@
 			remoteGlobalIDString = F1A50000000000000000000A;
 			remoteInfo = FitStart;
 		};
+		F1A50000000000000000008C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F1A500000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1A500000000000000000080;
+			remoteInfo = FitStartWidgets;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		F1A500000000000000000061 /* FitStartUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FitStartUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F1A500000000000000000014 /* FitStart.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FitStart.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F1A500000000000000000015 /* FitStartTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FitStartTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1A500000000000000000081 /* FitStartWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FitStartWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -55,7 +64,31 @@
 			path = Shared/content;
 			sourceTree = "<group>";
 		};
+		F1A500000000000000000082 /* FitStartWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FitStartWidgets;
+			sourceTree = "<group>";
+		};
+		F1A500000000000000000083 /* FitStartShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FitStartShared;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F1A50000000000000000008A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F1A50000000000000000008B /* FitStartWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		F1A500000000000000000064 /* Frameworks */ = {
@@ -81,6 +114,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F1A500000000000000000085 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -88,6 +128,8 @@
 			isa = PBXGroup;
 			children = (
 				F1A50000000000000000001E /* FitStart */,
+				F1A500000000000000000083 /* FitStartShared */,
+				F1A500000000000000000082 /* FitStartWidgets */,
 				F1A500000000000000000020 /* Shared/content */,
 				F1A50000000000000000001F /* FitStartTests */,
 				F1A500000000000000000062 /* FitStartUITests */,
@@ -101,6 +143,7 @@
 				F1A500000000000000000014 /* FitStart.app */,
 				F1A500000000000000000015 /* FitStartTests.xctest */,
 				F1A500000000000000000061 /* FitStartUITests.xctest */,
+				F1A500000000000000000081 /* FitStartWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -138,14 +181,17 @@
 				F1A500000000000000000028 /* Sources */,
 				F1A500000000000000000029 /* Frameworks */,
 				F1A50000000000000000002A /* Resources */,
+				F1A50000000000000000008A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F1A50000000000000000008D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				F1A50000000000000000001E /* FitStart */,
 				F1A500000000000000000020 /* Shared/content */,
+				F1A500000000000000000083 /* FitStartShared */,
 			);
 			name = FitStart;
 			packageProductDependencies = (
@@ -179,6 +225,29 @@
 			productReference = F1A500000000000000000015 /* FitStartTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		F1A500000000000000000080 /* FitStartWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1A500000000000000000087 /* Build configuration list for PBXNativeTarget "FitStartWidgets" */;
+			buildPhases = (
+				F1A500000000000000000084 /* Sources */,
+				F1A500000000000000000085 /* Frameworks */,
+				F1A500000000000000000086 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F1A500000000000000000082 /* FitStartWidgets */,
+				F1A500000000000000000083 /* FitStartShared */,
+			);
+			name = FitStartWidgets;
+			packageProductDependencies = (
+			);
+			productName = FitStartWidgets;
+			productReference = F1A500000000000000000081 /* FitStartWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -199,6 +268,9 @@
 					F1A500000000000000000060 = {
 						CreatedOnToolsVersion = 26.0;
 						TestTargetID = F1A50000000000000000000A;
+					};
+					F1A500000000000000000080 = {
+						CreatedOnToolsVersion = 26.0;
 					};
 				};
 			};
@@ -224,6 +296,7 @@
 				F1A50000000000000000000A /* FitStart */,
 				F1A50000000000000000000B /* FitStartTests */,
 				F1A500000000000000000060 /* FitStartUITests */,
+				F1A500000000000000000080 /* FitStartWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -244,6 +317,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		F1A50000000000000000002D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1A500000000000000000086 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -274,6 +354,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F1A500000000000000000084 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -286,6 +373,11 @@
 			isa = PBXTargetDependency;
 			target = F1A50000000000000000000A /* FitStart */;
 			targetProxy = F1A50000000000000000003C /* PBXContainerItemProxy */;
+		};
+		F1A50000000000000000008D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1A500000000000000000080 /* FitStartWidgets */;
+			targetProxy = F1A50000000000000000008C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -324,6 +416,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP_ID = "group.com.example.fitstart";
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ENABLE_MODULES = YES;
@@ -356,6 +449,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP_ID = "group.com.example.fitstart";
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ENABLE_MODULES = YES;
@@ -388,6 +482,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				CODE_SIGN_ENTITLEMENTS = FitStart/FitStart.entitlements;
+				INFOPLIST_FILE = "Config/FitStart-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Workout Daily";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "If you turn on Save workouts to Health, Workout Daily adds each finished workout to Apple Health.";
@@ -418,6 +513,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				CODE_SIGN_ENTITLEMENTS = FitStart/FitStart.entitlements;
+				INFOPLIST_FILE = "Config/FitStart-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Workout Daily";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "If you turn on Save workouts to Health, Workout Daily adds each finished workout to Apple Health.";
@@ -469,6 +565,52 @@
 			};
 			name = Release;
 		};
+		F1A500000000000000000088 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/FitStartWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/FitStartWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Workout Daily";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.fitstart.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		F1A500000000000000000089 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/FitStartWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/FitStartWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Workout Daily";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.fitstart.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -504,6 +646,15 @@
 			buildConfigurations = (
 				F1A500000000000000000054 /* Debug */,
 				F1A500000000000000000055 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1A500000000000000000087 /* Build configuration list for PBXNativeTarget "FitStartWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1A500000000000000000088 /* Debug */,
+				F1A500000000000000000089 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
