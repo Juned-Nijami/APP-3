@@ -52,26 +52,17 @@ public enum QuickWorkout {
         guard (3...60).contains(minutes) else { throw PlanGenerator.GeneratorError.lengthOutOfRange }
 
         let cfg = PlanGenerator.config(level: level)
-        let usable = catalog.exercises.filter { $0.level <= level && (level > 1 || $0.impact == .low) }
+        let usable = PlanGenerator.usable(catalog, level: level)
         // Short workouts keep one warm-up and one cool-down so most of the time is work.
+        // Each length starts at a different exercise, so the four lengths are four different workouts.
         let edge = minutes <= 5 ? 1 : 2
-        let warmups = Array(usable.filter { $0.roles.contains(.warmup) }.prefix(edge))
-        let cooldowns = Array(usable.filter { $0.roles.contains(.cooldown) }.prefix(edge))
-        let work = usable.enumerated()
-            .filter { $0.element.roles.contains(.work) }
-            .sorted { ($0.element.level, -$0.offset) > ($1.element.level, -$1.offset) }
-            .map(\.element)
+        let turn = minutes / 5
+        let warmups = PlanGenerator.rotating(usable, role: .warmup, count: edge, turn: turn)
+        let cooldowns = PlanGenerator.rotating(usable, role: .cooldown, count: edge, turn: turn)
+        let chosen = PlanGenerator.workExercises(focus: focus, count: cfg.exercisesPerRound, from: usable, level: level, turn: turn)
         guard !warmups.isEmpty else { throw PlanGenerator.GeneratorError.notEnoughContent(.warmup) }
         guard !cooldowns.isEmpty else { throw PlanGenerator.GeneratorError.notEnoughContent(.cooldown) }
-        guard work.count >= 2 else { throw PlanGenerator.GeneratorError.notEnoughContent(.work) }
-
-        var chosen: [Exercise] = []
-        for category in PlanGenerator.slots(for: focus).prefix(cfg.exercisesPerRound) {
-            let unused = work.filter { candidate in !chosen.contains { $0.id == candidate.id } }
-            if let pick = unused.first(where: { $0.category == category }) ?? unused.first {
-                chosen.append(pick)
-            }
-        }
+        guard chosen.count >= 2 else { throw PlanGenerator.GeneratorError.notEnoughContent(.work) }
 
         var items: [SessionItem] = []
         func add(_ exercise: Exercise, _ role: ExerciseRole, work: Int, rest: Int, round: Int? = nil) {

@@ -53,7 +53,21 @@ struct PlanGeneratorTests {
         let beginner = Set(try plan(level: 1).sessions.flatMap(\.exerciseIDs))
         let active = Set(try plan(level: 2).sessions.flatMap(\.exerciseIDs))
         #expect(beginner.contains("wall_push_up") && !beginner.contains("knee_push_up"))
-        #expect(active.contains("knee_push_up") && active.contains("plank"))
+        #expect(active.contains("knee_push_up"))
+        #expect(active.compactMap(catalog.exercise(id:)).filter { $0.level == 2 }.count >= 5)
+    }
+
+    @Test func plansUseManyDifferentExercises() throws {
+        for level in 1...3 {
+            let sessions = try plan(level: level, days: 4).sessions
+            #expect(Set(sessions.flatMap(\.exerciseIDs)).count >= 16, "level \(level)")
+            // Two sessions in a row never do the same work exercises.
+            for (a, b) in zip(sessions, sessions.dropFirst()) {
+                let workA = a.items.filter { $0.role == .work }.map(\.exerciseID)
+                let workB = b.items.filter { $0.role == .work }.map(\.exerciseID)
+                #expect(Set(workA) != Set(workB))
+            }
+        }
     }
 
     @Test func eachWeekIsAtLeastAsDemandingAsTheLast() throws {

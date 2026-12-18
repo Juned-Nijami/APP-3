@@ -1,6 +1,6 @@
 /// Builds a 4-week plan from the onboarding answers. Deterministic: same inputs, same plan.
 public enum PlanGenerator {
-    public static let version = 1
+    public static let version = 2
     public static let weeks = 4
     public static let maxGoals = 2
 
@@ -38,10 +38,39 @@ public enum PlanGenerator {
     /// Which kind of exercise fills each slot of a round.
     static func slots(for focus: SessionFocus) -> [ExerciseCategory] {
         switch focus {
-        case .fullBody: [.lower, .upper, .lower, .core, .core]
+        case .fullBody: [.lower, .upper, .cardio, .core, .lower]
         case .lower: [.lower, .lower, .lower, .core, .core]
         case .upperCore: [.upper, .core, .core, .lower, .core]
         }
+    }
+
+    /// Exercises a level may use: nothing above the level, and no impact for beginners.
+    static func usable(_ catalog: ExerciseCatalog, level: Int) -> [Exercise] {
+        catalog.exercises.filter { $0.level <= level && (level > 1 || $0.impact == .low) }
+    }
+
+    /// `count` exercises of one role, starting at a different one each time so sessions vary.
+    static func rotating(_ exercises: [Exercise], role: ExerciseRole, count: Int, turn: Int) -> [Exercise] {
+        let pool = exercises.filter { $0.roles.contains(role) }
+        guard !pool.isEmpty else { return [] }
+        return (0..<min(count, pool.count)).map { pool[(turn + $0) % pool.count] }
+    }
+
+    /// The work exercises of one session, one per slot. Exercises at the user's level or one below
+    /// are preferred, and `turn` moves the choice along so each session differs from the last.
+    static func workExercises(focus: SessionFocus, count: Int, from usable: [Exercise], level: Int, turn: Int) -> [Exercise] {
+        let work = usable.filter { $0.roles.contains(.work) }
+        var chosen: [Exercise] = []
+        for (slot, category) in slots(for: focus).prefix(count).enumerated() {
+            let unused = work.filter { candidate in !chosen.contains { $0.id == candidate.id } }
+            var pool = unused.filter { $0.category == category }
+            if pool.isEmpty { pool = unused }
+            let preferred = pool.filter { $0.level >= level - 1 }
+            if !preferred.isEmpty { pool = preferred }
+            guard !pool.isEmpty else { break }
+            chosen.append(pool[(turn + slot) % pool.count])
+        }
+        return chosen
     }
 
     public static func generate(goals: [Goal], level: Int, daysPerWeek: Int, catalog: ExerciseCatalog, blockIndex: Int = 1) throws -> Plan {
@@ -51,20 +80,15 @@ public enum PlanGenerator {
         guard (3...7).contains(daysPerWeek) else { throw GeneratorError.daysOutOfRange }
 
         let cfg = config(level: level)
-        let usable = catalog.exercises.filter { $0.level <= level && (level > 1 || $0.impact == .low) }
-        let warmups = Array(usable.filter { $0.roles.contains(.warmup) }.prefix(2))
-        let cooldowns = Array(usable.filter { $0.roles.contains(.cooldown) }.prefix(2))
-        // Prefer the most demanding exercise the user's level allows, then catalogue order.
-        let work = usable.enumerated()
-            .filter { $0.element.roles.contains(.work) }
-            .sorted { ($0.element.level, -$0.offset) > ($1.element.level, -$1.offset) }
-            .map(\.element)
-        guard warmups.count == 2 else { throw GeneratorError.notEnoughContent(.warmup) }
-        guard cooldowns.count == 2 else { throw GeneratorError.notEnoughContent(.cooldown) }
-        guard work.count >= cfg.exercisesPerRound else { throw GeneratorError.notEnoughContent(.work) }
+        let usable = usable(catalog, level: level)
+        guard usable.filter({ $0.roles.contains(.warmup) }).count >= 2 else { throw GeneratorError.notEnoughContent(.warmup) }
+        guard usable.filter({ $0.roles.contains(.cooldown) }).count >= 2 else { throw GeneratorError.notEnoughContent(.cooldown) }
+        guard usable.filter({ $0.roles.contains(.work) }).count >= cfg.exercisesPerRound else { throw GeneratorError.notEnoughContent(.work) }
 
         var sessions: [PlanSession] = []
         var order = 0
+        // How many sessions of each focus came before, so each one picks different exercises.
+        var turns: [SessionFocus: Int] = [:]
         for week in 1...weeks {
             let workSec = cfg.workSec + (week - 1) * cfg.weeklyWorkStep
             let restSec = cfg.restSec - (week - 1) * cfg.weeklyRestStep
@@ -73,13 +97,10 @@ public enum PlanGenerator {
                 let rotation = rotation(for: goal)
                 let focus = rotation[(order / goals.count) % rotation.count]
 
-                var chosen: [Exercise] = []
-                for category in slots(for: focus).prefix(cfg.exercisesPerRound) {
-                    let unused = work.filter { candidate in !chosen.contains { $0.id == candidate.id } }
-                    if let pick = unused.first(where: { $0.category == category }) ?? unused.first {
-                        chosen.append(pick)
-                    }
-                }
+                let warmups = rotating(usable, role: .warmup, count: 2, turn: order)
+                let cooldowns = rotating(usable, role: .cooldown, count: 2, turn: order)
+                let chosen = workExercises(focus: focus, count: cfg.exercisesPerRound, from: usable, level: level, turn: turns[focus, default: 0])
+                turns[focus, default: 0] += 1
 
                 var items: [SessionItem] = []
                 func add(_ exercise: Exercise, _ role: ExerciseRole, work: Int, rest: Int, round: Int? = nil) {

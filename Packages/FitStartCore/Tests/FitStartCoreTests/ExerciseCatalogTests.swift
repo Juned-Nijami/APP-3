@@ -7,8 +7,8 @@ struct BundledCatalogTests {
     @Test func loadsAndValidates() throws {
         let catalog = try SharedFiles.bundledCatalog()
         #expect(catalog.schemaVersion == 1)
-        #expect(catalog.exercises.count == 12)
-        #expect(Set(catalog.exercises.map(\.id)).count == 12)
+        #expect(catalog.exercises.count == 51)
+        #expect(Set(catalog.exercises.map(\.id)).count == 51)
     }
 
     @Test func everyExerciseHasEnglishAndArabicText() throws {
