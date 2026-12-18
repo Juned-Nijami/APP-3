@@ -5,8 +5,8 @@ import SwiftUI
 /// Front and back body figures with the worked muscles filled in: primary muscles in the accent
 /// colour, secondary ones lighter. Decorative; the same muscles are listed as text next to it.
 struct BodyMapView: View {
-    let primary: [FitStartCore.Muscle]
-    let secondary: [FitStartCore.Muscle]
+    let primary: [CoreMuscle]
+    let secondary: [CoreMuscle]
 
     @AppStorage(SettingsKeys.bodyFigure) private var figure = BodyFigure.male.rawValue
 
@@ -25,7 +25,7 @@ struct BodyMapView: View {
     }
 
     /// Our muscle names onto the figure's regions. Abductors have no region of their own.
-    static func mapped(_ muscles: [FitStartCore.Muscle]) -> [MuscleMap.Muscle] {
+    static func mapped(_ muscles: [CoreMuscle]) -> [MuscleMap.Muscle] {
         var result: [MuscleMap.Muscle] = []
         for muscle in muscles {
             switch muscle {
