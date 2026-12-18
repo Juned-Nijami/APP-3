@@ -15,6 +15,11 @@ struct PlayScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.l) {
+                ChallengeCard(
+                    challenge: Challenges.current(completed: context.completed, today: context.today, daysPerWeek: context.plan.daysPerWeek),
+                    won: Challenges.won(completed: context.completed, today: context.today, daysPerWeek: context.plan.daysPerWeek)
+                )
+
                 if let last = lastQuick {
                     repeatCard(focus: last.focus, minutes: last.minutes)
                 }

@@ -15,6 +15,7 @@ struct WorkoutPlayerScreen: View {
     @Environment(AppContent.self) private var content
     @AppStorage(SettingsKeys.soundCues) private var soundCues = true
     @AppStorage(SettingsKeys.voiceCues) private var voiceCues = false
+    @AppStorage(SettingsKeys.healthSave) private var healthSave = false
     @AppStorage(DebugKeys.fastTimers) private var fastTimers = false
 
     @State private var player: WorkoutPlayer
@@ -272,6 +273,10 @@ struct WorkoutPlayerScreen: View {
             skippedItems: player.skippedItems,
             focus: session.focus
         ))
+        if healthSave {
+            let seconds = Int(player.activeSeconds.rounded())
+            Task { await WorkoutSaver.save(activeSeconds: seconds) }
+        }
     }
 }
 

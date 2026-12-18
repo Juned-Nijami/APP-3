@@ -179,3 +179,52 @@ import Testing
         #expect(counts == [2, 0, 1, 0, 0, 0, 0])
     }
 }
+
+@Suite struct ChallengeTests {
+    let monday = LocalDay(year: 2026, month: 1, day: 5)!
+
+    func workout(_ offset: Int, quick: Bool = false, seconds: Int = 600) -> CompletedWorkout {
+        CompletedWorkout(sessionID: quick ? "q-lower-10" : "s\(offset)", day: monday.adding(days: offset), activeSec: seconds)
+    }
+
+    @Test func weeksStartOnMondayAndKindsRotate() {
+        #expect(Challenges.weekStart(for: monday.adding(days: 6)) == monday)
+        #expect(Challenges.weekStart(for: monday.adding(days: 7)) == monday.adding(days: 7))
+        let kinds = (0..<6).map { Challenges.kind(forWeekStarting: monday.adding(days: $0 * 7)) }
+        #expect(Array(kinds.prefix(3)) == Array(kinds.suffix(3)))
+        #expect(Set(kinds).count == 3)
+    }
+
+    @Test func targetsFollowThePlan() {
+        #expect(Challenges.target(for: .workouts, daysPerWeek: 3) == 4)
+        #expect(Challenges.target(for: .workouts, daysPerWeek: 7) == 7)
+        #expect(Challenges.target(for: .minutes, daysPerWeek: 4) == 60)
+        #expect(Challenges.target(for: .quickWorkouts, daysPerWeek: 5) == 3)
+    }
+
+    @Test func currentCountsOnlyThisWeekAndIsCapped() {
+        // Find a week of each kind.
+        for week in 0..<3 {
+            let start = monday.adding(days: week * 7)
+            let today = start.adding(days: 2)
+            let done = (0..<7).map { CompletedWorkout(sessionID: "q-lower-10", day: start.adding(days: $0), activeSec: 900) }
+                + [CompletedWorkout(sessionID: "old", day: start.adding(days: -1), activeSec: 900)]
+            let challenge = Challenges.current(completed: done, today: today, daysPerWeek: 3)
+            #expect(challenge.weekStart == start)
+            #expect(challenge.daysLeft == 5)
+            #expect(challenge.isDone)
+            #expect(challenge.current == challenge.target)
+            let none = Challenges.current(completed: [], today: today, daysPerWeek: 3)
+            #expect(none.current == 0 && !none.isDone && none.fraction == 0)
+        }
+    }
+
+    @Test func wonCountsEarlierWeeksOnly() {
+        // Seven 15-minute quick workouts meet every kind of challenge for a 3-day plan.
+        let fullWeek = (0..<7).map { CompletedWorkout(sessionID: "q-lower-10", day: monday.adding(days: $0), activeSec: 900) }
+        #expect(Challenges.won(completed: fullWeek, today: monday.adding(days: 3), daysPerWeek: 3) == 0)
+        #expect(Challenges.won(completed: fullWeek, today: monday.adding(days: 8), daysPerWeek: 3) == 1)
+        #expect(Challenges.won(completed: fullWeek + [workout(7)], today: monday.adding(days: 15), daysPerWeek: 3) == 1)
+        #expect(Challenges.won(completed: [], today: monday, daysPerWeek: 3) == 0)
+    }
+}

@@ -528,6 +528,365 @@
         }
       }
     },
+    "challenge.daysLeft %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بقيت %lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بقي %lld يومًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بقي يوم واحد"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بقي %lld يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بقي يومان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لم يبقَ أي يوم"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "challenge.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم. أحسنت."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done. Well earned."
+          }
+        }
+      }
+    },
+    "challenge.goal.minutes %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرّن %lld دقائق"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرّن %lld دقيقة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرّن دقيقة واحدة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرّن %lld دقيقة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرّن دقيقتين"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمرّن %lld دقيقة"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Be active for %lld minute"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Be active for %lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "challenge.goal.quick %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أنجز %lld تمارين سريعة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أنجز %lld تمرينًا سريعًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أنجز تمرينًا سريعًا واحدًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أنجز %lld تمرين سريع"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أنجز تمرينين سريعين"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أنجز %lld تمرين سريع"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Do %lld quick workout"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Do %lld quick workouts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "challenge.goal.workouts %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكمل %lld تمارين"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكمل %lld تمرينًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكمل تمرينًا واحدًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكمل %lld تمرين"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكمل تمرينين"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكمل %lld تمرين"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Finish %lld workout"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Finish %lld workouts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "challenge.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحدي هذا الأسبوع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week’s challenge"
+          }
+        }
+      }
+    },
+    "challenge.won %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت %lld تحديات أسبوعية حتى الآن"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت %lld تحديًا أسبوعيًا حتى الآن"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت تحديًا أسبوعيًا واحدًا حتى الآن"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت %lld تحدٍّ أسبوعي حتى الآن"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أكملت تحديين أسبوعيين حتى الآن"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لم تكمل أي تحدٍّ أسبوعي بعد"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld weekly challenge completed so far"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld weekly challenges completed so far"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "coach.backOnTrack": {
       "extractionState": "manual",
       "localizations": {
@@ -2049,19 +2408,121 @@
         }
       }
     },
+    "intent.progress.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح صفحة تقدمك."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens your progress."
+          }
+        }
+      }
+    },
+    "intent.progress.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اعرض تقدمي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show my progress"
+          }
+        }
+      }
+    },
+    "intent.quick.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح التمارين السريعة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the quick workouts."
+          }
+        }
+      }
+    },
+    "intent.quick.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ تمرينًا سريعًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a quick workout"
+          }
+        }
+      }
+    },
+    "intent.today.description": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح تمرين اليوم."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens today’s workout."
+          }
+        }
+      }
+    },
+    "intent.today.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح تمرين اليوم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open today’s workout"
+          }
+        }
+      }
+    },
     "legal.privacy.body": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "آخر تحديث: 17 ديسمبر 2026\n\nصُمّم هذا التطبيق ليعمل دون جمع بياناتك الشخصية.\n\n**ما الذي يحفظه التطبيق**\n• إجاباتك عند الإعداد: الأهداف ومستوى النشاط وعدد الأيام في الأسبوع ووقت التذكير والوحدات.\n• خطتك والتمارين التي تُنهيها (التاريخ والمدة وعدد التمارين)، وقراءات وزنك إن اخترت إضافتها.\nكل ذلك محفوظ على جهازك فقط، في مساحة التخزين الخاصة بالتطبيق، ويشفّرها نظام iOS عندما يكون جهازك مقفلًا.\n• إذا فعّلت الخطوات، يقرأ التطبيق عدد خطوات اليوم من تطبيق «صحتي» لعرضه في الشاشة الرئيسية. لا يحفظ التطبيق هذا الرقم، ولا يكتب شيئًا في «صحتي»، ولا يغادر الرقم جهازك أبدًا.\n• إذا فعّلت معدل نبض القلب، يقرأ التطبيق قراءات نبض القلب من تطبيق «صحتي» لعرضها في شاشة التقدم. لا يحفظها التطبيق ولا يكتب شيئًا في «صحتي». تُضاف إلى تقرير التقدم فقط إذا اخترت ذلك، ولا يغادر التقرير جهازك إلا عندما تشاركه بنفسك.\n\n**ما الذي يغادر جهازك**\n• لا يُرسَل أي شيء إلينا أو إلى أي جهة أخرى. لا يوجد في التطبيق حساب أو خادم أو تحليلات أو إعلانات أو تتبّع.\n• تتضمن النسخة الاحتياطية لجهازك (على iCloud أو على الكمبيوتر) بيانات التطبيق، لتتمكن من استعادتها على جهاز جديد. تديرها Apple وتديرها أنت.\n• إذا صدّرت بياناتك، فلا يذهب الملف إلا إلى حيث تختار مشاركته.\n• تتولى Apple عمليات الشراء، ولا نتلقى بيانات الدفع الخاصة بك.\n\n**الإشعارات**\nإذا سمحت بها، يجدول التطبيق تذكيرات التمارين على جهازك. لا تحتوي هذه التذكيرات على أي بيانات شخصية.\n\n**خياراتك**\n• الإعدادات ← بياناتك ← تصدير بياناتي: ينشئ نسخة من كل ما يحفظه التطبيق.\n• الإعدادات ← بياناتك ← مسح كل البيانات: يحذفها من هذا الجهاز. ويؤدي حذف التطبيق أيضًا إلى حذفها.\n\n**المعلومات الصحية**\nالتطبيق ليس جهازًا طبيًا ولا يجمع سجلات صحية. إضافة قراءات الوزن اختيارية.\n\n**الأطفال**\nالتطبيق غير موجّه للأطفال دون سن 13 عامًا.\n\n**التغييرات**\nإذا تغيّرت هذه السياسة، تأتي النسخة الجديدة مع تحديث للتطبيق وتاريخ جديد.\n\n**التواصل**\nاستخدم رابط الدعم في صفحة التطبيق على App Store."
+            "value": "آخر تحديث: 18 ديسمبر 2026\n\nصُمّم هذا التطبيق ليعمل دون جمع بياناتك الشخصية.\n\n**ما الذي يحفظه التطبيق**\n• إجاباتك عند الإعداد: الأهداف ومستوى النشاط وعدد الأيام في الأسبوع ووقت التذكير والوحدات.\n• خطتك والتمارين التي تُنهيها (التاريخ والمدة وعدد التمارين)، وقراءات وزنك إن اخترت إضافتها.\nكل ذلك محفوظ على جهازك فقط، في مساحة التخزين الخاصة بالتطبيق، ويشفّرها نظام iOS عندما يكون جهازك مقفلًا.\n• إذا فعّلت الخطوات، يقرأ التطبيق عدد خطوات اليوم من تطبيق «صحتي» لعرضه في الشاشة الرئيسية. لا يحفظ التطبيق هذا الرقم، ولا يغادر الرقم جهازك أبدًا.\n• إذا فعّلت معدل نبض القلب، يقرأ التطبيق قراءات نبض القلب من تطبيق «صحتي» لعرضها في شاشة التقدم. لا يحفظها التطبيق. تُضاف إلى تقرير التقدم فقط إذا اخترت ذلك، ولا يغادر التقرير جهازك إلا عندما تشاركه بنفسك.\n• إذا فعّلت حفظ التمارين في «صحتي»، يكتب التطبيق كل تمرين مكتمل (نوعه ووقت بدايته ونهايته) في تطبيق «صحتي»، حيث تنطبق قواعد الخصوصية الخاصة بـ Apple. لا يُكتب أي شيء آخر في «صحتي»، ويمكنك حذف هذه التمارين من تطبيق «صحتي».\n\n**ما الذي يغادر جهازك**\n• لا يُرسَل أي شيء إلينا أو إلى أي جهة أخرى. لا يوجد في التطبيق حساب أو خادم أو تحليلات أو إعلانات أو تتبّع.\n• تتضمن النسخة الاحتياطية لجهازك (على iCloud أو على الكمبيوتر) بيانات التطبيق، لتتمكن من استعادتها على جهاز جديد. تديرها Apple وتديرها أنت.\n• إذا صدّرت بياناتك، فلا يذهب الملف إلا إلى حيث تختار مشاركته.\n• تتولى Apple عمليات الشراء، ولا نتلقى بيانات الدفع الخاصة بك.\n\n**الإشعارات**\nإذا سمحت بها، يجدول التطبيق تذكيرات التمارين على جهازك. لا تحتوي هذه التذكيرات على أي بيانات شخصية.\n\n**خياراتك**\n• الإعدادات ← بياناتك ← تصدير بياناتي: ينشئ نسخة من كل ما يحفظه التطبيق.\n• الإعدادات ← بياناتك ← مسح كل البيانات: يحذفها من هذا الجهاز. ويؤدي حذف التطبيق أيضًا إلى حذفها.\n\n**المعلومات الصحية**\nالتطبيق ليس جهازًا طبيًا ولا يجمع سجلات صحية. إضافة قراءات الوزن اختيارية.\n\n**الأطفال**\nالتطبيق غير موجّه للأطفال دون سن 13 عامًا.\n\n**التغييرات**\nإذا تغيّرت هذه السياسة، تأتي النسخة الجديدة مع تحديث للتطبيق وتاريخ جديد.\n\n**التواصل**\nاستخدم رابط الدعم في صفحة التطبيق على App Store."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last updated: 17 December 2026\n\nThis app is designed to work without collecting your personal data.\n\n**What the app stores**\n• Your answers from setup: goals, activity level, days per week, reminder time and units.\n• Your plan, the workouts you finish (date, duration, number of exercises) and, if you choose to add them, your weight entries.\nAll of this is stored only on your device, in the app’s own storage, which iOS encrypts while your device is locked.\n• If you turn on Steps, the app reads today’s step count from Apple Health to show it on the home screen. The app does not save this number, writes nothing to Health, and the number never leaves your device.\n• If you turn on Heart rate, the app reads your heart rate readings from Apple Health to show them on the Progress screen. The app does not save them and writes nothing to Health. They are added to a progress report only if you choose that, and a report leaves your device only when you share it yourself.\n\n**What leaves your device**\n• Nothing is sent to us or to anyone else. The app has no account, no server, no analytics, no advertising and no tracking.\n• Your device backup (iCloud or computer) includes the app’s data, so you can restore it on a new device. These backups are managed by Apple and by you.\n• If you export your data or share a progress report, the file goes only where you choose to share it.\n• Purchases are handled by Apple. We never receive your payment details.\n\n**Notifications**\nIf you allow them, the app schedules workout reminders on your device. They contain no personal data.\n\n**Your choices**\n• Settings → Your data → Export my data creates a copy of everything the app stores.\n• Settings → Your data → Erase all data deletes it from this device. Deleting the app also deletes it.\n\n**Health information**\nThe app is not a medical device and does not collect health records. Weight entries are optional.\n\n**Children**\nThe app is not directed at children under 13.\n\n**Changes**\nIf this policy changes, the new version comes with an app update and a new date.\n\n**Contact**\nUse the support link on the app’s App Store page."
+            "value": "Last updated: 18 December 2026\n\nThis app is designed to work without collecting your personal data.\n\n**What the app stores**\n• Your answers from setup: goals, activity level, days per week, reminder time and units.\n• Your plan, the workouts you finish (date, duration, number of exercises) and, if you choose to add them, your weight entries.\nAll of this is stored only on your device, in the app’s own storage, which iOS encrypts while your device is locked.\n• If you turn on Steps, the app reads today’s step count from Apple Health to show it on the home screen. The app does not save this number, and the number never leaves your device.\n• If you turn on Heart rate, the app reads your heart rate readings from Apple Health to show them on the Progress screen. The app does not save them. They are added to a progress report only if you choose that, and a report leaves your device only when you share it yourself.\n• If you turn on Save workouts to Health, the app writes each finished workout (its type, start time and end time) to Apple Health, where Apple’s own privacy rules apply. Nothing else is written to Health, and you can delete these workouts in the Health app.\n\n**What leaves your device**\n• Nothing is sent to us or to anyone else. The app has no account, no server, no analytics, no advertising and no tracking.\n• Your device backup (iCloud or computer) includes the app’s data, so you can restore it on a new device. These backups are managed by Apple and by you.\n• If you export your data or share a progress report, the file goes only where you choose to share it.\n• Purchases are handled by Apple. We never receive your payment details.\n\n**Notifications**\nIf you allow them, the app schedules workout reminders on your device. They contain no personal data.\n\n**Your choices**\n• Settings → Your data → Export my data creates a copy of everything the app stores.\n• Settings → Your data → Erase all data deletes it from this device. Deleting the app also deletes it.\n\n**Health information**\nThe app is not a medical device and does not collect health records. Weight entries are optional.\n\n**Children**\nThe app is not directed at children under 13.\n\n**Changes**\nIf this policy changes, the new version comes with an app update and a new date.\n\n**Contact**\nUse the support link on the app’s App Store page."
           }
         }
       }
@@ -4440,6 +4901,23 @@
         }
       }
     },
+    "report.share.card": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة بطاقة مربعة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share a square card"
+          }
+        }
+      }
+    },
     "report.share.image": {
       "extractionState": "manual",
       "localizations": {
@@ -4780,6 +5258,40 @@
         }
       }
     },
+    "settings.healthSave": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ التمارين في «صحتي»"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save workouts to Health"
+          }
+        }
+      }
+    },
+    "settings.healthSave.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف كل تمرين مكتمل إلى تطبيق «صحتي» مع وقت بدايته ونهايته. لا تُضاف سعرات حرارية أو تقديرات أخرى."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds each finished workout to Apple Health with its start and end time. No calories or other estimates are added."
+          }
+        }
+      }
+    },
     "settings.heart": {
       "extractionState": "manual",
       "localizations": {
@@ -4803,13 +5315,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يقرأ نبض القلب من تطبيق «صحتي» لشاشة التقدم، ولتقاريرك إن اخترت ذلك. لا يحفظ التطبيق شيئًا ولا يكتب في «صحتي»."
+            "value": "يقرأ نبض القلب من تطبيق «صحتي» لشاشة التقدم، ولتقاريرك إن اخترت ذلك. لا يحفظ التطبيق هذه القراءات."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reads heart rate from Apple Health for the Progress screen and, if you choose, your reports. The app saves nothing and writes nothing to Health."
+            "value": "Reads heart rate from Apple Health for the Progress screen and, if you choose, your reports. The app does not save the readings."
           }
         }
       }

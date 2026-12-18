@@ -1,0 +1,40 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرأ Workout Daily عدد خطواتك ومعدل نبض قلبك من تطبيق «صحتي» لعرضها في التطبيق وفي التقارير التي تختار إنشاءها. لا يحفظها التطبيق ولا يرسلها إلى أي مكان."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout Daily reads your step count and heart rate from Apple Health to show them in the app and in reports you choose to create. The app does not store them or send them anywhere."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا فعّلت حفظ التمارين في «صحتي»، يضيف Workout Daily كل تمرين مكتمل إلى تطبيق «صحتي»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you turn on Save workouts to Health, Workout Daily adds each finished workout to Apple Health."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

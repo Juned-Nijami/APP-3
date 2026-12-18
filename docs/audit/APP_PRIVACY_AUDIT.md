@@ -45,3 +45,11 @@ Expected App Store privacy label, to be confirmed at submission: "Data Not Colle
 - Favourite exercises and the chosen graph type are stored in the app's settings on the device, and are removed by "Erase all data".
 - The in-app privacy policy describes heart rate and report sharing. The App Store privacy answers are expected to stay "data not collected"; confirm this at submission, because Apple asks about Health data separately.
 - Not yet verified on a device: the Health permission sheet, the heart rate reading, the report picture and PDF, and the share sheet.
+
+## Update, 18 December 2026: saving workouts to Health, shortcuts, challenges
+
+- Save workouts to Health: off until the user turns it on in Settings. The app then requests write access for workouts only and writes each finished workout's type, start and end time. No calories or other estimates are written. This is the only thing the app writes to Health; the in-app policy says so.
+- Siri and Shortcuts: three shortcuts that only open the app on a tab. They take no input and send nothing.
+- Weekly challenges and the square share card use the workout history already on the device. The card leaves the device only through the share sheet.
+- The Health permission texts now have Arabic versions (`InfoPlist.xcstrings`).
+- Not yet verified on a device: the Health write permission and the saved workout, the shortcuts, and the share card picture.

@@ -98,6 +98,8 @@ struct MainTabs: View {
     let context: PlanContext
     @Environment(AppRouter.self) private var router
     @Environment(\.scenePhase) private var scenePhase
+    /// Set by a Siri shortcut or a widget; read once and cleared.
+    @AppStorage(AppLink.key) private var pendingLink = ""
 
     var body: some View {
         @Bindable var router = router
@@ -123,6 +125,15 @@ struct MainTabs: View {
         }
         .sheet(isPresented: $router.showPaywall) {
             PaywallScreen()
+        }
+        .onChange(of: pendingLink, initial: true) { _, link in
+            guard !link.isEmpty else { return }
+            switch link {
+            case AppLink.play: router.tab = .play
+            case AppLink.report: router.tab = .progress
+            default: router.tab = .today
+            }
+            pendingLink = ""
         }
         .task(id: context.reminderKey) {
             await syncReminders()

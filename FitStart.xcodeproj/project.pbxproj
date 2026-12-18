@@ -390,6 +390,7 @@
 				CODE_SIGN_ENTITLEMENTS = FitStart/FitStart.entitlements;
 				INFOPLIST_KEY_CFBundleDisplayName = "Workout Daily";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "If you turn on Save workouts to Health, Workout Daily adds each finished workout to Apple Health.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Workout Daily reads your step count and heart rate from Apple Health to show them in the app and in reports you choose to create. The app does not store them or send them anywhere.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -419,6 +420,7 @@
 				CODE_SIGN_ENTITLEMENTS = FitStart/FitStart.entitlements;
 				INFOPLIST_KEY_CFBundleDisplayName = "Workout Daily";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "If you turn on Save workouts to Health, Workout Daily adds each finished workout to Apple Health.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Workout Daily reads your step count and heart rate from Apple Health to show them in the app and in reports you choose to create. The app does not store them or send them anywhere.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

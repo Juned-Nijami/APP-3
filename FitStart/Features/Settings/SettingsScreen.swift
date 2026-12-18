@@ -19,6 +19,7 @@ struct SettingsScreen: View {
     @AppStorage(SettingsKeys.stepGoal) private var stepGoal = StepCounter.defaultGoal
     @AppStorage(SettingsKeys.heartEnabled) private var heartEnabled = false
     @AppStorage(SettingsKeys.voiceCues) private var voiceCues = false
+    @AppStorage(SettingsKeys.healthSave) private var healthSave = false
     @State private var reminderDenied = false
     @State private var buildingNewPlan = false
 
@@ -62,6 +63,14 @@ struct SettingsScreen: View {
                     }
                 } footer: {
                     Text("settings.heart.footer")
+                }
+
+                Section {
+                    Toggle(isOn: $healthSave) {
+                        RowLabel("settings.healthSave", symbol: "heart.text.square.fill", color: Palette.green)
+                    }
+                } footer: {
+                    Text("settings.healthSave.footer")
                 }
             }
 
@@ -187,6 +196,12 @@ struct SettingsScreen: View {
             guard enabled else { return }
             Task {
                 if !(await StepCounter.requestAccess()) { stepsEnabled = false }
+            }
+        }
+        .onChange(of: healthSave) { _, enabled in
+            guard enabled else { return }
+            Task {
+                if !(await WorkoutSaver.requestAccess()) { healthSave = false }
             }
         }
         .onChange(of: heartEnabled) { _, enabled in

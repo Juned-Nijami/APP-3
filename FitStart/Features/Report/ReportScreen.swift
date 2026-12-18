@@ -18,6 +18,7 @@ struct ReportScreen: View {
     @State private var heart: HeartSummary?
     @State private var picture: UIImage?
     @State private var pdfURL: URL?
+    @State private var cardPicture: UIImage?
 
     /// The width the shared picture and PDF are drawn at, in points.
     private static let pageWidth: CGFloat = 420
@@ -67,6 +68,7 @@ struct ReportScreen: View {
         // Hide the share buttons until they match what is on screen.
         picture = nil
         pdfURL = nil
+        cardPicture = nil
         var loaded: HeartSummary?
         if heartEnabled && includeHeart {
             loaded = await HeartRate.summary(days: heartDays)
@@ -85,6 +87,16 @@ struct ReportScreen: View {
                 }
                 .buttonStyle(.vivid)
                 .accessibilityIdentifier("report.share.image")
+            }
+            if let cardPicture {
+                let card = Image(uiImage: cardPicture)
+                ShareLink(item: card, preview: SharePreview("report.share.card", image: card)) {
+                    Label("report.share.card", systemImage: "square.fill")
+                        .frame(maxWidth: .infinity, minHeight: 34)
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .accessibilityIdentifier("report.share.card")
             }
             if let pdfURL {
                 ShareLink(item: pdfURL) {
@@ -191,6 +203,13 @@ struct ReportScreen: View {
         let renderer = ImageRenderer(content: page)
         renderer.scale = 3
         picture = renderer.uiImage
+
+        let card = ShareCard(data: data)
+            .environment(\.locale, locale)
+            .environment(\.layoutDirection, layoutDirection)
+        let cardRenderer = ImageRenderer(content: card)
+        cardRenderer.scale = 3
+        cardPicture = cardRenderer.uiImage
 
         // One page, as tall as the report. Kept in the temporary folder, which iOS clears itself.
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("Workout-Daily-Report.pdf")

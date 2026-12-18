@@ -128,6 +128,7 @@ enum SettingsKeys {
     static let stepGoal = "settings.stepGoal"
     static let heartEnabled = "settings.heartEnabled"
     static let voiceCues = "settings.voiceCues"
+    static let healthSave = "settings.healthSave"
     static let chartStyle = "settings.chartStyle"
     /// Favourite exercise ids, joined with commas.
     static let favorites = "settings.favorites"

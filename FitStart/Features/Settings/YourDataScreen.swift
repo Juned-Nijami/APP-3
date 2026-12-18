@@ -93,7 +93,7 @@ struct YourDataScreen: View {
             UserDefaults.standard.removeObject(forKey: key)
         }
         for key in [SettingsKeys.appearance, SettingsKeys.stepsEnabled, SettingsKeys.stepGoal, SettingsKeys.heartEnabled,
-                    SettingsKeys.voiceCues, SettingsKeys.chartStyle, SettingsKeys.favorites] {
+                    SettingsKeys.voiceCues, SettingsKeys.chartStyle, SettingsKeys.favorites, SettingsKeys.healthSave, AppLink.key] {
             UserDefaults.standard.removeObject(forKey: key)
         }
         ReminderScheduler.cancelAll()
